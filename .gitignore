@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.musa/
+catalogo/fotos/
+catalogo/data/products_raw.json
+catalogo/data/square_upload_result.json
+*.log
+.DS_Store

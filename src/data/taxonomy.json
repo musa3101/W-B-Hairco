@@ -1,0 +1,197 @@
+{
+  "totalProducts": 64,
+  "totalKits": 19,
+  "brands": [
+    {
+      "name": "Anyeluz",
+      "count": 17,
+      "description": "Fórmulas de cebolla, romero y aguacate enfocadas en crecimiento y fuerza."
+    },
+    {
+      "name": "Click Hair",
+      "count": 13,
+      "description": "Nutrición de miel, brillo espejo y fragancias capilares seductoras."
+    },
+    {
+      "name": "Origen Botánico",
+      "count": 7,
+      "description": "Línea plex y romero para revitalizar cabellos grasos y sensibilizados."
+    },
+    {
+      "name": "Milagros",
+      "count": 8,
+      "description": "Iconos de reparación intensiva, biorepolarización y control de grasa."
+    },
+    {
+      "name": "Ritual Botánico",
+      "count": 4,
+      "description": "Tratamientos bomba y keratina de resultado profesional en casa."
+    },
+    {
+      "name": "Kaba",
+      "count": 3,
+      "description": "Crecimiento intensivo y ceramidas con actitud beauty colombiana."
+    },
+    {
+      "name": "Lluvia de Estrellas",
+      "count": 1,
+      "description": "Kits de miel rosada para suavidad y aroma envolvente."
+    },
+    {
+      "name": "Candela",
+      "count": 1,
+      "description": "Fórmulas corporales reductoras y cuidado de la piel."
+    },
+    {
+      "name": "Otras marcas",
+      "count": 10,
+      "description": "Selección curada de esenciales capilares y corporales."
+    }
+  ],
+  "needs": [
+    {
+      "id": "crecimiento",
+      "label": "Crecimiento y Caída",
+      "shortLabel": "Crecimiento",
+      "description": "Cebolla, romero, ají y tónicos que estimulan el folículo desde la raíz.",
+      "accent": "#264635",
+      "count": 30
+    },
+    {
+      "id": "reparacion",
+      "label": "Reparación Profunda",
+      "shortLabel": "Reparación",
+      "description": "Jalea real, biorepolarizadores, plex y keratina para fibra maltratada.",
+      "accent": "#8C4552",
+      "count": 25
+    },
+    {
+      "id": "control-grasa",
+      "label": "Control Grasa",
+      "shortLabel": "Control grasa",
+      "description": "Limpieza botánica purificante para raíces grasas y sensación de frescura.",
+      "accent": "#345946",
+      "count": 13
+    },
+    {
+      "id": "alisado-antifrizz",
+      "label": "Alisado y Antifrizz",
+      "shortLabel": "Alisado & Antifrizz",
+      "description": "Kits de alisado progresivo y fórmulas antiencrespamiento de larga duración.",
+      "accent": "#5A4638",
+      "count": 15
+    },
+    {
+      "id": "nutricion-brillo",
+      "label": "Brillo y Nutrición",
+      "shortLabel": "Brillo & Nutrición",
+      "description": "Miel, argán y aguacate para suavidad espejo y puntas selladas.",
+      "accent": "#8A6230",
+      "count": 41
+    },
+    {
+      "id": "perfumes-proteccion",
+      "label": "Perfumes y Protección",
+      "shortLabel": "Perfumes & Calor",
+      "description": "Brumas capilares de larga fijación, desenredantes y escudos térmicos.",
+      "accent": "#6E4350",
+      "count": 14
+    },
+    {
+      "id": "corporal",
+      "label": "Cuidado Corporal",
+      "shortLabel": "Corporal",
+      "description": "Mantequillas, cremas reductoras y bronceadores para una piel luminosa.",
+      "accent": "#7A5844",
+      "count": 7
+    }
+  ],
+  "categories": [
+    {
+      "name": "Acondicionador",
+      "count": 5
+    },
+    {
+      "name": "Cabello y cuerpo",
+      "count": 1
+    },
+    {
+      "name": "Crema reductora",
+      "count": 1
+    },
+    {
+      "name": "Cuidado solar",
+      "count": 1
+    },
+    {
+      "name": "Duo capilar",
+      "count": 1
+    },
+    {
+      "name": "Dúo capilar",
+      "count": 6
+    },
+    {
+      "name": "Hidratación capilar",
+      "count": 1
+    },
+    {
+      "name": "Kit alisado",
+      "count": 3
+    },
+    {
+      "name": "Kit anticaída de romero",
+      "count": 1
+    },
+    {
+      "name": "Kit cabellos grasos",
+      "count": 2
+    },
+    {
+      "name": "Kit crecimiento cebolla",
+      "count": 4
+    },
+    {
+      "name": "Mantequilla corporal",
+      "count": 1
+    },
+    {
+      "name": "Mascarilla",
+      "count": 7
+    },
+    {
+      "name": "Miel capilar / Sérum",
+      "count": 2
+    },
+    {
+      "name": "Perfume capilar",
+      "count": 5
+    },
+    {
+      "name": "Perfume termoprotector y desenredante",
+      "count": 2
+    },
+    {
+      "name": "Shampoo",
+      "count": 10
+    },
+    {
+      "name": "Termoprotector",
+      "count": 2
+    },
+    {
+      "name": "Tratamiento",
+      "count": 1
+    },
+    {
+      "name": "Tratamiento y Acondicionador",
+      "count": 3
+    },
+    {
+      "name": "Tónico anticaída",
+      "count": 5
+    }
+  ],
+  "minPrice": 16.0,
+  "maxPrice": 115.0
+}

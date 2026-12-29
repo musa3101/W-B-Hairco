@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { withBase } from '../types/store';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const base = import.meta.env.BASE_URL;
+
+const {
+  title = 'Hair Co. · Cuidado Capilar Colombiano en España | Palma de Mallorca',
+  description = 'Descubre 64 productos capilares colombianos originales de Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba. Envíos rápidos a España y Baleares desde Palma de Mallorca.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FDF2F7" />
+    <link rel="icon" type="image/png" href={withBase(base, '/images/favicon-hairco.png')} />
+    <link rel="apple-touch-icon" href={withBase(base, '/images/favicon-hairco.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-[#121212] antialiased selection:bg-[#5E1168] selection:text-white">
+    <slot />
+  </body>
+</html>

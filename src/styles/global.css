@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Oficial Hair Co. (Brand Brief A5 — MyNext by Musa) */
+  --hc-blush: #FDF2F7;
+  --hc-blush-deep: #F9E2EC;
+  --hc-rosa: #E91E63;
+  --hc-rosa-hover: #C81553;
+  --hc-rosa-luz: #F09BC2;
+  --hc-ciruela: #5E1168;
+  --hc-ciruela-hover: #470C50;
+  --hc-ciruela-soft: #F5EAF7;
+  --hc-black: #000000;
+  --hc-ink: #121212;
+  --hc-ink-secondary: #4A4449;
+  --hc-ink-muted: #6C636A;
+  --hc-border: #EFE6EC;
+  --hc-border-strong: #DFCFE0;
+  --hc-surface: #FFFFFF;
+  --hc-surface-soft: #FAF8FA;
+
+  /* Bandera Colombia (acento puntual Hero & Logo) */
+  --col-yellow: #EAB308;
+  --col-yellow-bright: #FCD116;
+  --col-blue: #185AE1;
+  --col-red: #DC1834;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --color-blush: var(--hc-blush);
+  --color-rosa: var(--hc-rosa);
+  --color-rosa-luz: var(--hc-rosa-luz);
+  --color-ciruela: var(--hc-ciruela);
+  --color-ciruela-soft: var(--hc-ciruela-soft);
+  --color-ink: var(--hc-ink);
+  --color-muted: var(--hc-ink-muted);
+  --color-line: var(--hc-border);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: var(--hc-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: var(--hc-ink);
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid typography with clamp() (max <= 2.5x min per Modern Web Guidance) */
+.hero-headline {
+  font-size: clamp(1.85rem, 1.15rem + 3.2vw, 3.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.hero-subcopy {
+  font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.2rem);
+  line-height: 1.48;
+}
+
+.section-heading {
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Announcement bar pink gradient */
+.announcement-bar {
+  background: linear-gradient(90deg, #E78AB6 0%, #F09BC2 48%, #E682B0 100%);
+}
+
+/* Hero Blush gradient transition matching reference screenshot */
+.hero-blush-bg {
+  background: linear-gradient(180deg, #FDF2F7 0%, #F9EAF5 55%, #FFFFFF 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-blush-bg {
+    background: linear-gradient(135deg, #FDF2F7 0%, #F7E8F3 60%, #FDECF4 100%);
+  }
+}
+
+/* Native CSS Scroll-Snap Carousel (Modern Web Guidance) inside @layer components so Tailwind v4 lg:grid/md:grid win */
+@layer components {
+  .snap-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snap-track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .snap-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+}
+
+/* Product Card with Container Queries (Modern Web Guidance) */
+.product-card {
+  container-type: inline-size;
+  container-name: pcard;
+}
+
+.pcard-title {
+  font-size: 0.82rem;
+  line-height: 1.28;
+}
+
+.pcard-price {
+  font-size: 0.98rem;
+}
+
+.pcard-cta {
+  height: 2.35rem;
+  font-size: 0.74rem;
+}
+
+@container pcard (min-width: 220px) {
+  .pcard-title {
+    font-size: 0.94rem;
+    line-height: 1.32;
+  }
+  .pcard-price {
+    font-size: 1.12rem;
+  }
+  .pcard-cta {
+    height: 2.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Native <dialog> modal & drawer scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--hc-ink);
+  background: transparent;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+}
+
+dialog::backdrop {
+  background: rgba(18, 10, 20, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Left slide-in Navigation Drawer */
+dialog.drawer-left {
+  margin: 0 auto 0 0;
+  width: min(84dvw, 340px);
+  height: 100svh;
+  max-height: 100svh;
+  opacity: 0;
+  transform: translateX(-100%);
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+
+dialog.drawer-left[open] {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@starting-style {
+  dialog.drawer-left[open] {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+/* Right slide-in Cart / Filter Drawer */
+dialog.drawer-right {
+  margin: 0 0 0 auto;
+  width: min(100dvw, 430px);
+  height: 100svh;
+  max-height: 100svh;
+  opacity: 0;
+  transform: translateX(100%);
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+
+dialog.drawer-right[open] {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@starting-style {
+  dialog.drawer-right[open] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Bottom Sheet on mobile, Centered Modal on desktop (QuickView, Quiz, Filter) */
+dialog.sheet-modal {
+  margin: auto 0 0 0;
+  width: 100dvw;
+  max-height: 92svh;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+}
+
+dialog.sheet-modal[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  dialog.sheet-modal[open] {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 768px) {
+  dialog.sheet-modal {
+    margin: auto;
+    width: min(92vw, 900px);
+    max-height: min(88svh, 800px);
+    transform: translateY(16px) scale(0.985);
+  }
+  dialog.sheet-modal[open] {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog.sheet-modal[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+}
+
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.22s ease,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Safe area padding for iPhone notch / home indicator */
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Micro-interactions respecting reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hover-lift {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+  .img-zoom {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .img-zoom {
+    transform: scale(1.045);
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .toast-enter {
+    animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
