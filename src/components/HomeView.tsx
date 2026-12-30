@@ -18,11 +18,13 @@ import { CartDrawer } from './CartDrawer';
 import { CartToast } from './CartToast';
 import { FaqSection } from './FaqSection';
 import { HeroFadeSlider } from './HeroFadeSlider';
+import { MariaSection } from './MariaSection';
 import { ProductCard } from './ProductCard';
 import { ProductSheet } from './ProductSheet';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { TestimonialsSection } from './TestimonialsSection';
+import { TikTokCarousel } from './TikTokCarousel';
 
 interface HomeViewProps {
   products: Product[];
@@ -228,6 +230,9 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
           </div>
         </section>
 
+        {/* 3B. CONOCE A MARÍA (RETRATO B&N + HISTORIA DESPLEGABLE) */}
+        <MariaSection base={base} />
+
         {/* 4. EXPLORAR POR NECESIDAD (sin cajas ni bordes) */}
         <section className="reveal py-12 lg:py-20 bg-[#FCEAEF]/70 border-b border-[#EADAE2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -323,6 +328,9 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
 
         {/* 7. PREGUNTAS FRECUENTES (FAQ E-COMMERCE) */}
         <FaqSection base={base} />
+
+        {/* 8. CARRUSEL EN BUCLE CON AUTOPLAY DE VÍDEOS TIKTOK @hair.co38 */}
+        <TikTokCarousel base={base} />
       </main>
 
       <div className="colombia-divider" aria-hidden="true" />

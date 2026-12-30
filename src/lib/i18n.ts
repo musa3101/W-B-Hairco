@@ -145,6 +145,33 @@ export const TRANSLATIONS = {
       { title: 'Asesoría de María', text: 'Te ayudamos a elegir tu ritual ideal por WhatsApp.' },
     ],
 
+    mariaEyebrow: 'Detrás de Hair Co. · Palma de Mallorca',
+    mariaName: 'María Luisa Rivadeneira',
+    mariaTitle: 'Hola, soy María',
+    mariaLead:
+      'Fundadora de Hair Co. Selecciono personalmente cada fórmula colombiana y te acompaño para que encuentres exactamente lo que tu cabello necesita.',
+    mariaBtnOpen: 'Conóceme',
+    mariaBtnClose: 'Cerrar historia',
+    mariaPhotoAlt: 'Retrato en blanco y negro de María Luisa Rivadeneira, fundadora de Hair Co.',
+    mariaWhoTitle: 'Quién soy',
+    mariaWhoBody:
+      'Colombiana afincada en Palma de Mallorca. Crecí rodeada de remedios botánicos reales y decidí traer a España únicamente las casas originales que de verdad transforman el cabello.',
+    mariaWhatTitle: 'Qué hago',
+    mariaWhatBody:
+      'Verifico cada lote importado desde Colombia, pruebo las texturas y preparo tus pedidos el mismo día desde nuestro estudio en Palma para que lleguen impecables.',
+    mariaAdviceTitle: 'Mi asesoramiento',
+    mariaAdviceBody:
+      'Si dudas entre varios productos, escríbeme: analizamos tu raíz (grasa, mixta o seca), puntas, keratina o tinte y armamos tu rutina sin gastar de más.',
+    mariaWhatsApp: 'Consultar con María por WhatsApp',
+    mariaEmail: 'Escribir a info@hairco.net',
+
+    tiktokEyebrow: 'En directo desde nuestro estudio',
+    tiktokTitle: 'Así lo mostramos en TikTok',
+    tiktokSubtitle: 'Vistas previas reales de nuestras rutinas. Toca cualquier vídeo para verlo completo en @hair.co38.',
+    tiktokWatchCta: 'Ver en TikTok',
+    tiktokFollowCta: 'Seguir a @hair.co38',
+    tiktokViewsSuffix: 'vistas',
+
     needsEyebrow: 'Rituales a medida',
     needsTitle: 'Compra por necesidad',
     needsViewAll: 'Ver todo',
@@ -477,6 +504,33 @@ export const TRANSLATIONS = {
       { title: 'Secure SSL Checkout', text: 'Card or Apple Pay with full buyer protection.' },
       { title: "María's Advice", text: 'Personal guidance to choose your ideal hair routine via WhatsApp.' },
     ],
+
+    mariaEyebrow: 'Behind Hair Co. · Palma de Mallorca',
+    mariaName: 'María Luisa Rivadeneira',
+    mariaTitle: "Hi, I'm María",
+    mariaLead:
+      'Founder of Hair Co. I personally curate every Colombian botanical formula and guide you to find exactly what your hair needs.',
+    mariaBtnOpen: 'Meet me',
+    mariaBtnClose: 'Close story',
+    mariaPhotoAlt: 'Black-and-white portrait of María Luisa Rivadeneira, founder of Hair Co.',
+    mariaWhoTitle: 'Who I am',
+    mariaWhoBody:
+      'Born in Colombia and based in Palma de Mallorca. I grew up surrounded by real botanical hair remedies and brought only authentic Colombian brands to Spain.',
+    mariaWhatTitle: 'What I do',
+    mariaWhatBody:
+      'I verify every batch imported from Colombia, test the textures myself, and pack your orders the same business day from our studio in Palma.',
+    mariaAdviceTitle: 'My advice',
+    mariaAdviceBody:
+      'Unsure which product fits you? Message me: we look at your scalp (oily, combination or dry), ends, keratin or color, and build your routine together.',
+    mariaWhatsApp: 'Ask María on WhatsApp',
+    mariaEmail: 'Email info@hairco.net',
+
+    tiktokEyebrow: 'Live from our studio',
+    tiktokTitle: 'Watch us on TikTok',
+    tiktokSubtitle: 'Real routine previews. Tap any clip to watch the full video on @hair.co38.',
+    tiktokWatchCta: 'Watch on TikTok',
+    tiktokFollowCta: 'Follow @hair.co38',
+    tiktokViewsSuffix: 'views',
 
     needsEyebrow: 'Tailored rituals',
     needsTitle: 'Shop by need',
