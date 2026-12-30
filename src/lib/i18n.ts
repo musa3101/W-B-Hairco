@@ -149,28 +149,23 @@ export const TRANSLATIONS = {
     mariaName: 'María Luisa Rivadeneira',
     mariaTitle: 'María Luisa Rivadeneira',
     mariaLead:
-      'Fundadora de Hair Co. Selecciono personalmente cada fórmula colombiana y te acompaño para que encuentres lo que tu cabello necesita.',
+      'Al frente de la selección de productos y la asesoría capilar en Hair Co. Desde Palma de Mallorca te ayudo a encontrar exactamente lo que tu cabello necesita.',
     mariaBtnOpen: 'Conóceme',
     mariaBtnClose: 'Cerrar historia',
     mariaPageBack: 'Volver a la tienda',
+    mariaPageHeading: 'Quién es María',
     mariaPageQuote:
-      '«Cada cabello cuenta una historia distinta; mi trabajo es escucharte y elegir contigo la fórmula botánica que de verdad le devuelva la vida.»',
-    mariaPageTrust1: 'Asesoría directa 1 a 1',
-    mariaPageTrust2: 'Envíos diarios desde Palma',
+      '«Cada cabello tiene su propio ritmo; mi trabajo es escucharte y elegir contigo las fórmulas botánicas que de verdad le devuelven la fuerza y el brillo.»',
+    mariaPageBio: [
+      'Hair Co. nace como un proyecto en pareja con una idea muy clara: acercar a España las mejores fórmulas capilares botánicas de Colombia, seleccionadas con criterio real y trato cercano desde Palma de Mallorca.',
+      'Como mujer y apasionada del cuidado del cabello, me encargo personalmente de estudiar cada línea —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba—, comprobar texturas y verificar cada lote para que recibas en casa productos 100 % originales.',
+      'Si dudas entre varios tratamientos o no sabes por dónde empezar, escríbeme sin compromiso. Analizamos juntas tu tipo de raíz, puntas, keratina o tinte para armar tu rutina ideal sin gastar de más.',
+    ],
     mariaPageCtaTitle: '¿Tienes dudas sobre tu cabello o tu rutina?',
     mariaPageCtaSub:
-      'Escríbeme directamente y te recomiendo paso a paso qué usar según tu raíz, puntas o tratamiento.',
-    mariaPhotoAlt: 'Retrato en blanco y negro de María Luisa Rivadeneira, fundadora de Hair Co.',
-    mariaWhoTitle: 'Quién soy',
-    mariaWhoBody:
-      'Colombiana afincada en Palma de Mallorca. Crecí rodeada de remedios botánicos reales y decidí traer a España únicamente las casas originales que de verdad transforman el cabello.',
-    mariaWhatTitle: 'Qué hago',
-    mariaWhatBody:
-      'Verifico cada lote importado desde Colombia, pruebo las texturas y preparo tus pedidos el mismo día desde nuestro estudio en Palma para que lleguen impecables.',
-    mariaAdviceTitle: 'Mi asesoramiento',
-    mariaAdviceBody:
-      'Si dudas entre varios productos, escríbeme: analizamos tu raíz (grasa, mixta o seca), puntas, keratina o tinte y armamos tu rutina sin gastar de más.',
-    mariaWhatsApp: 'Consultar con María por WhatsApp',
+      'Escríbeme por WhatsApp o correo y te oriento personalmente.',
+    mariaPhotoAlt: 'Retrato en blanco y negro de María Luisa Rivadeneira con camiseta de Hair Co.',
+    mariaWhatsApp: 'Hablar con María por WhatsApp',
     mariaEmail: 'Escribir a info@hairco.net',
 
     tiktokEyebrow: 'En directo desde nuestro estudio',
@@ -517,28 +512,23 @@ export const TRANSLATIONS = {
     mariaName: 'María Luisa Rivadeneira',
     mariaTitle: 'María Luisa Rivadeneira',
     mariaLead:
-      'Founder of Hair Co. I personally curate every Colombian botanical formula and guide you to find what your hair needs.',
+      'Leading product curation and personal hair-care advice at Hair Co. From Palma de Mallorca, I help you find exactly what your hair needs.',
     mariaBtnOpen: 'Meet me',
     mariaBtnClose: 'Close story',
     mariaPageBack: 'Back to store',
+    mariaPageHeading: 'Who María is',
     mariaPageQuote:
-      '"Every head of hair tells a different story; my job is to listen and choose the botanical formula that truly brings it back to life."',
-    mariaPageTrust1: '1-on-1 personal advice',
-    mariaPageTrust2: 'Daily dispatch from Palma',
+      '"Every head of hair has its own rhythm; my job is to listen and choose the botanical formulas that truly restore its strength and shine."',
+    mariaPageBio: [
+      'Hair Co. started as a couple-run project with a clear goal: bringing Colombia’s finest botanical hair-care formulas to Spain, curated with real standards and personal care from Palma de Mallorca.',
+      'As a woman passionate about hair care, I personally study every line —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico and Kaba—, test textures, and verify every batch so you receive 100% authentic products.',
+      'If you are unsure which treatment fits best, message me anytime. Together we look at your scalp, ends, keratin or color to build your ideal routine without overspending.',
+    ],
     mariaPageCtaTitle: 'Questions about your hair or routine?',
     mariaPageCtaSub:
-      'Message me directly and I will guide you step by step based on your scalp, ends, or treatment.',
-    mariaPhotoAlt: 'Black-and-white portrait of María Luisa Rivadeneira, founder of Hair Co.',
-    mariaWhoTitle: 'Who I am',
-    mariaWhoBody:
-      'Born in Colombia and based in Palma de Mallorca. I grew up surrounded by real botanical hair remedies and brought only authentic Colombian brands to Spain.',
-    mariaWhatTitle: 'What I do',
-    mariaWhatBody:
-      'I verify every batch imported from Colombia, test the textures myself, and pack your orders the same business day from our studio in Palma.',
-    mariaAdviceTitle: 'My advice',
-    mariaAdviceBody:
-      'Unsure which product fits you? Message me: we look at your scalp (oily, combination or dry), ends, keratin or color, and build your routine together.',
-    mariaWhatsApp: 'Ask María on WhatsApp',
+      'Message me on WhatsApp or email and I will guide you personally.',
+    mariaPhotoAlt: 'Black-and-white portrait of María Luisa Rivadeneira wearing a Hair Co. t-shirt.',
+    mariaWhatsApp: 'Chat with María on WhatsApp',
     mariaEmail: 'Email info@hairco.net',
 
     tiktokEyebrow: 'Live from our studio',

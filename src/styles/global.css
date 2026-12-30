@@ -206,6 +206,19 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+  @keyframes portrait-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .portrait-reveal {
+    animation: portrait-fade-in 750ms var(--ease-out) both;
+  }
 }
 
 /* Feedback táctil Emil Design Eng en botones y controles */

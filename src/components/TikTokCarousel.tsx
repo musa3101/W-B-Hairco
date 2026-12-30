@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
@@ -68,6 +68,65 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
   const lang = useLang();
   const t = TRANSLATIONS[lang];
   const [paused, setPaused] = useState(false);
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const interactingRef = useRef(false);
+  const resumeTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    setIsMobileDevice(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+  }, []);
+
+  // Autoplay continuo en bucle que permite deslizar con el dedo adelante/atrás sin bloquearse
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(48, now - lastTime);
+      lastTime = now;
+
+      if (!interactingRef.current && el.scrollWidth > el.clientWidth) {
+        const half = el.scrollWidth / 2;
+        el.scrollLeft += dt * 0.042;
+        if (el.scrollLeft >= half) {
+          el.scrollLeft -= half;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [paused]);
+
+  const handleManualScrollLoop = () => {
+    const el = scrollerRef.current;
+    if (!el || !interactingRef.current) return;
+    const half = el.scrollWidth / 2;
+    if (half <= 0) return;
+    if (el.scrollLeft >= half) {
+      el.scrollLeft -= half;
+    } else if (el.scrollLeft <= 1) {
+      el.scrollLeft += half;
+    }
+  };
+
+  const pauseInteraction = () => {
+    window.clearTimeout(resumeTimerRef.current);
+    interactingRef.current = true;
+  };
+
+  const resumeInteractionLater = () => {
+    window.clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = window.setTimeout(() => {
+      interactingRef.current = false;
+    }, 1500);
+  };
 
   const renderCard = (clip: (typeof TIKTOK_CLIPS)[number], keyPrefix: string, decorative = false) => {
     const title = lang === 'en' ? clip.titleEn : clip.titleEs;
@@ -75,8 +134,8 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
       <a
         key={`${keyPrefix}-${clip.id}`}
         href={clip.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isMobileDevice ? undefined : '_blank'}
+        rel={isMobileDevice ? undefined : 'noopener noreferrer'}
         tabIndex={decorative ? -1 : undefined}
         aria-label={decorative ? undefined : `${title} — ${t.tiktokWatchCta}`}
         className="btn-press group relative shrink-0 w-[56vw] max-w-[215px] sm:w-[230px] lg:w-[245px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#141113] shadow-[0_10px_26px_rgba(20,17,19,0.12)]"
@@ -93,13 +152,11 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
         />
 
-        {/* Gradiente editorial superior/inferior para legibilidad */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/35"
         />
 
-        {/* Indicador superior que incita a abrir en TikTok */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-semibold text-white">
           <span className="bg-black/45 backdrop-blur-xs px-2 py-0.5 rounded-md tabular-price">
             {clip.views} {t.tiktokViewsSuffix}
@@ -109,7 +166,6 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           </span>
         </div>
 
-        {/* Título + llamada directa a ver en TikTok */}
         <div className="absolute bottom-3 inset-x-3.5 text-left text-white space-y-1">
           <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">
             {title}
@@ -127,7 +183,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
     <section
       id="tiktok"
       aria-labelledby="tiktok-heading"
-      className="scroll-mt-20 py-12 lg:py-16 bg-[#FDF2F7] border-t border-[#EADAE2]"
+      className="scroll-mt-20 py-12 lg:py-16 bg-[#FFF9F5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -145,8 +201,8 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         <div className="flex items-center gap-4 shrink-0">
           <a
             href="https://www.tiktok.com/@hair.co38"
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isMobileDevice ? undefined : '_blank'}
+            rel={isMobileDevice ? undefined : 'noopener noreferrer'}
             className="text-xs font-semibold text-[#5E1168] hover:text-[#C2185B] underline underline-offset-4 inline-flex items-center gap-1 py-1.5"
           >
             <span>{t.tiktokFollowCta}</span>
@@ -165,12 +221,21 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         </div>
       </div>
 
-      <div className="marquee-viewport">
-        <div className={`marquee-track gap-4 sm:gap-5 py-2 ${paused ? 'is-paused' : ''}`}>
-          {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
-          <div className="flex gap-4 sm:gap-5" aria-hidden="true">
-            {TIKTOK_CLIPS.map((c) => renderCard(c, 'b', true))}
-          </div>
+      {/* Contenedor táctil bidireccional con autoplay en bucle */}
+      <div
+        ref={scrollerRef}
+        onTouchStart={pauseInteraction}
+        onTouchEnd={resumeInteractionLater}
+        onPointerDown={pauseInteraction}
+        onPointerUp={resumeInteractionLater}
+        onMouseEnter={pauseInteraction}
+        onMouseLeave={resumeInteractionLater}
+        onScroll={handleManualScrollLoop}
+        className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x"
+      >
+        {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
+        <div className="flex gap-4 sm:gap-5 shrink-0" aria-hidden="true">
+          {TIKTOK_CLIPS.map((c) => renderCard(c, 'b', true))}
         </div>
       </div>
     </section>
