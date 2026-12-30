@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CatalogView from '../components/CatalogView';
+import productsData from '../data/products.json';
+import taxonomyData from '../data/taxonomy.json';
+import type { Product, Taxonomy } from '../types/store';
+
+const products = productsData as Product[];
+const taxonomy = taxonomyData as Taxonomy;
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Catálogo (64 productos) · Hair Co."
+  description="Explora los 64 productos capilares colombianos originales de Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba."
+>
+  <CatalogView client:load products={products} taxonomy={taxonomy} base={base} />
+</Layout>

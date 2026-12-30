@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HairCoStore from '../components/HairCoStore';
+import HomeView from '../components/HomeView';
 import productsData from '../data/products.json';
 import taxonomyData from '../data/taxonomy.json';
 import type { Product, Taxonomy } from '../types/store';
@@ -10,6 +10,6 @@ const taxonomy = taxonomyData as Taxonomy;
 const base = import.meta.env.BASE_URL;
 ---
 
-<Layout>
-  <HairCoStore client:load products={products} taxonomy={taxonomy} base={base} />
+<Layout title="Hair Co. · Cuidado Capilar Colombiano en España">
+  <HomeView client:load products={products} taxonomy={taxonomy} base={base} />
 </Layout>

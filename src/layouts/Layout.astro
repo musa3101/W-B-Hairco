@@ -10,8 +10,8 @@ interface Props {
 const base = import.meta.env.BASE_URL;
 
 const {
-  title = 'Hair Co. · Cuidado Capilar Colombiano en España | Palma de Mallorca',
-  description = 'Descubre 64 productos capilares colombianos originales de Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba. Envíos rápidos a España y Baleares desde Palma de Mallorca.',
+  title = 'Hair Co. · Cuidado Capilar Colombiano en España',
+  description = 'Fórmulas capilares colombianas originales en Palma de Mallorca y toda España: Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba.',
 } = Astro.props;
 ---
 
@@ -25,14 +25,14 @@ const {
     <meta name="theme-color" content="#FDF2F7" />
     <link rel="icon" type="image/png" href={withBase(base, '/images/favicon-hairco.png')} />
     <link rel="apple-touch-icon" href={withBase(base, '/images/favicon-hairco.png')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600,700&f[]=satoshi@400,500,700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#121212] antialiased selection:bg-[#5E1168] selection:text-white">
+  <body class="bg-white text-[#141113] antialiased selection:bg-[#5E1168] selection:text-white">
     <slot />
   </body>
 </html>

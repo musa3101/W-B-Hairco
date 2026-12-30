@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SquareCheckoutView from '../components/SquareCheckoutView';
+import productsData from '../data/products.json';
+import type { Product } from '../types/store';
+
+const products = productsData as Product[];
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Pago Seguro Square · Hair Co."
+  description="Finaliza tu pedido de Hair Co. de forma segura con Square Checkout."
+>
+  <SquareCheckoutView client:load products={products} base={base} />
+</Layout>

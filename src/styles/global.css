@@ -3,43 +3,38 @@
 :root {
   /* Paleta Oficial Hair Co. (Brand Brief A5 — MyNext by Musa) */
   --hc-blush: #FDF2F7;
-  --hc-blush-deep: #F9E2EC;
+  --hc-blush-soft: #F9E6F0;
   --hc-rosa: #E91E63;
-  --hc-rosa-hover: #C81553;
   --hc-rosa-luz: #F09BC2;
   --hc-ciruela: #5E1168;
-  --hc-ciruela-hover: #470C50;
-  --hc-ciruela-soft: #F5EAF7;
+  --hc-ciruela-deep: #430A4B;
   --hc-black: #000000;
-  --hc-ink: #121212;
-  --hc-ink-secondary: #4A4449;
-  --hc-ink-muted: #6C636A;
+  --hc-ink: #141113;
+  --hc-ink-2: #4A4248;
+  --hc-muted: #70666D;
   --hc-border: #EFE6EC;
-  --hc-border-strong: #DFCFE0;
-  --hc-surface: #FFFFFF;
-  --hc-surface-soft: #FAF8FA;
+  --hc-border-strong: #DECBD7;
+  --hc-surface-soft: #FAF7F9;
 
-  /* Bandera Colombia (acento puntual Hero & Logo) */
+  /* Bandera Colombia */
   --col-yellow: #EAB308;
-  --col-yellow-bright: #FCD116;
   --col-blue: #185AE1;
   --col-red: #DC1834;
 
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Zodiak", Georgia, serif;
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @theme inline {
-  --color-blush: var(--hc-blush);
-  --color-rosa: var(--hc-rosa);
-  --color-rosa-luz: var(--hc-rosa-luz);
-  --color-ciruela: var(--hc-ciruela);
-  --color-ciruela-soft: var(--hc-ciruela-soft);
-  --color-ink: var(--hc-ink);
-  --color-muted: var(--hc-ink-muted);
-  --color-line: var(--hc-border);
-  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+}
+
+/* Cross-document smooth page transitions (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 html {
@@ -51,55 +46,95 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.is-scroll-locked {
+  scroll-behavior: auto;
+}
+
 body {
   background-color: #FFFFFF;
   color: var(--hc-ink);
+  font-family: var(--font-sans);
   overflow-x: clip;
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+/* Strict Typographic Hierarchy: Zodiak (display/editorial) + Satoshi (UI/ecommerce) */
+h1, .t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.45rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h2, .t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+h3, .t-h3 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 .tabular-price {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fluid typography with clamp() (max <= 2.5x min per Modern Web Guidance) */
-.hero-headline {
-  font-size: clamp(1.85rem, 1.15rem + 3.2vw, 3.65rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-}
-
-.hero-subcopy {
-  font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.2rem);
-  line-height: 1.48;
-}
-
-.section-heading {
-  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.35rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-/* Announcement bar pink gradient */
+/* Subtle top announcement bar */
 .announcement-bar {
-  background: linear-gradient(90deg, #E78AB6 0%, #F09BC2 48%, #E682B0 100%);
+  background: linear-gradient(90deg, #E78AB6 0%, #F09BC2 50%, #E78AB6 100%);
 }
 
-/* Hero Blush gradient transition matching reference screenshot */
-.hero-blush-bg {
-  background: linear-gradient(180deg, #FDF2F7 0%, #F9EAF5 55%, #FFFFFF 100%);
+/* Hero blush transition */
+.hero-blush {
+  background: linear-gradient(180deg, #FDF2F7 0%, #FCECF4 68%, #FFFFFF 100%);
 }
 
 @media (min-width: 1024px) {
-  .hero-blush-bg {
-    background: linear-gradient(135deg, #FDF2F7 0%, #F7E8F3 60%, #FDECF4 100%);
+  .hero-blush {
+    background: linear-gradient(135deg, #FDF2F7 0%, #F9E7F1 100%);
   }
 }
 
-/* Native CSS Scroll-Snap Carousel (Modern Web Guidance) inside @layer components so Tailwind v4 lg:grid/md:grid win */
+/* Hero fade-in / fade-out crossfade */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 5.5s ease-out;
+  }
+  .hero-slide-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero-slide-idle {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  @keyframes fade-up-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-copy-enter {
+    animation: fade-up-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Native CSS Scroll-Snap Carousel inside @layer components */
 @layer components {
   .snap-track {
     display: flex;
@@ -128,180 +163,84 @@ body {
   }
 }
 
-/* Product Card with Container Queries (Modern Web Guidance) */
+/* Product Card with Container Queries */
 .product-card {
   container-type: inline-size;
   container-name: pcard;
 }
 
 .pcard-title {
-  font-size: 0.82rem;
-  line-height: 1.28;
+  font-size: 0.84rem;
+  line-height: 1.3;
 }
 
 .pcard-price {
   font-size: 0.98rem;
 }
 
-.pcard-cta {
-  height: 2.35rem;
-  font-size: 0.74rem;
-}
-
 @container pcard (min-width: 220px) {
   .pcard-title {
     font-size: 0.94rem;
-    line-height: 1.32;
+    line-height: 1.35;
   }
   .pcard-price {
-    font-size: 1.12rem;
-  }
-  .pcard-cta {
-    height: 2.65rem;
-    font-size: 0.8rem;
+    font-size: 1.08rem;
   }
 }
 
-/* Native <dialog> modal & drawer scroll containment (Modern Web Guidance) */
-dialog:modal {
-  overscroll-behavior: contain;
-  color: var(--hc-ink);
-  background: transparent;
-  padding: 0;
-  border: 0;
-  max-width: none;
-  max-height: none;
-}
-
-dialog::backdrop {
-  background: rgba(18, 10, 20, 0.52);
+/* Full-screen / Side-panel Overlays (zero mini-windows) */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 10, 22, 0.48);
   backdrop-filter: blur(4px);
-  overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Left slide-in Navigation Drawer */
-dialog.drawer-left {
-  margin: 0 auto 0 0;
-  width: min(84dvw, 340px);
-  height: 100svh;
-  max-height: 100svh;
-  opacity: 0;
-  transform: translateX(-100%);
-  transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.24s allow-discrete,
-    overlay 0.24s allow-discrete;
+.panel-left {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  width: min(86dvw, 340px);
+  height: 100dvh;
+  overscroll-behavior: contain;
 }
 
-dialog.drawer-left[open] {
-  opacity: 1;
-  transform: translateX(0);
+.panel-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 70;
+  width: min(100dvw, 440px);
+  height: 100dvh;
+  overscroll-behavior: contain;
 }
 
-@starting-style {
-  dialog.drawer-left[open] {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-}
-
-/* Right slide-in Cart / Filter Drawer */
-dialog.drawer-right {
-  margin: 0 0 0 auto;
-  width: min(100dvw, 430px);
-  height: 100svh;
-  max-height: 100svh;
-  opacity: 0;
-  transform: translateX(100%);
-  transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.24s allow-discrete,
-    overlay 0.24s allow-discrete;
-}
-
-dialog.drawer-right[open] {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-@starting-style {
-  dialog.drawer-right[open] {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
-
-/* Bottom Sheet on mobile, Centered Modal on desktop (QuickView, Quiz, Filter) */
-dialog.sheet-modal {
-  margin: auto 0 0 0;
+.panel-product {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
   width: 100dvw;
-  max-height: 92svh;
-  opacity: 0;
-  transform: translateY(100%);
-  transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    display 0.26s allow-discrete,
-    overlay 0.26s allow-discrete;
-}
-
-dialog.sheet-modal[open] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@starting-style {
-  dialog.sheet-modal[open] {
-    opacity: 0;
-    transform: translateY(100%);
-  }
+  height: 100dvh;
+  overscroll-behavior: contain;
 }
 
 @media (min-width: 768px) {
-  dialog.sheet-modal {
-    margin: auto;
-    width: min(92vw, 900px);
-    max-height: min(88svh, 800px);
-    transform: translateY(16px) scale(0.985);
-  }
-  dialog.sheet-modal[open] {
-    transform: translateY(0) scale(1);
-  }
-  @starting-style {
-    dialog.sheet-modal[open] {
-      opacity: 0;
-      transform: translateY(16px) scale(0.985);
-    }
+  .panel-product {
+    inset: 0 0 0 auto;
+    width: min(92dvw, 560px);
+    height: 100dvh;
   }
 }
 
-dialog::backdrop {
-  opacity: 0;
-  transition:
-    opacity 0.22s ease,
-    display 0.22s allow-discrete,
-    overlay 0.22s allow-discrete;
-}
-
-dialog[open]::backdrop {
-  opacity: 1;
-}
-
-@starting-style {
-  dialog[open]::backdrop {
-    opacity: 0;
-  }
-}
-
-/* Safe area padding for iPhone notch / home indicator */
 .safe-pb {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-/* Micro-interactions respecting reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   .hover-lift {
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
@@ -310,15 +249,15 @@ dialog[open]::backdrop {
     transform: translateY(-2px);
   }
   .img-zoom {
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .group:hover .img-zoom {
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
   @keyframes toast-in {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
