@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { saveCatalogState } from '../lib/storeMemory';
 import { withBase } from '../types/store';
 
@@ -12,26 +13,31 @@ const SLIDES = [
     src: '/images/hero-slide-1.webp',
     alt: 'Línea botánica original Origen Botánico con extractos naturales colombianos',
     brand: 'Origen Botánico',
-    caption: 'Origen Botánico · Línea S.O.S.',
+    captionEs: 'Origen Botánico · Línea S.O.S.',
+    captionEn: 'Origen Botánico · S.O.S. Line',
     objectPos: 'object-center',
   },
   {
     src: '/images/hero-slide-2.webp',
     alt: 'Kit Anticaída de Romero Anyeluz con envases originales etiquetados',
     brand: 'Anyeluz',
-    caption: 'Anyeluz · Ritual Romero',
+    captionEs: 'Anyeluz · Ritual Romero',
+    captionEn: 'Anyeluz · Rosemary Ritual',
     objectPos: 'object-center',
   },
   {
     src: '/images/hero-slide-3.webp',
     alt: 'Shampoo Bio-repolarizador Milagros con extracto natural de coco',
     brand: 'Milagros',
-    caption: 'Milagros · Bio-Repolarización',
+    captionEs: 'Milagros · Bio-Repolarización',
+    captionEn: 'Milagros · Bio-Repolarization',
     objectPos: 'object-center',
   },
 ];
 
 export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -46,6 +52,7 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
   }, [paused]);
 
   const currentSlide = SLIDES[active];
+  const caption = lang === 'en' ? currentSlide.captionEn : currentSlide.captionEs;
 
   const goBrand = (brand: string) => {
     saveCatalogState({ brand, need: 'ALL', category: 'ALL', onlyKits: false, scrollY: 0 });
@@ -72,29 +79,26 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
             );
           })}
 
-          {/* Degradado sutil inferior para legibilidad sin cajas */}
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-10"
             aria-hidden="true"
           />
 
-          {/* Pie editorial limpio sobre la foto (sin cápsula) */}
           <div className="absolute inset-x-4 bottom-3.5 z-20 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => goBrand(currentSlide.brand)}
               className="text-left text-xs sm:text-sm font-medium text-white/95 hover:text-white underline decoration-white/40 underline-offset-4 cursor-pointer truncate"
             >
-              {currentSlide.caption}
+              {caption}
             </button>
 
-            {/* Controles minimalistas sin cápsula */}
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? 'Reanudar presentación' : 'Pausar presentación'}
-                className="h-7 w-7 inline-flex items-center justify-center rounded-full text-white/90 hover:text-white hover:bg-white/15 cursor-pointer"
+                aria-label={paused ? t.heroPlay : t.heroPause}
+                className="h-7 w-7 inline-flex items-center justify-center text-white/90 hover:text-white cursor-pointer"
               >
                 {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
               </button>
@@ -104,9 +108,9 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
                     key={s.src}
                     type="button"
                     onClick={() => setActive(idx)}
-                    aria-label={`Escena ${idx + 1}: ${s.caption}`}
+                    aria-label={lang === 'en' ? s.captionEn : s.captionEs}
                     aria-current={idx === active ? 'true' : undefined}
-                    className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
+                    className={`h-1.5 transition-[width,background-color] duration-200 cursor-pointer ${
                       idx === active ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
                     }`}
                   />
@@ -128,46 +132,53 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
             </div>
 
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#5E1168] mb-2">
-              Palma de Mallorca · España
+              {t.heroEyebrow}
             </p>
 
-            <h1 className="t-h1 uppercase text-[#5E1168]" aria-label="Cuidado capilar colombiano">
+            <h1 className="t-h1 uppercase text-[#5E1168]" aria-label={t.heroTitleAria}>
               <span aria-hidden="true">
-                Cuidado capilar
+                {t.heroTitleLine1}
                 <br />
-                <span>
-                  <span className="text-[#EAB308]">COLOM</span>
-                  <span className="text-[#185AE1]">BI</span>
-                  <span className="text-[#DC1834]">ANO</span>
-                </span>
+                {lang === 'en' ? (
+                  <span>
+                    <span className="text-[#EAB308]">HA</span>
+                    <span className="text-[#185AE1]">IR </span>
+                    <span className="text-[#DC1834]">CARE</span>
+                  </span>
+                ) : (
+                  <span>
+                    <span className="text-[#EAB308]">COLOM</span>
+                    <span className="text-[#185AE1]">BI</span>
+                    <span className="text-[#DC1834]">ANO</span>
+                  </span>
+                )}
               </span>
             </h1>
 
             <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#4A4248] max-w-md mx-auto lg:mx-0">
-              Fórmulas botánicas originales para hidratar, fortalecer y devolverle la vida a tu cabello desde el primer lavado.
+              {t.heroDesc}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-5">
               <a
                 href={withBase(base, '/catalogo/')}
-                className="btn-press h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold tracking-wide shadow-[0_10px_24px_rgba(94,17,104,0.22)] hover:bg-[#E91E63] inline-flex items-center gap-2"
+                className="btn-press h-12 px-7 rounded-md bg-[#5E1168] text-white text-sm font-semibold tracking-wide hover:bg-[#E91E63] inline-flex items-center gap-2"
               >
-                <span>Explorar catálogo</span>
+                <span>{t.heroCta}</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
                 href="#quienes-somos"
-                className="text-sm font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4 py-2 px-1 transition-colors"
+                className="text-sm font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4 py-2 transition-colors"
               >
-                Quiénes somos
+                {t.heroSecondary}
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Separador editorial tricolor Colombia */}
       <div className="colombia-divider" aria-hidden="true" />
     </section>
   );

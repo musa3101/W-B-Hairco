@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { mergeLivePrices } from '../lib/livePrices';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
+import { useScrollReveal } from '../lib/scrollReveal';
 import {
   addItemToCart,
   clearCart,
@@ -29,6 +31,8 @@ interface CatalogViewProps {
 }
 
 export default function CatalogView({ products: initialProducts, taxonomy, base }: CatalogViewProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [hydrated, setHydrated] = useState(false);
   const [filters, setFilters] = useState<CatalogMemoryState>({
@@ -48,6 +52,8 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [toastProduct, setToastProduct] = useState<Product | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+
+  useScrollReveal([hydrated, recentProducts.length]);
 
   useEffect(() => {
     mergeLivePrices(base, initialProducts).then(setProducts);
@@ -204,7 +210,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F9]">
+    <div className="min-h-screen flex flex-col bg-white">
       <SiteHeader
         base={base}
         products={products}
@@ -212,76 +218,72 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Cabecera limpia de catálogo */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1">
-              Tienda Hair Co.
+              {t.catalogEyebrow}
             </p>
-            <h1 className="t-h1 text-[#141113]">Catálogo</h1>
+            <h1 className="t-h1 text-[#141113]">{t.catalogTitle}</h1>
           </div>
-          <p className="tabular-price text-sm font-semibold text-[#5E1168]">
-            {filteredProducts.length} de {products.length} productos
+          <p className="tabular-price text-xs sm:text-sm font-medium text-[#685E65]">
+            {t.catalogCount(filteredProducts.length, products.length)}
           </p>
         </div>
 
-        {/* Barra única sin ruido */}
-        <div className="rounded-2xl bg-white border border-[#EFE6EC] p-3.5 sm:p-4 mb-6 space-y-3">
-          <div className="flex flex-col sm:flex-row gap-2.5">
+        {/* Barra de búsqueda y tabs subrayados minimalistas (cero píldoras, cero cajas) */}
+        <div className="mb-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-[#EFE6EC] pb-3">
             <div className="relative flex-1">
-              <Search className="h-4 w-4 text-[#70666D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-4 w-4 text-[#685E65] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="catalog-search"
                 ref={searchRef}
                 type="search"
                 value={filters.query}
                 onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-                placeholder="Buscar producto, marca o ingrediente"
-                aria-label="Buscar productos"
-                className="w-full h-11 rounded-full bg-[#FAF7F9] border border-[#EFE6EC] pl-10 pr-4 text-sm text-[#141113] placeholder:text-[#70666D] focus:outline-none focus:border-[#5E1168]"
+                placeholder={t.catalogSearchPlaceholder}
+                aria-label={t.navSearchAria}
+                className="w-full h-10 bg-transparent pl-6 pr-2 text-sm text-[#141113] placeholder:text-[#685E65] focus:outline-none"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
-              className={`h-11 px-5 rounded-full border text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 ${
-                activeFilterCount > 0
-                  ? 'bg-[#5E1168] border-[#5E1168] text-white'
-                  : 'bg-white border-[#DECBD7] text-[#5E1168] hover:border-[#5E1168]'
-              }`}
+              className="btn-press h-10 px-1 text-xs sm:text-sm font-semibold text-[#141113] hover:text-[#5E1168] inline-flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-auto"
             >
-              <SlidersHorizontal className="h-4 w-4" />
+              <SlidersHorizontal className="h-4 w-4 stroke-[1.7]" />
               <span>
-                Filtrar y ordenar{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+                {t.catalogFilterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
               </span>
             </button>
           </div>
 
-          {/* 1 sola fila horizontal limpia de colecciones */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          {/* 1 sola fila horizontal de tabs subrayados */}
+          <div className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b border-[#EFE6EC]">
             <button
               type="button"
               onClick={resetAll}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`shrink-0 pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 activeFilterCount === 0 && !filters.query
-                  ? 'bg-[#5E1168] border-[#5E1168] text-white'
-                  : 'bg-[#FAF7F9] border-[#EFE6EC] text-[#4A4248]'
+                  ? 'border-[#5E1168] text-[#5E1168] font-bold'
+                  : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
               }`}
             >
-              Todos
+              {t.catalogAll}
             </button>
             <button
               type="button"
               onClick={() => setFilters((f) => ({ ...f, onlyKits: !f.onlyKits }))}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`shrink-0 pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 filters.onlyKits
-                  ? 'bg-[#E91E63] border-[#E91E63] text-white'
-                  : 'bg-white border-[#EFE6EC] text-[#4A4248]'
+                  ? 'border-[#E91E63] text-[#E91E63] font-bold'
+                  : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
               }`}
             >
-              Kits y Dúos
+              {t.catalogKits}
             </button>
             {taxonomy.needs.slice(0, 5).map((n) => (
               <button
@@ -290,10 +292,10 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                 onClick={() =>
                   setFilters((f) => ({ ...f, need: f.need === n.id ? 'ALL' : n.id }))
                 }
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`shrink-0 pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                   filters.need === n.id
-                    ? 'bg-[#5E1168] border-[#5E1168] text-white'
-                    : 'bg-white border-[#EFE6EC] text-[#4A4248] hover:border-[#5E1168]'
+                    ? 'border-[#5E1168] text-[#5E1168] font-bold'
+                    : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
                 }`}
               >
                 {n.shortLabel}
@@ -302,38 +304,36 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
           </div>
 
           {(activeFilterCount > 0 || filters.query.trim() !== '') && (
-            <div className="flex items-center justify-between pt-2 border-t border-[#F3ECF0] text-xs">
-              <span className="text-[#70666D]">
-                Memoria activa: tus filtros se conservan al navegar
-              </span>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#685E65]">{t.catalogMemoryNote}</span>
               <button
                 type="button"
                 onClick={resetAll}
-                className="font-bold text-[#E91E63] hover:underline cursor-pointer"
+                className="font-semibold text-[#E91E63] underline underline-offset-4 cursor-pointer"
               >
-                Limpiar todo
+                {t.catalogClearAll}
               </button>
             </div>
           )}
         </div>
 
-        {/* Grid 2-col móvil / 3-col tablet / 4-col desktop */}
+        {/* Grid 2-col móvil / 3-col tablet / 4-col desktop estilo Pull&Bear */}
         {filteredProducts.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#EFE6EC] py-16 px-6 text-center">
-            <h2 className="t-h2 text-[#141113]">No hay coincidencias</h2>
-            <p className="mt-2 text-sm text-[#70666D]">
-              Prueba limpiando los filtros o cambiando el término de búsqueda.
+          <div className="py-16 px-4 text-center">
+            <h2 className="t-h2 text-[#141113]">{t.catalogNoResultsTitle}</h2>
+            <p className="mt-2 text-sm text-[#685E65]">
+              {t.catalogNoResultsDesc}
             </p>
             <button
               type="button"
               onClick={resetAll}
-              className="mt-6 h-11 px-6 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] cursor-pointer"
+              className="btn-press mt-6 h-11 px-6 rounded-md bg-[#5E1168] text-white text-sm font-semibold hover:bg-[#E91E63] cursor-pointer"
             >
-              Ver los {products.length} productos
+              {t.catalogShowAll(products.length)}
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -350,11 +350,11 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
 
         {/* Memoria de vistos recientemente */}
         {recentProducts.length > 0 && (
-          <section className="mt-14 pt-10 border-t border-[#EFE6EC]">
-            <h2 className="t-h2 text-[#141113] mb-5">Vistos recientemente</h2>
-            <div className="snap-track gap-3 sm:gap-4 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+          <section className="reveal mt-16 pt-10 border-t border-[#EFE6EC]">
+            <h2 className="t-h2 text-[#141113] mb-6">{t.catalogRecentTitle}</h2>
+            <div className="snap-track gap-4 -mx-4 px-4 sm:mx-0 sm:px-0">
               {recentProducts.map((product) => (
-                <div key={product.id} className="snap-item w-[46vw] max-w-[200px]">
+                <div key={product.id} className="snap-item w-[46vw] max-w-[210px]">
                   <ProductCard
                     product={product}
                     base={base}
@@ -373,7 +373,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
       <div className="colombia-divider" aria-hidden="true" />
       <SiteFooter base={base} />
 
-      {/* Panel lateral de filtros y ordenación con fondo congelado */}
+      {/* Panel lateral de filtros y ordenación minimalista */}
       {filterOpen && (
         <div
           className="overlay-backdrop"
@@ -387,25 +387,25 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
             className="panel-right bg-white flex flex-col shadow-2xl border-l border-[#EFE6EC]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 h-16 border-b border-[#EFE6EC]">
-              <h2 id="catalog-filter-title" className="font-display text-2xl font-bold text-[#141113]">
-                Filtrar y ordenar
+            <div className="flex items-center justify-between px-6 h-14 border-b border-[#EFE6EC]">
+              <h2 id="catalog-filter-title" className="font-sans text-sm font-bold tracking-wide text-[#141113]">
+                {t.catalogFilterBtn}
               </h2>
               <button
                 type="button"
                 onClick={() => setFilterOpen(false)}
-                aria-label="Cerrar filtros"
-                className="h-9 w-9 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-[#FDF2F7] cursor-pointer"
+                aria-label={t.navCloseMenu}
+                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-6 space-y-7">
               {/* Orden */}
               <div>
-                <label htmlFor="sort-select" className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168] mb-2">
-                  Ordenar por
+                <label htmlFor="sort-select" className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-2">
+                  {t.catalogSortLabel}
                 </label>
                 <select
                   id="sort-select"
@@ -416,31 +416,31 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                       sort: e.target.value as CatalogMemoryState['sort'],
                     }))
                   }
-                  className="w-full h-11 rounded-xl border border-[#DECBD7] bg-white px-3.5 text-sm font-medium"
+                  className="w-full h-11 border-b border-[#DECBD7] bg-transparent text-sm font-medium focus:outline-none focus:border-[#5E1168]"
                 >
-                  <option value="featured">Destacados</option>
-                  <option value="price-asc">Precio: menor a mayor</option>
-                  <option value="price-desc">Precio: mayor a menor</option>
-                  <option value="name">Nombre A–Z</option>
+                  <option value="featured">{t.catalogSortFeatured}</option>
+                  <option value="price-asc">{t.catalogSortPriceAsc}</option>
+                  <option value="price-desc">{t.catalogSortPriceDesc}</option>
+                  <option value="name">{t.catalogSortName}</option>
                 </select>
               </div>
 
               {/* Marca */}
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168] mb-2.5">
-                  Marca
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-3">
+                  {t.catalogBrandLabel}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-4 gap-y-2.5">
                   <button
                     type="button"
                     onClick={() => setFilters((f) => ({ ...f, brand: 'ALL' }))}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border cursor-pointer ${
+                    className={`text-xs pb-0.5 border-b cursor-pointer transition-colors ${
                       filters.brand === 'ALL'
-                        ? 'bg-[#5E1168] border-[#5E1168] text-white'
-                        : 'bg-white border-[#DECBD7] text-[#4A4248]'
+                        ? 'border-[#5E1168] text-[#5E1168] font-bold'
+                        : 'border-transparent text-[#4A4248] hover:text-[#141113]'
                     }`}
                   >
-                    Todas
+                    {t.catalogAllFemale}
                   </button>
                   {taxonomy.brands.map((b) => (
                     <button
@@ -452,10 +452,10 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                           brand: f.brand === b.name ? 'ALL' : b.name,
                         }))
                       }
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border cursor-pointer ${
+                      className={`text-xs pb-0.5 border-b cursor-pointer transition-colors ${
                         filters.brand === b.name
-                          ? 'bg-[#5E1168] border-[#5E1168] text-white'
-                          : 'bg-white border-[#DECBD7] text-[#4A4248]'
+                          ? 'border-[#5E1168] text-[#5E1168] font-bold'
+                          : 'border-transparent text-[#4A4248] hover:text-[#141113]'
                       }`}
                     >
                       {b.name} ({b.count})
@@ -466,20 +466,20 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
 
               {/* Necesidad */}
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168] mb-2.5">
-                  Necesidad capilar
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-3">
+                  {t.catalogNeedLabel}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-4 gap-y-2.5">
                   <button
                     type="button"
                     onClick={() => setFilters((f) => ({ ...f, need: 'ALL' }))}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border cursor-pointer ${
+                    className={`text-xs pb-0.5 border-b cursor-pointer transition-colors ${
                       filters.need === 'ALL'
-                        ? 'bg-[#E91E63] border-[#E91E63] text-white'
-                        : 'bg-white border-[#DECBD7] text-[#4A4248]'
+                        ? 'border-[#E91E63] text-[#E91E63] font-bold'
+                        : 'border-transparent text-[#4A4248] hover:text-[#141113]'
                     }`}
                   >
-                    Todas
+                    {t.catalogAllFemale}
                   </button>
                   {taxonomy.needs.map((n) => (
                     <button
@@ -491,10 +491,10 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                           need: f.need === n.id ? 'ALL' : n.id,
                         }))
                       }
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border cursor-pointer ${
+                      className={`text-xs pb-0.5 border-b cursor-pointer transition-colors ${
                         filters.need === n.id
-                          ? 'bg-[#E91E63] border-[#E91E63] text-white'
-                          : 'bg-white border-[#DECBD7] text-[#4A4248]'
+                          ? 'border-[#E91E63] text-[#E91E63] font-bold'
+                          : 'border-transparent text-[#4A4248] hover:text-[#141113]'
                       }`}
                     >
                       {n.shortLabel} ({n.count})
@@ -505,16 +505,16 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
 
               {/* Categoría */}
               <div>
-                <label htmlFor="cat-select" className="block text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168] mb-2">
-                  Categoría
+                <label htmlFor="cat-select" className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-2">
+                  {t.catalogCategoryLabel}
                 </label>
                 <select
                   id="cat-select"
                   value={filters.category}
                   onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
-                  className="w-full h-11 rounded-xl border border-[#DECBD7] bg-white px-3.5 text-sm font-medium"
+                  className="w-full h-11 border-b border-[#DECBD7] bg-transparent text-sm font-medium focus:outline-none focus:border-[#5E1168]"
                 >
-                  <option value="ALL">Todas las categorías</option>
+                  <option value="ALL">{t.catalogAllCategories}</option>
                   {taxonomy.categories.map((c) => (
                     <option key={c.name} value={c.name}>
                       {c.name} ({c.count})
@@ -524,20 +524,20 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               </div>
             </div>
 
-            <div className="border-t border-[#EFE6EC] p-4 safe-pb flex gap-3">
+            <div className="border-t border-[#EFE6EC] p-5 safe-pb flex items-center gap-4">
               <button
                 type="button"
                 onClick={resetAll}
-                className="h-12 px-5 rounded-full border border-[#DECBD7] text-sm font-semibold text-[#5E1168] cursor-pointer"
+                className="text-xs font-semibold text-[#685E65] hover:text-[#141113] underline underline-offset-4 cursor-pointer"
               >
-                Limpiar
+                {t.catalogClear}
               </button>
               <button
                 type="button"
                 onClick={() => setFilterOpen(false)}
-                className="flex-1 h-12 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] transition-colors cursor-pointer tabular-price"
+                className="btn-press flex-1 h-12 rounded-md bg-[#5E1168] text-white text-sm font-semibold hover:bg-[#E91E63] cursor-pointer tabular-price"
               >
-                Ver {filteredProducts.length} productos
+                {t.catalogSeeCount(filteredProducts.length)}
               </button>
             </div>
           </aside>
@@ -557,7 +557,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
         open={cartOpen}
         base={base}
         items={cart}
-        suggestions={products.filter((p) => p.isBestSeller).slice(0, 3)}
+        suggestions={products.filter((p) => p.isBestSeller).slice(0, 6)}
         onClose={() => setCartOpen(false)}
         onUpdateQty={(id, delta) => handleSetQty(id, (cartQtyMap.get(id) || 0) + delta)}
         onQuickAdd={(p) => handleAdd(p, 1)}
@@ -569,7 +569,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
       />
 
       <CartToast
-        product={toastProduct}
+        product={cartOpen ? null : toastProduct}
         subtotal={cartSubtotal}
         base={base}
         onOpenCart={() => {

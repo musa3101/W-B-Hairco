@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { saveCatalogState } from '../lib/storeMemory';
 import { withBase } from '../types/store';
 
@@ -18,6 +19,8 @@ const OFFICIAL_BRANDS = [
 ];
 
 export function BrandMarquee({ base }: BrandMarqueeProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [paused, setPaused] = useState(false);
 
   const goBrand = (brandName: string) => {
@@ -33,7 +36,7 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       key={`${keyPrefix}-${item.name}`}
       type="button"
       onClick={() => goBrand(item.name)}
-      aria-label={item.label || `Ver productos de ${item.name}`}
+      aria-label={item.label || item.name}
       className="btn-press group shrink-0 w-36 sm:w-44 h-24 sm:h-28 px-2 flex items-center justify-center cursor-pointer"
     >
       <img
@@ -49,26 +52,26 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
     <section
       id="marcas"
       aria-labelledby="marcas-heading"
-      className="scroll-mt-20 py-9 sm:py-11 bg-white border-b border-[#EFE6EC]"
+      className="reveal scroll-mt-20 py-9 sm:py-11 bg-white border-b border-[#EFE6EC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1">
-            Marcas oficiales de Colombia
+            {t.brandsEyebrow}
           </p>
           <h2 id="marcas-heading" className="t-h2 text-[#141113]">
-            Nuestras casas botánicas
+            {t.brandsTitle}
           </h2>
         </div>
 
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? 'Reanudar pasarela de marcas' : 'Pausar pasarela de marcas'}
+          aria-label={paused ? t.brandsResume : t.brandsPause}
           className="text-xs font-semibold text-[#685E65] hover:text-[#5E1168] inline-flex items-center gap-1.5 py-1.5 px-2 cursor-pointer shrink-0 transition-colors"
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-          <span className="hidden sm:inline">{paused ? 'Reanudar' : 'Pausar'}</span>
+          <span className="hidden sm:inline">{paused ? t.brandsResume : t.brandsPause}</span>
         </button>
       </div>
 

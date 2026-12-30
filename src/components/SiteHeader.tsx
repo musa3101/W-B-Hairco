@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, Search, ShoppingBag, Truck, X } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import {
   loadCart,
   saveCatalogState,
@@ -21,6 +22,8 @@ export function SiteHeader({
   activePage,
   onOpenCart,
 }: SiteHeaderProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [cartCount, setCartCount] = useState(0);
   const [badgePop, setBadgePop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -79,22 +82,22 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="announcement-bar text-white text-[11px] sm:text-xs font-semibold tracking-wide py-2 px-4 text-center flex items-center justify-center gap-2">
+      <div className="announcement-bar text-white text-[11px] sm:text-xs font-medium tracking-wide py-2 px-4 text-center flex items-center justify-center gap-2">
         <Truck className="h-3.5 w-3.5 shrink-0 hidden sm:inline" aria-hidden="true" />
-        <span>Envío gratis en Península y Baleares desde 45 € · Entrega urgente 24–72 h</span>
+        <span>{t.announcement}</span>
       </div>
 
-      <header className="sticky top-0 z-40 bg-[#FDF2F7]/92 backdrop-blur-md border-b border-[#EFE6EC]">
+      <header className="sticky top-0 z-40 bg-[#FDF2F7]/94 backdrop-blur-md border-b border-[#EFE6EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
           {/* Izquierda: Menú móvil / Logo prioritario en desktop */}
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Abrir menú"
-              className="lg:hidden btn-press h-11 w-11 -ml-2 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white/80 cursor-pointer"
+              aria-label={t.navOpenMenu}
+              className="lg:hidden btn-press h-11 w-11 -ml-2 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
             >
-              <Menu className="h-5 w-5 stroke-[1.8]" />
+              <Menu className="h-5 w-5 stroke-[1.7]" />
             </button>
 
             <a
@@ -133,7 +136,7 @@ export function SiteHeader({
                 activePage === 'home' ? 'text-[#5E1168] font-bold' : ''
               }`}
             >
-              Inicio
+              {t.navHome}
             </a>
             <a
               href={catalogUrl}
@@ -141,42 +144,42 @@ export function SiteHeader({
                 activePage === 'catalog' ? 'text-[#5E1168] font-bold' : ''
               }`}
             >
-              Catálogo (64)
+              {t.navCatalog}
             </a>
             <a href={brandsUrl} className="transition-colors hover:text-[#5E1168]">
-              Marcas
+              {t.navBrands}
             </a>
             <a href={reviewsUrl} className="transition-colors hover:text-[#5E1168]">
-              Reseñas
+              {t.navReviews}
             </a>
             <a href={faqUrl} className="transition-colors hover:text-[#5E1168]">
-              FAQ
+              {t.navFaq}
             </a>
           </nav>
 
-          {/* Derecha: Búsqueda + Bolsa */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          {/* Derecha: Búsqueda + Cesta minimalista */}
+          <div className="flex items-center gap-1 sm:gap-3">
             <button
               type="button"
               onClick={goSearch}
-              aria-label="Buscar productos"
-              className="btn-press h-11 w-11 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white/80 hover:text-[#5E1168] cursor-pointer"
+              aria-label={t.navSearchAria}
+              className="btn-press h-11 w-11 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
             >
-              <Search className="h-[18px] w-[18px] stroke-[1.8]" />
+              <Search className="h-[18px] w-[18px] stroke-[1.7]" />
             </button>
 
             <button
               type="button"
               onClick={onOpenCart}
-              aria-label={`Abrir bolsa (${cartCount} productos)`}
-              className="btn-press relative h-11 px-2.5 lg:px-4 rounded-full inline-flex items-center gap-2 text-[#141113] lg:bg-[#5E1168] lg:text-white lg:hover:bg-[#E91E63] cursor-pointer"
+              aria-label={t.navBagAria(cartCount)}
+              className="btn-press relative h-11 px-2 inline-flex items-center gap-1.5 text-[#141113] hover:text-[#5E1168] cursor-pointer"
             >
-              <ShoppingBag className="h-[18px] w-[18px] stroke-[1.8]" />
-              <span className="hidden lg:inline text-xs font-bold tracking-wide">
-                Bolsa
+              <ShoppingBag className="h-[18px] w-[18px] stroke-[1.7]" />
+              <span className="hidden lg:inline text-sm font-medium">
+                {t.navBag}
               </span>
               <span
-                className={`tabular-price absolute top-1.5 right-0.5 lg:static inline-flex h-[18px] min-w-[18px] lg:h-5 lg:min-w-[20px] items-center justify-center rounded-full bg-[#E91E63] lg:bg-white px-1 text-[10px] lg:text-[11px] font-bold text-white lg:text-[#5E1168] ${
+                className={`tabular-price text-xs font-bold text-[#E91E63] ${
                   badgePop ? 'badge-pop' : ''
                 }`}
               >
@@ -187,7 +190,7 @@ export function SiteHeader({
         </div>
       </header>
 
-      {/* Menú móvil deslizable con fondo 100% congelado */}
+      {/* Menú móvil deslizable limpio */}
       {menuOpen && (
         <div
           className="overlay-backdrop"
@@ -208,8 +211,8 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                aria-label="Cerrar menú"
-                className="btn-press h-10 w-10 inline-flex items-center justify-center rounded-full bg-white border border-[#EFE6EC] text-[#5E1168] cursor-pointer"
+                aria-label={t.navCloseMenu}
+                className="btn-press h-10 w-10 inline-flex items-center justify-center text-[#5E1168] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -217,63 +220,59 @@ export function SiteHeader({
 
             <div className="colombia-divider" aria-hidden="true" />
 
-            <nav className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-1.5">
+            <nav className="flex-1 overflow-y-auto px-5 py-3 flex flex-col divide-y divide-[#F3ECF0]">
               <a
                 href={homeUrl}
                 onClick={() => setMenuOpen(false)}
-                className={`py-3 px-4 rounded-xl text-base font-semibold transition-colors ${
-                  activePage === 'home'
-                    ? 'bg-[#FDF2F7] text-[#5E1168]'
-                    : 'text-[#141113] hover:bg-[#FAF7F9]'
+                className={`py-3.5 text-sm font-medium transition-colors ${
+                  activePage === 'home' ? 'text-[#5E1168] font-bold' : 'text-[#141113]'
                 }`}
               >
-                Inicio
+                {t.navHome}
               </a>
               <a
                 href={catalogUrl}
                 onClick={() => setMenuOpen(false)}
-                className={`py-3 px-4 rounded-xl text-base font-semibold transition-colors ${
-                  activePage === 'catalog'
-                    ? 'bg-[#FDF2F7] text-[#5E1168]'
-                    : 'text-[#141113] hover:bg-[#FAF7F9]'
+                className={`py-3.5 text-sm font-medium transition-colors ${
+                  activePage === 'catalog' ? 'text-[#5E1168] font-bold' : 'text-[#141113]'
                 }`}
               >
-                Catálogo completo (64)
+                {t.navCatalog}
               </a>
               <a
                 href={`${catalogUrl}?kits=1`}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 px-4 rounded-xl text-base font-semibold text-[#141113] hover:bg-[#FAF7F9]"
+                className="py-3.5 text-sm font-medium text-[#141113]"
               >
-                Kits y Dúos
+                {t.navKits}
               </a>
               <a
                 href={brandsUrl}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 px-4 rounded-xl text-base font-semibold text-[#141113] hover:bg-[#FAF7F9]"
+                className="py-3.5 text-sm font-medium text-[#141113]"
               >
-                Marcas oficiales
+                {t.navBrandsFull}
               </a>
               <a
                 href={reviewsUrl}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 px-4 rounded-xl text-base font-semibold text-[#141113] hover:bg-[#FAF7F9]"
+                className="py-3.5 text-sm font-medium text-[#141113]"
               >
-                Qué dicen nuestras clientas
+                {t.navReviewsFull}
               </a>
               <a
                 href={faqUrl}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 px-4 rounded-xl text-base font-semibold text-[#141113] hover:bg-[#FAF7F9]"
+                className="py-3.5 text-sm font-medium text-[#141113]"
               >
-                Preguntas frecuentes
+                {t.navFaqFull}
               </a>
               <a
                 href={shippingUrl}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 px-4 rounded-xl text-base font-semibold text-[#141113] hover:bg-[#FAF7F9]"
+                className="py-3.5 text-sm font-medium text-[#141113]"
               >
-                Envíos y devoluciones
+                {t.navShipping}
               </a>
             </nav>
 
@@ -282,10 +281,10 @@ export function SiteHeader({
                 href="https://wa.me/34656554489"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press h-11 w-full rounded-full bg-[#5E1168] text-white text-xs font-bold inline-flex items-center justify-center gap-2 hover:bg-[#E91E63]"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4"
               >
-                <MessageCircle className="h-4 w-4 text-[#F09BC2]" />
-                <span>Asesoría capilar por WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[#E91E63]" />
+                <span>{t.navWhatsApp}</span>
               </a>
               <div className="text-xs text-[#685E65]">
                 <p className="font-semibold text-[#141113]">Hair Co. · Palma de Mallorca</p>

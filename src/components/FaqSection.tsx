@@ -1,4 +1,5 @@
 import { ChevronDown, MessageCircle } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
 
 interface FaqSectionProps {
@@ -33,22 +34,25 @@ const FAQS = [
 ];
 
 export function FaqSection({ base }: FaqSectionProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
+
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-20 py-12 lg:py-20 bg-white"
+      className="reveal scroll-mt-20 py-12 lg:py-20 bg-white"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-2">
-            Dudas frecuentes
+            {t.faqEyebrow}
           </p>
           <h2 id="faq-heading" className="t-h2 text-[#141113]">
-            Todo lo que necesitas saber antes de pedir
+            {t.faqTitle}
           </h2>
           <p className="mt-2 text-sm text-[#685E65]">
-            Envíos, autenticidad y cuidado capilar colombiano explicado claro.
+            {t.faqSubtitle}
           </p>
         </div>
 
@@ -77,24 +81,24 @@ export function FaqSection({ base }: FaqSectionProps) {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pt-2">
           <div>
             <p className="text-sm font-bold text-[#141113]">
-              ¿Tienes otra duda o quieres asesoría capilar?
+              {t.faqMoreTitle}
             </p>
             <p className="text-xs text-[#685E65] mt-0.5">
-              Consulta nuestros plazos de entrega o escribe directo a María.
+              {t.faqMoreSubtitle}
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-5 shrink-0">
             <a
               href={withBase(base, '/envios-y-devoluciones/')}
               className="text-xs font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4"
             >
-              Envíos y devoluciones
+              {t.faqShippingLink}
             </a>
             <a
               href="https://wa.me/34656554489"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press h-10 px-5 rounded-full bg-[#5E1168] text-white text-xs font-bold hover:bg-[#E91E63] inline-flex items-center gap-1.5"
+              className="btn-press h-10 px-5 rounded-md bg-[#5E1168] text-white text-xs font-semibold hover:bg-[#E91E63] inline-flex items-center gap-1.5"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[#F09BC2]" />
               <span>WhatsApp 656 554 489</span>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Lock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Lock, Minus, Plus, Trash2, X } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
 import { formatEUR, withBase, type CartItem, type Product } from '../types/store';
 
@@ -28,6 +29,9 @@ export function CartDrawer({
   onRemove,
   onClear,
 }: CartDrawerProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
+
   useEffect(() => {
     if (!open) return;
     lockBodyScroll();
@@ -61,196 +65,196 @@ export function CartDrawer({
         className="panel-right bg-white flex flex-col shadow-2xl border-l border-[#EFE6EC]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header limpio */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-[#EFE6EC] bg-[#FDF2F7]/60 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <h2 id="cart-drawer-title" className="font-display text-2xl font-bold text-[#141113]">
-              Tu bolsa
+        {/* Cabecera minimalista estilo Pull&Bear */}
+        <div className="flex items-center justify-between px-5 h-14 border-b border-[#EFE6EC] bg-white shrink-0">
+          <div className="flex items-baseline gap-2">
+            <h2 id="cart-drawer-title" className="font-sans text-sm font-bold tracking-wide text-[#141113]">
+              {t.cartTitle}
             </h2>
-            <span className="tabular-price rounded-full bg-white border border-[#EFE6EC] px-2.5 py-0.5 text-xs font-bold text-[#5E1168]">
-              {totalCount}
-            </span>
+            {totalCount > 0 && (
+              <span className="tabular-price text-xs text-[#685E65]">
+                ({totalCount})
+              </span>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar bolsa"
-            className="btn-press h-9 w-9 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white cursor-pointer"
+            aria-label={t.cartClose}
+            className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5 stroke-[1.6]" />
           </button>
         </div>
 
-        {/* Barra minimalista de envío gratis */}
-        <div className="px-5 py-3 bg-[#FAF7F9] border-b border-[#EFE6EC] shrink-0">
-          <p className="text-xs font-medium text-[#4A4248] mb-2">
+        {/* Barra fina de envío gratis */}
+        <div className="px-5 py-2.5 bg-[#FAF7F9] border-b border-[#EFE6EC] shrink-0">
+          <p className="text-[11px] font-medium text-[#4A4248] mb-1.5 text-center">
             {remaining > 0 ? (
               <>
-                Te faltan <strong className="tabular-price text-[#5E1168]">{formatEUR(remaining)}</strong> para envío gratis
+                {t.cartFreeMissing}{' '}
+                <strong className="tabular-price text-[#5E1168]">{formatEUR(remaining)}</strong>{' '}
+                {t.cartFreeRemaining}
               </>
             ) : (
-              <span className="font-semibold text-[#5E1168]">Envío gratis desbloqueado</span>
+              <span className="font-semibold text-[#5E1168]">{t.cartFreeUnlocked}</span>
             )}
           </p>
-          <div className="h-1.5 w-full rounded-full bg-[#EFE6EC] overflow-hidden">
+          <div className="h-[2px] w-full bg-[#EFE6EC] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#E91E63] to-[#5E1168] transition-[width] duration-300"
+              className="h-full bg-[#5E1168] transition-[width] duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        {/* Artículos */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 divide-y divide-[#F3ECF0]">
+        {/* Artículos o estado vacío estilo Pull&Bear */}
+        <div className="flex-1 overflow-y-auto overscroll-contain">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center text-center py-10 px-2">
-              <div className="h-14 w-14 rounded-full bg-[#FDF2F7] border border-[#EFE6EC] flex items-center justify-center mb-4">
-                <ShoppingBag className="h-6 w-6 text-[#E91E63] stroke-[1.7]" />
+            <div className="flex flex-col h-full">
+              <div className="py-12 px-6 text-center">
+                <p className="font-sans text-base font-bold text-[#141113]">
+                  {t.cartEmptyTitle}
+                </p>
+                <p className="mt-2 text-xs sm:text-sm text-[#685E65] max-w-[260px] mx-auto leading-relaxed">
+                  {t.cartEmptySub}
+                </p>
               </div>
-              <p className="font-display text-2xl font-semibold text-[#141113]">
-                Tu bolsa está vacía
-              </p>
-              <p className="mt-1.5 text-sm text-[#685E65] max-w-xs">
-                Explora los 64 productos botánicos originales o añade un favorito para empezar.
-              </p>
-              <a
-                href={withBase(base, '/catalogo/')}
-                onClick={onClose}
-                className="btn-press mt-5 h-11 px-6 rounded-full bg-[#5E1168] text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-[#E91E63]"
-              >
-                Ir al catálogo
-              </a>
 
               {suggestions.length > 0 && onQuickAdd && (
-                <div className="mt-8 pt-6 border-t border-[#EFE6EC] w-full text-left">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-3">
-                    Favoritos para empezar tu rutina
+                <div className="px-5 pb-8 pt-2">
+                  <p className="text-xs font-bold text-[#141113] mb-4">
+                    {t.cartRecommended}
                   </p>
-                  <div className="space-y-2.5">
-                    {suggestions.slice(0, 3).map((prod) => (
-                      <div
-                        key={prod.id}
-                        className="flex items-center gap-3 rounded-2xl border border-[#EFE6EC] bg-[#FAF7F9] p-2.5"
-                      >
-                        <div className="h-12 w-12 shrink-0 rounded-xl bg-white border border-[#EFE6EC] p-1 flex items-center justify-center">
+                  <div className="grid grid-cols-3 gap-x-2.5 gap-y-5 items-start">
+                    {suggestions.slice(0, 6).map((prod) => (
+                      <div key={prod.id} className="flex flex-col items-center text-center min-w-0">
+                        <div className="aspect-square w-full bg-[#FAF7F9] p-1.5 flex items-center justify-center mb-2 overflow-hidden">
                           <img
                             src={withBase(base, prod.mainImage)}
                             alt={prod.name}
-                            className="h-full w-full object-contain"
+                            className="max-h-full max-w-full object-contain"
                           />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-[#141113] line-clamp-1 truncate">
-                            {prod.name}
-                          </p>
-                          <p className="tabular-price text-xs font-bold text-[#5E1168]">
-                            {formatEUR(prod.price)}
-                          </p>
-                        </div>
+                        <span className="tabular-price text-xs font-medium text-[#141113]">
+                          {formatEUR(prod.price)}
+                        </span>
                         <button
                           type="button"
                           onClick={() => onQuickAdd(prod)}
-                          className="btn-press h-8 px-3 rounded-full bg-[#5E1168] text-white text-[11px] font-bold hover:bg-[#E91E63] shrink-0 cursor-pointer inline-flex items-center gap-1"
+                          aria-label={t.cardAdd(prod.name)}
+                          className="btn-press mt-1 h-8 w-8 inline-flex items-center justify-center text-[#141113] hover:text-[#E91E63] cursor-pointer"
                         >
-                          <Plus className="h-3 w-3" />
-                          <span>Añadir</span>
+                          <Plus className="h-4 w-4 stroke-[1.5]" />
                         </button>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
+
+              <div className="mt-auto px-5 pb-6 pt-4 text-center">
+                <a
+                  href={withBase(base, '/catalogo/')}
+                  onClick={onClose}
+                  className="text-xs font-semibold text-[#5E1168] underline underline-offset-4 hover:text-[#E91E63]"
+                >
+                  {t.cartExplore}
+                </a>
+              </div>
             </div>
           ) : (
-            items.map(({ product, quantity }) => (
-              <div key={product.id} className="py-4 first:pt-1 flex gap-3.5">
-                <div className="h-20 w-20 shrink-0 rounded-xl bg-white border border-[#EFE6EC] p-1.5 flex items-center justify-center">
-                  <img
-                    src={withBase(base, product.mainImage)}
-                    alt={product.name}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0 flex flex-col justify-between">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#685E65]">
-                        {product.brand}
-                      </p>
-                      <h3 className="text-sm font-semibold text-[#141113] line-clamp-2 leading-snug">
-                        {product.name}
-                      </h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onRemove(product.id)}
-                      aria-label={`Eliminar ${product.name}`}
-                      className="text-[#685E65] hover:text-[#DC1834] p-1 cursor-pointer shrink-0"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+            <div className="px-5 py-2 divide-y divide-[#EFE6EC]">
+              {items.map(({ product, quantity }) => (
+                <div key={product.id} className="py-4 flex gap-3.5">
+                  <div className="h-24 w-20 shrink-0 bg-[#FAF7F9] p-1.5 flex items-center justify-center">
+                    <img
+                      src={withBase(base, product.mainImage)}
+                      alt={product.name}
+                      className="h-full w-full object-contain"
+                    />
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between">
-                    <div className="inline-flex items-center rounded-full border border-[#EFE6EC] bg-[#FAF7F9]">
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#685E65]">
+                          {product.brand}
+                        </p>
+                        <h3 className="text-xs sm:text-sm font-medium text-[#141113] line-clamp-2 leading-snug mt-0.5">
+                          {product.name}
+                        </h3>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => onUpdateQty(product.id, -1)}
-                        aria-label="Restar unidad"
-                        className="btn-press h-8 w-8 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white cursor-pointer"
+                        onClick={() => onRemove(product.id)}
+                        aria-label={t.cartRemoveItem(product.name)}
+                        className="text-[#685E65] hover:text-[#DC1834] p-1 cursor-pointer shrink-0"
                       >
-                        <Minus className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4 stroke-[1.6]" />
                       </button>
-                      <span className="tabular-price w-6 text-center text-xs font-bold">
-                        {quantity}
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(product.id, -1)}
+                          aria-label={t.cardRemoveOne(product.name)}
+                          className="btn-press h-7 w-7 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="tabular-price min-w-[18px] text-center text-xs font-semibold">
+                          {quantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onUpdateQty(product.id, 1)}
+                          aria-label={t.cardAddOne(product.name)}
+                          className="btn-press h-7 w-7 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <span className="tabular-price text-sm font-semibold text-[#141113]">
+                        {formatEUR(product.price * quantity)}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => onUpdateQty(product.id, 1)}
-                        aria-label="Sumar unidad"
-                        className="btn-press h-8 w-8 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white cursor-pointer"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
                     </div>
-
-                    <span className="tabular-price text-sm font-bold text-[#141113]">
-                      {formatEUR(product.price * quantity)}
-                    </span>
                   </div>
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           )}
         </div>
 
-        {/* Footer único: Pago cifrado sin menciones a terceros */}
+        {/* Footer limpio sin píldoras */}
         {items.length > 0 && (
           <div className="border-t border-[#EFE6EC] bg-white px-5 py-4 safe-pb space-y-3 shrink-0">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-[#4A4248]">Subtotal (IVA incl.)</span>
-              <span className="tabular-price text-2xl font-bold text-[#141113]">
+              <span className="text-xs text-[#4A4248]">{t.cartSubtotal}</span>
+              <span className="tabular-price text-xl font-bold text-[#141113]">
                 {formatEUR(subtotal)}
               </span>
             </div>
 
             <a
               href={withBase(base, '/checkout/')}
-              className="btn-press h-12 w-full rounded-full bg-[#5E1168] text-white px-5 text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-[#E91E63]"
+              className="btn-press h-12 w-full rounded-md bg-[#5E1168] text-white px-5 text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 hover:bg-[#E91E63]"
             >
-              <Lock className="h-4 w-4" />
-              <span>Finalizar pedido seguro</span>
+              <Lock className="h-3.5 w-3.5" />
+              <span>{t.cartCheckout}</span>
             </a>
 
             <div className="flex items-center justify-between text-[11px] text-[#685E65]">
-              <span>Envío gratis desde 45 €</span>
+              <span>{t.cartFreeNote}</span>
               <button
                 type="button"
                 onClick={onClear}
-                className="font-semibold underline hover:text-[#DC1834] cursor-pointer"
+                className="font-medium underline underline-offset-2 hover:text-[#DC1834] cursor-pointer"
               >
-                Vaciar bolsa
+                {t.cartClear}
               </button>
             </div>
           </div>

@@ -1,4 +1,6 @@
-import { Minus, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Minus, Plus } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { formatEUR, withBase, type Product } from '../types/store';
 
 interface ProductCardProps {
@@ -18,20 +20,30 @@ export function ProductCard({
   onAddToCart,
   onSetCartQty,
 }: ProductCardProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
+  const [justAdded, setJustAdded] = useState(false);
+
+  const handleQuickAdd = () => {
+    onAddToCart(product, 1);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 850);
+  };
+
   return (
-    <article className="product-card group hover-lift flex h-full flex-col rounded-2xl bg-white border border-[#EFE6EC] overflow-hidden hover:border-[#DECBD7] hover:shadow-[0_12px_28px_rgba(94,17,104,0.07)]">
-      {/* Foto 1:1 limpia, máximo 1 etiqueta discreta si es Kit */}
-      <div className="relative aspect-square w-full bg-white p-3.5 sm:p-4 border-b border-[#F7F1F5] overflow-hidden">
+    <article className="product-card group flex h-full flex-col">
+      {/* Foto 1:1 limpia sobre fondo suave sin bordes ni caja exterior */}
+      <div className="relative aspect-square w-full bg-[#FAF7F9] overflow-hidden">
         {product.isKit && (
-          <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-[#FDF2F7] border border-[#F09BC2]/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#5E1168] pointer-events-none">
-            Kit
+          <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
+            {t.cardKit}
           </span>
         )}
         <button
           type="button"
           onClick={() => onOpenProduct(product)}
-          aria-label={`Ver ${product.name}`}
-          className="h-full w-full flex items-center justify-center cursor-pointer"
+          aria-label={product.name}
+          className="h-full w-full p-3 sm:p-4 flex items-center justify-center cursor-pointer"
         >
           <img
             src={withBase(base, product.mainImage)}
@@ -43,64 +55,72 @@ export function ProductCard({
         </button>
       </div>
 
-      {/* Info limpia */}
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#70666D] truncate">
+      {/* Info minimalista Pull&Bear: marca -> nombre -> precio izquierda / + derecha */}
+      <div className="flex flex-1 flex-col pt-2.5 pb-1">
+        <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#685E65] truncate">
           {product.brand}
         </span>
 
         <button
           type="button"
           onClick={() => onOpenProduct(product)}
-          className="text-left mt-1 cursor-pointer"
+          className="text-left mt-0.5 cursor-pointer"
         >
-          <h3 className="pcard-title font-semibold text-[#141113] line-clamp-2 group-hover:text-[#5E1168] transition-colors">
+          <h3 className="pcard-title font-medium text-[#141113] line-clamp-2 group-hover:text-[#5E1168] transition-colors">
             {product.name}
           </h3>
         </button>
 
-        <div className="mt-auto pt-3">
-          <div className="flex items-baseline gap-2 mb-2.5">
-            <span className="pcard-price tabular-price font-bold text-[#141113]">
+        <div className="mt-auto pt-2 flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1.5 min-w-0">
+            <span className="pcard-price tabular-price font-semibold text-[#141113]">
               {formatEUR(product.price)}
             </span>
             {product.onSale && product.regularPrice && product.regularPrice > product.price && (
-              <span className="tabular-price text-xs text-[#70666D] line-through">
+              <span className="tabular-price text-[11px] text-[#685E65] line-through">
                 {formatEUR(product.regularPrice)}
               </span>
             )}
           </div>
 
           {cartQty > 0 && onSetCartQty ? (
-            <div className="flex items-center justify-between h-10 rounded-full border border-[#5E1168] bg-[#FDF2F7] px-1">
+            <div className="inline-flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty - 1)}
-                aria-label={`Quitar una unidad de ${product.name}`}
-                className="h-8 w-8 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-white cursor-pointer"
+                aria-label={t.cardRemoveOne(product.name)}
+                className="btn-press h-8 w-8 inline-flex items-center justify-center text-[#141113] hover:text-[#E91E63] cursor-pointer"
               >
-                <Minus className="h-3.5 w-3.5" />
+                <Minus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
-              <span className="tabular-price text-xs font-bold text-[#5E1168]">
-                {cartQty} en bolsa
+              <span className="tabular-price min-w-[16px] text-center text-xs font-semibold text-[#5E1168]">
+                {cartQty}
               </span>
               <button
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty + 1)}
-                aria-label={`Añadir otra unidad de ${product.name}`}
-                className="h-8 w-8 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-white cursor-pointer"
+                aria-label={t.cardAddOne(product.name)}
+                className="btn-press h-8 w-8 inline-flex items-center justify-center text-[#141113] hover:text-[#E91E63] cursor-pointer"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
             </div>
           ) : (
             <button
               type="button"
-              onClick={() => onAddToCart(product, 1)}
-              className="btn-press w-full h-10 rounded-full bg-[#5E1168] text-white text-xs font-semibold tracking-wide hover:bg-[#E91E63] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              onClick={handleQuickAdd}
+              aria-label={t.cardAdd(product.name)}
+              className={`btn-press h-9 w-9 shrink-0 inline-flex items-center justify-center cursor-pointer transition-colors ${
+                justAdded
+                  ? 'text-[#E91E63]'
+                  : 'text-[#141113] hover:text-[#5E1168]'
+              }`}
             >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Añadir</span>
+              {justAdded ? (
+                <Check className="h-4 w-4 stroke-[2.2]" />
+              ) : (
+                <Plus className="h-[18px] w-[18px] stroke-[1.6]" />
+              )}
             </button>
           )}
         </div>

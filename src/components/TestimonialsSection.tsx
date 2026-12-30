@@ -1,4 +1,5 @@
 import { BadgeCheck, Star } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
 
 interface TestimonialsSectionProps {
@@ -33,20 +34,23 @@ const REVIEWS = [
 ];
 
 export function TestimonialsSection({ base }: TestimonialsSectionProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
+
   return (
     <section
       id="resenas"
       aria-labelledby="resenas-heading"
-      className="scroll-mt-20 py-12 lg:py-20 bg-gradient-to-b from-[#FDF2F7] to-[#FCEBF3] border-y border-[#EFE6EC]"
+      className="reveal scroll-mt-20 py-12 lg:py-20 bg-gradient-to-b from-[#FDF2F7] to-[#FCEBF3] border-y border-[#EFE6EC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1.5">
-              Experiencias reales
+              {t.reviewsEyebrow}
             </p>
             <h2 id="resenas-heading" className="t-h2 text-[#141113]">
-              Qué dicen de Hair Co.
+              {t.reviewsTitle}
             </h2>
           </div>
 
@@ -58,7 +62,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
               <Star className="h-3.5 w-3.5 fill-current" />
               <Star className="h-3.5 w-3.5 fill-current" />
             </div>
-            <span>4,9 / 5 · Clientas en toda España</span>
+            <span>{t.reviewsSummary}</span>
           </div>
         </div>
 
@@ -66,7 +70,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
           {REVIEWS.map((review) => (
             <article
               key={review.name}
-              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none rounded-2xl bg-white border border-[#EFE6EC] p-5 sm:p-6 flex flex-col justify-between"
+              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none bg-white border-t-2 border-[#E91E63]/35 p-5 sm:p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -79,7 +83,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#185AE1]">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Verificada
+                    {t.reviewsVerified}
                   </span>
                 </div>
 

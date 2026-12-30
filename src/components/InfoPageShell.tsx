@@ -39,7 +39,7 @@ export default function InfoPageShell({ products, base, children }: InfoPageShel
   }, [cart]);
 
   const suggestions = useMemo(
-    () => products.filter((p) => p.isBestSeller).slice(0, 3),
+    () => products.filter((p) => p.isBestSeller).slice(0, 6),
     [products]
   );
 
@@ -48,7 +48,7 @@ export default function InfoPageShell({ products, base, children }: InfoPageShel
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F9]">
+    <div className="min-h-screen flex flex-col bg-white">
       <SiteHeader
         base={base}
         products={products}
