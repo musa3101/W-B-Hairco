@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Pause, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { saveCatalogState } from '../lib/storeMemory';
 import { withBase } from '../types/store';
 
@@ -12,21 +12,21 @@ const SLIDES = [
     src: '/images/hero-slide-1.webp',
     alt: 'Línea botánica original Origen Botánico con extractos naturales colombianos',
     brand: 'Origen Botánico',
-    caption: 'Línea S.O.S. · Sellos originales',
+    caption: 'Origen Botánico · Línea S.O.S.',
     objectPos: 'object-center',
   },
   {
     src: '/images/hero-slide-2.webp',
     alt: 'Kit Anticaída de Romero Anyeluz con envases originales etiquetados',
     brand: 'Anyeluz',
-    caption: 'Ritual Romero · Crecimiento y fuerza',
+    caption: 'Anyeluz · Ritual Romero',
     objectPos: 'object-center',
   },
   {
     src: '/images/hero-slide-3.webp',
     alt: 'Shampoo Bio-repolarizador Milagros con extracto natural de coco',
     brand: 'Milagros',
-    caption: 'Bio-Repolarización · Brillo intenso',
+    caption: 'Milagros · Bio-Repolarización',
     objectPos: 'object-center',
   },
 ];
@@ -72,45 +72,46 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
             );
           })}
 
-          {/* Degradado sutil inferior para legibilidad de controles y etiqueta */}
+          {/* Degradado sutil inferior para legibilidad sin cajas */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 via-black/10 to-transparent z-10"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-10"
             aria-hidden="true"
           />
 
-          {/* Píldora interactiva del producto/marca real visible */}
-          <button
-            type="button"
-            onClick={() => goBrand(currentSlide.brand)}
-            className="btn-press absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-1.5 border border-[#EFE6EC] shadow-sm text-[11px] sm:text-xs font-semibold text-[#141113] hover:text-[#5E1168] cursor-pointer max-w-[62%]"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#E91E63] shrink-0" aria-hidden="true" />
-            <span className="truncate">{currentSlide.caption}</span>
-          </button>
-
-          {/* Controles discretos de carrusel (WCAG Pause/Play + Dots) */}
-          <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-md px-3 py-1.5 border border-[#EFE6EC] shadow-sm">
+          {/* Pie editorial limpio sobre la foto (sin cápsula) */}
+          <div className="absolute inset-x-4 bottom-3.5 z-20 flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Reanudar presentación' : 'Pausar presentación'}
-              className="btn-press h-6 w-6 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FDF2F7] cursor-pointer"
+              onClick={() => goBrand(currentSlide.brand)}
+              className="text-left text-xs sm:text-sm font-medium text-white/95 hover:text-white underline decoration-white/40 underline-offset-4 cursor-pointer truncate"
             >
-              {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+              {currentSlide.caption}
             </button>
-            <div className="flex items-center gap-1.5">
-              {SLIDES.map((s, idx) => (
-                <button
-                  key={s.src}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={`Escena ${idx + 1}: ${s.caption}`}
-                  aria-current={idx === active ? 'true' : undefined}
-                  className={`h-2 rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
-                    idx === active ? 'w-5 bg-[#5E1168]' : 'w-2 bg-[#DECBD7] hover:bg-[#E91E63]'
-                  }`}
-                />
-              ))}
+
+            {/* Controles minimalistas sin cápsula */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? 'Reanudar presentación' : 'Pausar presentación'}
+                className="h-7 w-7 inline-flex items-center justify-center rounded-full text-white/90 hover:text-white hover:bg-white/15 cursor-pointer"
+              >
+                {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              </button>
+              <div className="flex items-center gap-1.5">
+                {SLIDES.map((s, idx) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    onClick={() => setActive(idx)}
+                    aria-label={`Escena ${idx + 1}: ${s.caption}`}
+                    aria-current={idx === active ? 'true' : undefined}
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
+                      idx === active ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -146,7 +147,7 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
               Fórmulas botánicas originales para hidratar, fortalecer y devolverle la vida a tu cabello desde el primer lavado.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <a
                 href={withBase(base, '/catalogo/')}
                 className="btn-press h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold tracking-wide shadow-[0_10px_24px_rgba(94,17,104,0.22)] hover:bg-[#E91E63] inline-flex items-center gap-2"
@@ -157,7 +158,7 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
 
               <a
                 href="#quienes-somos"
-                className="btn-press h-12 px-6 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] inline-flex items-center"
+                className="text-sm font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4 py-2 px-1 transition-colors"
               >
                 Quiénes somos
               </a>

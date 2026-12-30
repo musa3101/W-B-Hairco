@@ -1,4 +1,4 @@
-import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { withBase } from '../types/store';
 
 interface FaqSectionProps {
@@ -41,10 +41,9 @@ export function FaqSection({ base }: FaqSectionProps) {
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F7] border border-[#EFE6EC] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E1168] mb-3">
-            <HelpCircle className="h-3.5 w-3.5 text-[#DC1834]" aria-hidden="true" />
-            <span>Dudas frecuentes</span>
-          </div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-2">
+            Dudas frecuentes
+          </p>
           <h2 id="faq-heading" className="t-h2 text-[#141113]">
             Todo lo que necesitas saber antes de pedir
           </h2>
@@ -53,41 +52,41 @@ export function FaqSection({ base }: FaqSectionProps) {
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-[#EFE6EC] border-y border-[#EFE6EC]">
           {FAQS.map((item, idx) => (
             <details
               key={item.q}
               name="hairco-faq"
               open={idx === 0}
-              className="faq-item group rounded-2xl border border-[#EFE6EC] bg-[#FAF7F9] open:bg-[#FDF2F7]/55 open:border-[#DECBD7] transition-colors"
+              className="faq-item group py-1"
             >
-              <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer text-sm sm:text-base font-semibold text-[#141113] select-none">
+              <summary className="flex items-center justify-between gap-4 py-4 cursor-pointer text-sm sm:text-base font-semibold text-[#141113] select-none hover:text-[#5E1168] transition-colors">
                 <span>{item.q}</span>
                 <ChevronDown
                   className="faq-chevron h-5 w-5 text-[#5E1168] shrink-0"
                   aria-hidden="true"
                 />
               </summary>
-              <div className="px-5 pb-4 text-sm leading-relaxed text-[#4A4248]">
+              <div className="pb-4 pr-6 text-sm leading-relaxed text-[#4A4248]">
                 {item.a}
               </div>
             </details>
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl bg-[#FDF2F7] border border-[#EFE6EC] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pt-2">
           <div>
             <p className="text-sm font-bold text-[#141113]">
-              ¿Tienes otra pregunta o quieres ver nuestra política completa?
+              ¿Tienes otra duda o quieres asesoría capilar?
             </p>
             <p className="text-xs text-[#685E65] mt-0.5">
-              Consulta los plazos de envío y devolución o habla directo con María.
+              Consulta nuestros plazos de entrega o escribe directo a María.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-4 shrink-0">
             <a
               href={withBase(base, '/envios-y-devoluciones/')}
-              className="btn-press h-10 px-4 rounded-full border border-[#DECBD7] bg-white text-xs font-semibold text-[#5E1168] hover:border-[#5E1168] inline-flex items-center"
+              className="text-xs font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4"
             >
               Envíos y devoluciones
             </a>
@@ -95,7 +94,7 @@ export function FaqSection({ base }: FaqSectionProps) {
               href="https://wa.me/34656554489"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press h-10 px-4 rounded-full bg-[#5E1168] text-white text-xs font-bold hover:bg-[#E91E63] inline-flex items-center gap-1.5"
+              className="btn-press h-10 px-5 rounded-full bg-[#5E1168] text-white text-xs font-bold hover:bg-[#E91E63] inline-flex items-center gap-1.5"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[#F09BC2]" />
               <span>WhatsApp 656 554 489</span>

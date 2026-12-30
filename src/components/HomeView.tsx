@@ -170,25 +170,19 @@ export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
               </div>
             </div>
 
-            {/* 4 Pilares de confianza con iconos en azul (#185AE1) y rojo (#DC1834) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
+            {/* Tira editorial limpia de 4 garantías (sin cajas cuadradas) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 py-5 border-y border-[#EFE6EC] mb-10">
               {TRUST_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 const isBlue = pillar.tone === 'blue';
                 return (
-                  <div
-                    key={pillar.title}
-                    className="rounded-2xl bg-white border border-[#EFE6EC] p-4 flex items-start gap-3 shadow-[0_2px_10px_rgba(94,17,104,0.02)]"
-                  >
-                    <div
-                      className={`h-10 w-10 rounded-xl shrink-0 flex items-center justify-center ${
-                        isBlue
-                          ? 'bg-[#185AE1]/10 text-[#185AE1]'
-                          : 'bg-[#DC1834]/10 text-[#DC1834]'
+                  <div key={pillar.title} className="flex items-start gap-2.5">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 mt-0.5 ${
+                        isBlue ? 'text-[#185AE1]' : 'text-[#DC1834]'
                       }`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
                       <h3 className="text-xs sm:text-sm font-bold text-[#141113]">
                         {pillar.title}

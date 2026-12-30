@@ -143,33 +143,22 @@ export function SiteFooter({ base }: SiteFooterProps) {
                   href="https://wa.me/34656554489"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#E91E63] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F09BC2] hover:text-white underline underline-offset-4 transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  <span>WhatsApp directo</span>
+                  <span>Escribir por WhatsApp</span>
                 </a>
               </p>
             </div>
 
             <div className="pt-1">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/55 mb-2 flex items-center gap-1.5">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5 flex items-center gap-1.5">
                 <Lock className="h-3 w-3 text-[#F09BC2]" aria-hidden="true" />
                 <span>Pago cifrado SSL</span>
               </p>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white/90">
-                <span className="rounded-md border border-white/25 px-2.5 py-1 bg-white/5">
-                  Visa
-                </span>
-                <span className="rounded-md border border-white/25 px-2.5 py-1 bg-white/5">
-                  Mastercard
-                </span>
-                <span className="rounded-md border border-white/25 px-2.5 py-1 bg-white/5">
-                  Apple Pay
-                </span>
-                <span className="rounded-md border border-white/25 px-2.5 py-1 bg-white/5">
-                  Google Pay
-                </span>
-              </div>
+              <p className="text-xs text-white/80">
+                Visa · Mastercard · Apple Pay · Google Pay
+              </p>
             </div>
           </div>
         </div>

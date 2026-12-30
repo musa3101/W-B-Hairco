@@ -62,9 +62,9 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       key={`${keyPrefix}-${item.name}`}
       type="button"
       onClick={() => goBrand(item.name)}
-      className="btn-press group shrink-0 w-36 sm:w-44 rounded-2xl bg-white border border-[#EFE6EC] hover:border-[#E91E63] p-3.5 flex flex-col items-center text-center shadow-[0_2px_10px_rgba(94,17,104,0.03)] cursor-pointer"
+      className="btn-press group shrink-0 w-32 sm:w-40 py-2 px-3 flex flex-col items-center text-center cursor-pointer"
     >
-      <div className="h-16 sm:h-20 w-full flex items-center justify-center mb-2">
+      <div className="h-16 sm:h-20 w-full flex items-center justify-center mb-1.5">
         <img
           src={withBase(base, item.logo)}
           alt={item.label || item.name}
@@ -83,9 +83,9 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
     <section
       id="marcas"
       aria-labelledby="marcas-heading"
-      className="scroll-mt-20 py-10 sm:py-12 bg-white border-b border-[#EFE6EC]"
+      className="scroll-mt-20 py-9 sm:py-11 bg-white border-b border-[#EFE6EC]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-end justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1">
             Marcas oficiales de Colombia
@@ -99,7 +99,7 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Reanudar pasarela de marcas' : 'Pausar pasarela de marcas'}
-          className="btn-press h-9 px-3.5 rounded-full border border-[#DECBD7] bg-[#FDF2F7] text-[#5E1168] text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[#5E1168] cursor-pointer shrink-0"
+          className="text-xs font-semibold text-[#685E65] hover:text-[#5E1168] inline-flex items-center gap-1.5 py-1.5 px-2 cursor-pointer shrink-0 transition-colors"
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           <span className="hidden sm:inline">{paused ? 'Reanudar' : 'Pausar'}</span>

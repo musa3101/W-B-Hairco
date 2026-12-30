@@ -10,7 +10,7 @@ const REVIEWS = [
     name: 'Lucía Sandoval',
     initials: 'LS',
     city: 'Palma de Mallorca',
-    product: 'Champú Ají + Mascarilla Bomba Ritual Botánico',
+    product: 'Champú Ají + Mascarilla Bomba',
     query: 'Ritual Botánico',
     text: 'Excelentes productos. Antes usaba otro champú y mi cabello se resecaba mucho. Desde que probé el Champú de Ají y la mascarilla bomba de Ritual Botánico, el pelo me queda suave, suelto y brillante varios días.',
   },
@@ -18,7 +18,7 @@ const REVIEWS = [
     name: 'Karla María Venegas',
     initials: 'KV',
     city: 'Madrid',
-    product: 'Champú Control Grasa · Romero y Eucalipto',
+    product: 'Champú Control Grasa',
     query: 'Control Grasa',
     text: 'El champú control grasa ofrece una calidad increíble para el uso diario. Limpia el cuero cabelludo con suavidad, reduce la caspa y deja una sensación fresca y ligera desde el primer lavado.',
   },
@@ -40,7 +40,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
       className="scroll-mt-20 py-12 lg:py-20 bg-gradient-to-b from-[#FDF2F7] to-[#FCEBF3] border-y border-[#EFE6EC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1.5">
               Experiencias reales
@@ -50,7 +50,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#EFE6EC] px-4 py-2 text-xs font-semibold text-[#141113] self-start sm:self-auto shadow-xs">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A4248]">
             <div className="flex items-center gap-0.5 text-[#E91E63]" aria-hidden="true">
               <Star className="h-3.5 w-3.5 fill-current" />
               <Star className="h-3.5 w-3.5 fill-current" />
@@ -66,7 +66,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
           {REVIEWS.map((review) => (
             <article
               key={review.name}
-              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none rounded-3xl bg-white border border-[#EFE6EC] p-5 sm:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(94,17,104,0.04)]"
+              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none rounded-2xl bg-white border border-[#EFE6EC] p-5 sm:p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -77,7 +77,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
                     <Star className="h-4 w-4 fill-current" />
                     <Star className="h-4 w-4 fill-current" />
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#185AE1] bg-[#185AE1]/8 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#185AE1]">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     Verificada
                   </span>
@@ -92,7 +92,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     aria-hidden="true"
-                    className="h-10 w-10 rounded-full bg-[#5E1168] text-white text-xs font-bold flex items-center justify-center shrink-0"
+                    className="h-9 w-9 rounded-full bg-[#5E1168] text-white text-xs font-bold flex items-center justify-center shrink-0"
                   >
                     {review.initials}
                   </div>
@@ -104,7 +104,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
 
                 <a
                   href={withBase(base, `/catalogo/?q=${encodeURIComponent(review.query)}`)}
-                  className="text-[11px] font-semibold text-[#E91E63] hover:text-[#5E1168] underline underline-offset-2 shrink-0 max-w-[120px] truncate"
+                  className="text-[11px] font-semibold text-[#E91E63] hover:text-[#5E1168] underline underline-offset-2 shrink-0 max-w-[125px] truncate"
                 >
                   {review.product}
                 </a>
