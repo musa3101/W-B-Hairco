@@ -42,7 +42,7 @@ export function ProductCard({
       {/* Foto 1:1 limpia sobre pedestal Pomelo suave sin bordes ni caja exterior */}
       <div className="relative aspect-square w-full bg-[#F8E2EA] overflow-hidden">
         {product.isKit && (
-          <span className="absolute top-2 left-2 z-10 bg-[#FFFDFB]/90 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
+          <span className="absolute top-2 left-2 z-10 bg-[#FFFDFB]/90 px-2 py-0.5 text-[11px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
             {t.cardKit}
           </span>
         )}
@@ -65,7 +65,7 @@ export function ProductCard({
 
       {/* Info minimalista: marca -> nombre -> precio izquierda / + derecha */}
       <div className="flex flex-1 flex-col pt-2.5 pb-1">
-        <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#685E65] truncate">
+        <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-[#685E65] truncate">
           {displayBrand}
         </span>
 
@@ -79,25 +79,25 @@ export function ProductCard({
           </HeadingTag>
         </button>
 
-        <div className="mt-auto pt-2 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-1.5 min-w-0">
+        <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0 min-w-0">
             <span className="pcard-price tabular-price font-semibold text-[#141113]">
               {formatEUR(product.price)}
             </span>
             {product.onSale && product.regularPrice && product.regularPrice > product.price && (
-              <span className="tabular-price text-[11px] text-[#685E65] line-through">
+              <span className="tabular-price text-xs text-[#685E65] line-through">
                 {formatEUR(product.regularPrice)}
               </span>
             )}
           </div>
 
           {cartQty > 0 && onSetCartQty ? (
-            <div className="inline-flex items-center gap-1 shrink-0">
+            <div className="inline-flex items-center gap-0.5 shrink-0">
               <button
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty - 1)}
                 aria-label={t.cardRemoveOne(product.name)}
-                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
+                className="btn-press h-11 w-10 sm:h-9 sm:w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
               >
                 <Minus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
@@ -108,7 +108,7 @@ export function ProductCard({
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty + 1)}
                 aria-label={t.cardAddOne(product.name)}
-                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
+                className="btn-press h-11 w-10 sm:h-9 sm:w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
@@ -118,7 +118,7 @@ export function ProductCard({
               type="button"
               onClick={handleQuickAdd}
               aria-label={t.cardAdd(product.name)}
-              className={`btn-press h-10 w-10 shrink-0 inline-flex items-center justify-center cursor-pointer transition-colors ${
+              className={`btn-press h-11 w-11 shrink-0 inline-flex items-center justify-center cursor-pointer transition-colors ${
                 justAdded
                   ? 'text-[#C2185B]'
                   : 'text-[#141113] hover:text-[#5E1168]'
@@ -127,7 +127,7 @@ export function ProductCard({
               {justAdded ? (
                 <Check className="h-4 w-4 stroke-[2.2]" />
               ) : (
-                <Plus className="h-[18px] w-[18px] stroke-[1.6]" />
+                <Plus className="h-5 w-5 stroke-[1.6]" />
               )}
             </button>
           )}

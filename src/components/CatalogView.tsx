@@ -23,6 +23,8 @@ import { ProductCard } from './ProductCard';
 import { ProductSheet } from './ProductSheet';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
+import { ArrowFillButton } from './ui/arrow-fill-button';
+import { ShimmerButton } from './ui/shimmer-button';
 
 interface CatalogViewProps {
   products: Product[];
@@ -219,6 +221,13 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="mb-4">
+          <ArrowFillButton
+            href={withBase(base, '/')}
+            btnText={t.mariaPageBack}
+          />
+        </div>
+
         {/* Cabecera limpia de catálogo */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
@@ -324,13 +333,11 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
             <p className="mt-2 text-sm text-[#685E65]">
               {t.catalogNoResultsDesc}
             </p>
-            <button
-              type="button"
+            <ShimmerButton
               onClick={resetAll}
-              className="btn-press mt-6 h-11 px-6 rounded-md bg-[#5E1168] text-white text-sm font-semibold hover:bg-[#E91E63] cursor-pointer"
-            >
-              {t.catalogShowAll(products.length)}
-            </button>
+              text={t.catalogShowAll(products.length)}
+              className="mt-6 h-11 px-6"
+            />
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10">
@@ -534,13 +541,11 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               >
                 {t.catalogClear}
               </button>
-              <button
-                type="button"
+              <ShimmerButton
                 onClick={() => setFilterOpen(false)}
-                className="btn-press flex-1 h-12 rounded-md bg-[#5E1168] text-white text-sm font-semibold hover:bg-[#E91E63] cursor-pointer tabular-price"
-              >
-                {t.catalogSeeCount(filteredProducts.length)}
-              </button>
+                text={t.catalogSeeCount(filteredProducts.length)}
+                className="flex-1 tabular-price"
+              />
             </div>
           </aside>
         </div>

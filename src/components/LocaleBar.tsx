@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Check, Globe, X } from 'lucide-react';
 import {
   dismissEnglishSuggestion,
+  getSuggestedLang,
   setLang,
-  shouldSuggestEnglish,
   TRANSLATIONS,
   useLang,
   type Lang,
@@ -14,12 +14,12 @@ export function LocaleBar() {
   const lang = useLang();
   const t = TRANSLATIONS[lang];
   const [open, setOpen] = useState(false);
-  const [showSuggest, setShowSuggest] = useState(false);
+  const [suggestedLang, setSuggestedLang] = useState<'en' | 'de' | null>(null);
 
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
 
   useEffect(() => {
-    setShowSuggest(shouldSuggestEnglish());
+    setSuggestedLang(getSuggestedLang());
   }, []);
 
   useEffect(() => {
@@ -44,20 +44,22 @@ export function LocaleBar() {
 
   const chooseLang = (next: Lang) => {
     setLang(next);
-    setShowSuggest(false);
+    setSuggestedLang(null);
     setOpen(false);
   };
 
   const dismissSuggest = () => {
     dismissEnglishSuggestion();
     setLang('es');
-    setShowSuggest(false);
+    setSuggestedLang(null);
   };
+
+  const suggestedT = suggestedLang ? TRANSLATIONS[suggestedLang] : null;
 
   return (
     <>
-      {/* Discreet English auto-detection prompt (positioned so it never covers Hero CTAs or bottom-left LocaleBar) */}
-      {showSuggest && (
+      {/* Discreet browser-language auto-detection prompt (EN / DE) */}
+      {suggestedLang && suggestedT && (
         <div
           role="region"
           aria-label="Language suggestion"
@@ -66,33 +68,33 @@ export function LocaleBar() {
           }`}
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs sm:text-sm leading-snug">
+            <div className="flex items-center gap-2 text-[13px] sm:text-sm leading-snug">
               <Globe className="h-4 w-4 text-[#F09BC2] shrink-0" aria-hidden="true" />
-              <span>{t.localeBannerText}</span>
+              <span>{suggestedT.localeBannerText}</span>
             </div>
             <button
               type="button"
               onClick={dismissSuggest}
-              aria-label={t.localeClose}
-              className="text-white/60 hover:text-white p-1.5 -m-1 cursor-pointer shrink-0"
+              aria-label={suggestedT.localeClose}
+              className="text-white/60 hover:text-white h-10 w-10 -mr-2 -mt-1 inline-flex items-center justify-center cursor-pointer shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="flex items-center gap-4 pl-6 text-xs font-semibold">
+          <div className="flex items-center gap-4 pl-6 text-[13px] font-semibold">
             <button
               type="button"
-              onClick={() => chooseLang('en')}
-              className="underline underline-offset-4 text-[#F09BC2] hover:text-white py-1 cursor-pointer"
+              onClick={() => chooseLang(suggestedLang)}
+              className="underline underline-offset-4 text-[#F09BC2] hover:text-white min-h-10 py-2 cursor-pointer"
             >
-              {t.localeBannerSwitch}
+              {suggestedT.localeBannerSwitch}
             </button>
             <button
               type="button"
               onClick={dismissSuggest}
-              className="text-white/70 hover:text-white py-1 cursor-pointer"
+              className="text-white/70 hover:text-white min-h-10 py-2 cursor-pointer"
             >
-              {t.localeBannerStay}
+              {suggestedT.localeBannerStay}
             </button>
           </div>
         </div>
@@ -100,7 +102,7 @@ export function LocaleBar() {
 
       {/* Pull&Bear-style bottom country / language bar */}
       <div className="bg-[#000000] border-t border-white/15 text-white safe-pb">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4 text-xs">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 min-h-12 flex items-center justify-between gap-4 text-[13px] sm:text-sm">
           <div className="flex items-center gap-2.5 text-white/90 min-w-0">
             <Globe className="h-4 w-4 text-white/80 shrink-0" aria-hidden="true" />
             <span className="truncate font-medium tracking-wide">{t.localeLabel}</span>
@@ -109,7 +111,7 @@ export function LocaleBar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="text-white font-semibold underline underline-offset-4 hover:text-[#F09BC2] transition-colors cursor-pointer shrink-0"
+            className="text-white font-semibold underline underline-offset-4 hover:text-[#F09BC2] transition-colors cursor-pointer shrink-0 min-h-11 px-2 -mr-2 inline-flex items-center"
           >
             {t.localeChange}
           </button>
@@ -138,14 +140,14 @@ export function LocaleBar() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t.localeClose}
-                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
+                className="btn-press h-11 w-11 inline-flex items-center justify-center text-[#141113] hover:text-[#5E1168] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="flex-1 px-6 py-6">
-              <p className="text-xs leading-relaxed text-[#685E65] mb-6">
+              <p className="text-[13px] sm:text-sm leading-relaxed text-[#685E65] mb-6">
                 {t.localeModalSub}
               </p>
 
@@ -176,6 +178,20 @@ export function LocaleBar() {
                     <p className="text-xs text-[#685E65] mt-0.5">{t.localeIntlSub}</p>
                   </div>
                   {lang === 'en' && <Check className="h-4 w-4 text-[#5E1168] shrink-0" />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => chooseLang('de')}
+                  className="w-full py-4 flex items-center justify-between gap-4 text-left hover:text-[#5E1168] transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className={`text-sm ${lang === 'de' ? 'font-bold text-[#5E1168]' : 'font-medium text-[#141113]'}`}>
+                      {t.localeGermany}
+                    </p>
+                    <p className="text-xs text-[#685E65] mt-0.5">{t.localeGermanySub}</p>
+                  </div>
+                  {lang === 'de' && <Check className="h-4 w-4 text-[#5E1168] shrink-0" />}
                 </button>
               </div>
             </div>

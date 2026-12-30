@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
+import { ArrowFillButton } from './ui/arrow-fill-button';
+import { ShimmerButton } from './ui/shimmer-button';
 import { TikTokCarousel } from './TikTokCarousel';
 
 interface MariaPageViewProps {
@@ -29,20 +30,17 @@ export function MariaPageView({ base }: MariaPageViewProps) {
     <div className="bg-[#FFF9F5]">
       {/* Retorno limpio */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <a
+        <ArrowFillButton
           href={withBase(base, '/')}
-          className="btn-press inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] py-1.5"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{t.mariaPageBack}</span>
-        </a>
+          btnText={t.mariaPageBack}
+        />
       </div>
 
       {/* Cabecera editorial Pull&Bear: retrato B&N con logo en color + tipografía limpia */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
           <div className="md:col-span-5 flex justify-center md:justify-start">
-            <div className="portrait-reveal w-64 sm:w-72 md:w-full max-w-[340px] aspect-[3/4] overflow-hidden bg-[#EADAE2]">
+            <div className="portrait-reveal w-full max-w-[290px] sm:max-w-[340px] md:max-w-none aspect-[3/4] overflow-hidden bg-[#EADAE2]">
               <img
                 src={withBase(base, '/images/maria-portrait.webp')}
                 alt={t.mariaPhotoAlt}
@@ -101,13 +99,12 @@ export function MariaPageView({ base }: MariaPageViewProps) {
             </p>
           )}
 
-          <div className="pt-3 flex items-center justify-center gap-3.5">
-            <a
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <ShimmerButton
               href={withBase(base, '/reservar/')}
-              className="btn-press min-h-12 h-12 px-8 rounded-md bg-[#5E1168] text-white text-sm font-semibold hover:bg-[#E91E63] inline-flex items-center justify-center"
-            >
-              {t.mariaBookBtn}
-            </a>
+              text={t.mariaBookBtn}
+              className="min-h-12 px-6 sm:px-8"
+            />
 
             <a
               href={whatsappHref}

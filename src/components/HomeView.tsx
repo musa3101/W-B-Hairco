@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Award, Heart, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { mergeLivePrices } from '../lib/livePrices';
 import { useScrollReveal } from '../lib/scrollReveal';
@@ -12,31 +12,24 @@ import {
   setItemQtyInCart,
   STORE_EVENT,
 } from '../lib/storeMemory';
-import { formatEUR, withBase, type CartItem, type Product, type Taxonomy } from '../types/store';
+import { withBase, type CartItem, type Product, type Taxonomy } from '../types/store';
 import { BrandMarquee } from './BrandMarquee';
 import { CartDrawer } from './CartDrawer';
 import { CartToast } from './CartToast';
 import { FaqSection } from './FaqSection';
 import { HeroFadeSlider } from './HeroFadeSlider';
-import { MariaSection } from './MariaSection';
 import { ProductCard } from './ProductCard';
 import { ProductSheet } from './ProductSheet';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { TestimonialsSection } from './TestimonialsSection';
+import { ShimmerButton } from './ui/shimmer-button';
 
 interface HomeViewProps {
   products: Product[];
   taxonomy: Taxonomy;
   base: string;
 }
-
-const PILLAR_ICONS = [
-  { icon: Award, tone: 'blue' },
-  { icon: Truck, tone: 'red' },
-  { icon: ShieldCheck, tone: 'blue' },
-  { icon: Heart, tone: 'red' },
-] as const;
 
 export default function HomeView({ products: initialProducts, taxonomy, base }: HomeViewProps) {
   const lang = useLang();
@@ -80,15 +73,6 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
     () => cart.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
     [cart]
   );
-
-  // 4 productos icono para la sección Quiénes Somos
-  const iconicProducts = useMemo(() => {
-    const targets = ['64', '58', '10', '06'];
-    const picked = targets
-      .map((code) => products.find((p) => p.code === code))
-      .filter((p): p is Product => Boolean(p));
-    return picked.length === 4 ? picked : products.slice(0, 4);
-  }, [products]);
 
   // 8 favoritos curados
   const featured = useMemo(
@@ -144,98 +128,145 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
         {/* 1. HERO CON PRODUCTOS REALES Y SEPARADOR TRICOLOR */}
         <HeroFadeSlider base={base} />
 
-        {/* 2. PASARELA INFINITA DE MARCAS OFICIALES */}
+        {/* 2. MARCAS CON LAS QUE TRABAJAMOS */}
         <BrandMarquee base={base} />
 
-        {/* 3. QUIÉNES SOMOS + PILARES SIN CAJAS + PRODUCTOS ICONO SIN BORDES */}
+        {/* 3. QUIÉNES SOMOS */}
         <section
           id="quienes-somos"
-          className="reveal scroll-mt-20 py-12 lg:py-20 bg-[#FDF2F7] border-b border-[#EADAE2]"
+          className="reveal scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-[#FFF9F5]"
+        >
+          <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-2">
+              {t.aboutEyebrow}
+            </p>
+            <h2 className="t-h2 text-[#141113]">
+              {t.aboutTitle}
+            </h2>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#4A4248]">
+              {t.aboutBodyPrefix}
+              <strong>Hair Co.</strong>
+              {t.aboutBodySuffix}
+            </p>
+          </div>
+        </section>
+
+        {/* 3B. CONOCE A MARÍA (BLOQUE ROSA CON CURVAS SUAVES ESTILO BOUTIQUE) */}
+        <section
+          id="maria"
+          className="reveal scroll-mt-20 relative overflow-hidden bg-gradient-to-br from-[#FF9ECC] via-[#FFB3CF] to-[#FFA0B8]"
+        >
+          {/* Curva superior hacia #FFF9F5 */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 54"
+            preserveAspectRatio="none"
+            className="block w-full h-7 sm:h-11 text-[#FFF9F5]"
+          >
+            <path
+              fill="currentColor"
+              d="M0,0 L1440,0 L1440,18 Q720,62 0,18 Z"
+            />
+          </svg>
+
+          <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div className="flex flex-col lg:grid lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-12">
+              <div className="lg:col-span-7 text-center lg:text-left">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5E1168] mb-2">
+                  {t.mariaEyebrow}
+                </p>
+                <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-[#3B0628] leading-[1.12]">
+                  {t.mariaTitle}
+                </h3>
+                <p className="mt-4 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#4A1236] max-w-lg mx-auto lg:mx-0">
+                  {t.mariaLead}
+                </p>
+                <div className="mt-6 sm:mt-7 flex justify-center lg:justify-start">
+                  <ShimmerButton
+                    href={withBase(base, '/maria/')}
+                    text={t.mariaBtnOpen}
+                    icon={<ArrowRight className="h-4 w-4" />}
+                    className="h-12 px-8 text-sm font-semibold"
+                  />
+                </div>
+              </div>
+
+              {/* Retrato enmarcado con etiqueta flotante */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative w-56 sm:w-64 lg:w-72">
+                  <div className="aspect-square rounded-[2rem] border-[6px] border-white/85 overflow-hidden bg-[#FDF2F7] shadow-[0_18px_40px_rgba(59,6,40,0.20)]">
+                    <img
+                      src={withBase(base, '/images/maria-portrait.webp')}
+                      alt={t.mariaPhotoAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="absolute -bottom-3.5 -left-3 sm:-left-4 -rotate-3 rounded-full bg-white px-5 py-2 shadow-[0_10px_24px_rgba(59,6,40,0.16)]">
+                    <span className="font-display text-base sm:text-lg font-bold text-[#3B0628]">
+                      María
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Curva inferior hacia #FFF9F5 */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 54"
+            preserveAspectRatio="none"
+            className="block w-full h-7 sm:h-11 text-[#FFF9F5]"
+          >
+            <path
+              fill="currentColor"
+              d="M0,36 Q720,-8 1440,36 L1440,54 L0,54 Z"
+            />
+          </svg>
+        </section>
+
+        {/* 4. LO MÁS BUSCADO (SELECCIÓN DESTACADA SOBRE VAINILLA) */}
+        <section
+          id="mas-buscado"
+          className="reveal scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[#FFF9F5] border-b border-[#EADAE2]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 lg:mb-10">
-              <div className="lg:col-span-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-2">
-                  {t.aboutEyebrow}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9 sm:mb-11">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1.5">
+                  {t.featuredEyebrow}
                 </p>
-                <h2 className="t-h2 text-[#141113]">
-                  {t.aboutTitle}
-                </h2>
+                <h2 className="t-h2 text-[#141113]">{t.featuredTitle}</h2>
               </div>
-              <div className="lg:col-span-6">
-                <p className="text-sm sm:text-base leading-relaxed text-[#4A4248]">
-                  {t.aboutBodyPrefix}
-                  <strong>Hair Co.</strong>
-                  {t.aboutBodySuffix}
-                </p>
-              </div>
+              <ShimmerButton
+                href={withBase(base, '/catalogo/')}
+                text={t.featuredViewAll(products.length)}
+                icon={<ArrowRight className="h-4 w-4" />}
+                className="h-11 px-6 text-xs sm:text-sm self-start sm:self-auto"
+              />
             </div>
 
-            {/* Tira editorial limpia de 4 garantías (sin cajas ni bordes) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-[#EADAE2] mb-10">
-              {t.pillars.map((pillar, idx) => {
-                const { icon: Icon, tone } = PILLAR_ICONS[idx];
-                const isBlue = tone === 'blue';
-                return (
-                  <div key={pillar.title} className="flex items-start gap-2.5">
-                    <Icon
-                      className={`h-4 w-4 shrink-0 mt-0.5 ${
-                        isBlue ? 'text-[#185AE1]' : 'text-[#DC1834]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0">
-                      <h3 className="text-xs sm:text-sm font-bold text-[#141113]">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-[11px] sm:text-xs text-[#685E65] leading-snug mt-0.5">
-                        {pillar.text}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* 4 Productos Icono minimalistas sin bordes */}
-            <div className="snap-track gap-4 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-4">
-              {iconicProducts.map((product) => (
-                <button
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
+              {featured.map((product) => (
+                <ProductCard
                   key={product.id}
-                  type="button"
-                  onClick={() => handleOpenProduct(product)}
-                  className="snap-item btn-press w-[70vw] max-w-[260px] lg:w-auto lg:max-w-none group text-left cursor-pointer flex flex-col"
-                >
-                  <div className="aspect-square w-full bg-[#FFFDFB] p-4 mb-2.5 flex items-center justify-center overflow-hidden">
-                    <img
-                      src={withBase(base, product.mainImage)}
-                      alt={product.name}
-                      loading="lazy"
-                      className="img-zoom h-full w-full object-contain"
-                    />
-                  </div>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#C2185B]">
-                    {product.brand === 'Otras marcas' ? t.brandOther : product.brand}
-                  </span>
-                  <h3 className="t-h3 text-[#141113] line-clamp-2 mt-0.5 group-hover:text-[#5E1168] transition-colors">
-                    {product.name}
-                  </h3>
-                  <span className="tabular-price text-sm font-semibold text-[#5E1168] mt-1.5">
-                    {formatEUR(product.price)}
-                  </span>
-                </button>
+                  product={product}
+                  base={base}
+                  cartQty={cartQtyMap.get(product.id) || 0}
+                  onOpenProduct={handleOpenProduct}
+                  onAddToCart={handleAdd}
+                  onSetCartQty={handleSetQty}
+                />
               ))}
             </div>
           </div>
         </section>
 
-        {/* 3B. CONOCE A MARÍA (RETRATO B&N + HISTORIA DESPLEGABLE) */}
-        <MariaSection base={base} />
-
-        {/* 4. EXPLORAR POR NECESIDAD (sin cajas ni bordes) */}
-        <section className="reveal py-12 lg:py-20 bg-[#FCEAEF]/70 border-b border-[#EADAE2]">
+        {/* 5. EXPLORAR POR NECESIDAD (sin cajas ni bordes) */}
+        <section className="reveal py-16 sm:py-20 lg:py-24 bg-[#FCEAEF]/70 border-b border-[#EADAE2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-end justify-between gap-4 mb-7">
+            <div className="flex items-end justify-between gap-4 mb-9 sm:mb-11">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5E1168] mb-1.5">
                   {t.needsEyebrow}
@@ -283,41 +314,6 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
                   </button>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. SELECCIÓN DESTACADA ESTILO MINIMALISTA SOBRE VAINILLA */}
-        <section className="reveal py-12 lg:py-20 bg-[#FFF9F5]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1.5">
-                  {t.featuredEyebrow}
-                </p>
-                <h2 className="t-h2 text-[#141113]">{t.featuredTitle}</h2>
-              </div>
-              <a
-                href={withBase(base, '/catalogo/')}
-                className="btn-press h-11 px-6 rounded-md bg-[#5E1168] text-white text-xs sm:text-sm font-semibold hover:bg-[#E91E63] inline-flex items-center justify-center gap-2 self-start sm:self-auto"
-              >
-                <span>{t.featuredViewAll(products.length)}</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
-              {featured.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  base={base}
-                  cartQty={cartQtyMap.get(product.id) || 0}
-                  onOpenProduct={handleOpenProduct}
-                  onAddToCart={handleAdd}
-                  onSetCartQty={handleSetQty}
-                />
-              ))}
             </div>
           </div>
         </section>
