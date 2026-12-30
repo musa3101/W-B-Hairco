@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InfoPageShell from '../components/InfoPageShell';
+import { BookingView } from '../components/BookingView';
+import productsData from '../data/products.json';
+import type { Product } from '../types/store';
+
+const products = productsData as Product[];
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Reservar con María · Hair Co."
+  description="Reserva tu asesoría capilar online con María Luisa Rivadeneira en Hair Co. Palma de Mallorca."
+>
+  <InfoPageShell client:load products={products} base={base}>
+    <BookingView client:load base={base} />
+  </InfoPageShell>
+</Layout>

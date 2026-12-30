@@ -161,12 +161,28 @@ export const TRANSLATIONS = {
       'Apasionada del cuidado del cabello, estudia personalmente cada línea —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba—, prueba las texturas y verifica cada lote para que recibas en casa productos 100 % originales.',
       'Si dudas entre varios tratamientos o no sabes por dónde empezar, escríbele sin compromiso. Analiza contigo tu tipo de raíz, puntas, keratina o tinte para armar tu rutina ideal sin gastar de más.',
     ],
-    mariaPageCtaTitle: '¿Tienes dudas sobre tu cabello o tu rutina?',
+    mariaPageCtaTitle: 'Reservar con María',
     mariaPageCtaSub:
-      'Escríbeme por WhatsApp o correo y te oriento personalmente.',
+      'Elige cita online para una asesoría personalizada o escríbele directo por WhatsApp.',
+    mariaBookBtn: 'Reservar online',
+    mariaWhatsappAria: 'Consultar por WhatsApp',
+    mariaWhatsappMsg:
+      'Hola María, ¿qué tal? Vengo desde tu blog de la página web y tengo unas dudas que me gustaría preguntarte. Muchas gracias.',
+    mariaBookedNotice:
+      'Tu reserva con María ha quedado confirmada. Si necesitas añadir algún detalle antes de tu cita, escríbele por WhatsApp.',
     mariaPhotoAlt: 'Retrato en blanco y negro de María Luisa Rivadeneira con camiseta de Hair Co.',
     mariaWhatsApp: 'Hablar con María por WhatsApp',
     mariaEmail: 'Escribir a info@hairco.net',
+
+    bookingBack: 'Volver con María',
+    bookingEyebrow: 'Asesoría capilar 1 a 1',
+    bookingTitle: 'Reserva tu cita con María',
+    bookingSubtitle:
+      'Elige el día y la hora que mejor te venga. Al confirmar tu cita volverás automáticamente con María.',
+    bookingCountdown: (s: number) => `Cita confirmada · Volviendo con María en ${s} s…`,
+    bookingReturnNow: 'Volver ahora',
+    bookingStay: 'Quedarme aquí',
+    bookingOpenExternal: 'Abrir calendario en una pestaña nueva',
 
     tiktokEyebrow: 'En directo desde nuestro estudio',
     tiktokTitle: 'Así lo mostramos en TikTok',
@@ -524,12 +540,28 @@ export const TRANSLATIONS = {
       'Passionate about hair care, she personally studies every line —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico and Kaba—, tests textures, and verifies every batch so you receive 100% authentic products.',
       'If you are unsure which treatment fits best, message her anytime. Together you will look at your scalp, ends, keratin or color to build your ideal routine without overspending.',
     ],
-    mariaPageCtaTitle: 'Questions about your hair or routine?',
+    mariaPageCtaTitle: 'Book with María',
     mariaPageCtaSub:
-      'Message me on WhatsApp or email and I will guide you personally.',
+      'Book an online slot for personal hair advice or message her directly on WhatsApp.',
+    mariaBookBtn: 'Book online',
+    mariaWhatsappAria: 'Chat on WhatsApp',
+    mariaWhatsappMsg:
+      'Hi María! I found your blog on the website and I have a few questions I would love to ask you. Thank you!',
+    mariaBookedNotice:
+      'Your booking with María is confirmed. If you need to add anything before your appointment, message her on WhatsApp.',
     mariaPhotoAlt: 'Black-and-white portrait of María Luisa Rivadeneira wearing a Hair Co. t-shirt.',
     mariaWhatsApp: 'Chat with María on WhatsApp',
     mariaEmail: 'Email info@hairco.net',
+
+    bookingBack: 'Back to María',
+    bookingEyebrow: '1-on-1 Hair Care Consultation',
+    bookingTitle: 'Book your session with María',
+    bookingSubtitle:
+      'Choose the day and time that suits you best. Once confirmed, you will return automatically to María.',
+    bookingCountdown: (s: number) => `Booking confirmed · Returning to María in ${s} s…`,
+    bookingReturnNow: 'Return now',
+    bookingStay: 'Stay here',
+    bookingOpenExternal: 'Open calendar in a new tab',
 
     tiktokEyebrow: 'Live from our studio',
     tiktokTitle: 'Watch us on TikTok',
