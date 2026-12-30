@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Truck, X } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { parseProductDescription } from '../lib/parseProductDescription';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
 import { formatEUR, withBase, type Product } from '../types/store';
@@ -13,12 +14,6 @@ interface ProductSheetProps {
   onAddToCart: (product: Product, qty: number) => void;
 }
 
-const SCALP_LABELS: Record<string, string> = {
-  graso: 'Graso',
-  mixto: 'Mixto',
-  seco: 'Seco',
-};
-
 type InfoTab = 'desc' | 'benefits' | 'usage' | 'shipping';
 
 export function ProductSheet({
@@ -29,6 +24,8 @@ export function ProductSheet({
   onSelectProduct,
   onAddToCart,
 }: ProductSheetProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [activeImage, setActiveImage] = useState(0);
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState<InfoTab>('desc');
@@ -65,7 +62,7 @@ export function ProductSheet({
         if (p.brand === product.brand) score += 4;
         const sharedNeeds = p.needs.filter((n) => product.needs.includes(n)).length;
         score += sharedNeeds * 2;
-        if (p.category !== product.category) score += 1; // favorece complementar rutina
+        if (p.category !== product.category) score += 1;
         if (p.isBestSeller) score += 1;
         return { product: p, score };
       })
@@ -77,6 +74,9 @@ export function ProductSheet({
 
   if (!product) return null;
 
+  const displayBrand = product.brand === 'Otras marcas' ? t.brandOther : product.brand;
+  const displayCategory = t.categoriesMap[product.category] || product.category;
+
   const gallery = (
     product.images.length > 0
       ? product.images
@@ -87,14 +87,14 @@ export function ProductSheet({
 
   const scalpText =
     product.scalpTypes && product.scalpTypes.length > 0
-      ? product.scalpTypes.map((s) => SCALP_LABELS[s] || s).join(' · ')
-      : 'Todo tipo de cabello';
+      ? product.scalpTypes.map((s) => t.sheetScalpMap[s] || s).join(' · ')
+      : t.sheetAllHair;
 
   const tabs: Array<{ id: InfoTab; label: string }> = [
-    { id: 'desc', label: 'Descripción' },
-    ...(parsed.benefits.length > 0 ? [{ id: 'benefits' as const, label: 'Beneficios' }] : []),
-    ...(parsed.usage.length > 0 ? [{ id: 'usage' as const, label: 'Modo de uso' }] : []),
-    { id: 'shipping', label: 'Envío y garantía' },
+    { id: 'desc', label: t.sheetTabDesc },
+    ...(parsed.benefits.length > 0 ? [{ id: 'benefits' as const, label: t.sheetTabBenefits }] : []),
+    ...(parsed.usage.length > 0 ? [{ id: 'usage' as const, label: t.sheetTabUsage }] : []),
+    { id: 'shipping', label: t.sheetTabShipping },
   ];
 
   return (
@@ -115,21 +115,21 @@ export function ProductSheet({
           <button
             type="button"
             onClick={onClose}
-            className="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#E91E63] cursor-pointer"
+            className="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] cursor-pointer py-1.5"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Volver</span>
+            <span>{t.sheetBack}</span>
           </button>
 
           <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#685E65]">
-            {product.brand}
+            {displayBrand}
           </span>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar ficha"
-            className="btn-press h-9 w-9 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-[#FDF2F7] cursor-pointer"
+            aria-label={t.sheetClose}
+            className="btn-press h-10 w-10 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-[#FDF2F7] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -171,11 +171,11 @@ export function ProductSheet({
             )}
           </div>
 
-          {/* Cabecera limpia estilo perfumería / Druni */}
+          {/* Cabecera limpia estilo perfumería */}
           <div className="p-5 sm:p-7 space-y-5">
             <div className="space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#E91E63]">
-                {product.brand} · {product.category}
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C2185B]">
+                {displayBrand} · {displayCategory}
               </p>
 
               <h1
@@ -186,7 +186,7 @@ export function ProductSheet({
               </h1>
 
               <p className="text-xs text-[#685E65]">
-                <span className="font-semibold text-[#4A4248]">Tipo de cabello:</span> {scalpText}
+                <span className="font-semibold text-[#4A4248]">{t.sheetScalpLabel}</span> {scalpText}
               </p>
 
               <div className="pt-1 flex items-baseline gap-3">
@@ -198,24 +198,24 @@ export function ProductSheet({
                     {formatEUR(product.regularPrice)}
                   </span>
                 )}
-                <span className="text-xs text-[#685E65]">IVA incluido</span>
+                <span className="text-xs text-[#685E65]">{t.sheetVat}</span>
               </div>
 
               <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A4248]">
                 <Truck className="h-3.5 w-3.5 text-[#185AE1] shrink-0" aria-hidden="true" />
                 <span>
                   {product.price * qty >= 45
-                    ? 'Envío gratis con este pedido (24–72 h)'
-                    : 'Entrega 24–72 h desde Palma · Envío gratis desde 45 €'}
+                    ? t.cartFreeUnlocked
+                    : t.sheetShipping1Desc}
                 </span>
               </p>
             </div>
 
-            {/* Navegación de pestañas limpia estilo Druni */}
+            {/* Navegación de pestañas limpia */}
             <div className="pt-2">
               <div
                 role="tablist"
-                aria-label="Información del producto"
+                aria-label={t.sheetTabDesc}
                 className="flex items-center gap-5 border-b border-[#EADAE2] overflow-x-auto no-scrollbar"
               >
                 {tabs.map((tab) => {
@@ -227,7 +227,7 @@ export function ProductSheet({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`pb-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                      className={`btn-press py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                         isActive
                           ? 'border-[#5E1168] text-[#5E1168]'
                           : 'border-transparent text-[#685E65] hover:text-[#141113]'
@@ -245,10 +245,10 @@ export function ProductSheet({
                     {parsed.intro.length > 0 ? (
                       parsed.intro.map((para, i) => <p key={i}>{para}</p>)
                     ) : (
-                      <p>Producto original Hair Co. disponible para envío urgente en 24–72 h.</p>
+                      <p>{t.sheetShipping1Desc}</p>
                     )}
                     {parsed.notes.length > 0 && (
-                      <div className="pt-2 border-t border-[#F3ECF0] space-y-1 text-xs text-[#685E65]">
+                      <div className="pt-2 border-t border-[#EADAE2] space-y-1 text-xs text-[#685E65]">
                         {parsed.notes.map((n, i) => (
                           <p key={i}>{n}</p>
                         ))}
@@ -262,7 +262,7 @@ export function ProductSheet({
                     {parsed.benefits.map((item, i) => (
                       <li key={i} className="flex items-start gap-2.5">
                         <Check
-                          className="h-4 w-4 text-[#E91E63] shrink-0 mt-1"
+                          className="h-4 w-4 text-[#C2185B] shrink-0 mt-1"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -282,13 +282,13 @@ export function ProductSheet({
                 {activeTab === 'shipping' && (
                   <div className="space-y-2.5 text-sm">
                     <p>
-                      <strong>Envío rápido desde Palma de Mallorca:</strong> 24–48 h laborables en Baleares y 48–72 h en Península. Gratis en pedidos desde 45 € (4,90 € tarifa estándar).
+                      <strong>{t.sheetShipping1Title}:</strong> {t.sheetShipping1Desc}
                     </p>
                     <p>
-                      <strong>100 % Original de Colombia:</strong> lote verificado y envase precintado de fábrica.
+                      <strong>{t.sheetShipping2Title}:</strong> {t.sheetShipping2Desc}
                     </p>
                     <p>
-                      <strong>Cambios y devoluciones:</strong> 14 días naturales para productos sin desprecintar y reposición gratuita en 24 h ante daños de transporte.
+                      <strong>{t.sheetShipping3Title}:</strong> {t.sheetShipping3Desc}
                     </p>
                   </div>
                 )}
@@ -299,19 +299,19 @@ export function ProductSheet({
           {/* Mini-carrusel de Productos Relacionados */}
           {related.length > 0 && (
             <section
-              aria-label="Productos relacionados"
+              aria-label={t.sheetRelatedTitle}
               className="border-t border-[#EADAE2] bg-[#F8E2EA] px-5 sm:px-7 py-6"
             >
               <div className="flex items-baseline justify-between mb-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E91E63]">
-                    Completa tu rutina
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C2185B]">
+                    {t.sheetRelatedEyebrow}
                   </p>
                   <h2 className="font-sans text-base sm:text-lg font-bold text-[#141113]">
-                    Productos relacionados
+                    {t.sheetRelatedTitle}
                   </h2>
                 </div>
-                <span className="text-[11px] text-[#685E65]">Desliza →</span>
+                <span className="text-[11px] text-[#685E65]">{t.sheetSwipe}</span>
               </div>
 
               <div className="snap-track gap-3 -mx-5 px-5 sm:-mx-7 sm:px-7 pb-1">
@@ -330,11 +330,11 @@ export function ProductSheet({
                           src={withBase(base, rel.mainImage)}
                           alt={rel.name}
                           loading="lazy"
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105"
                         />
                       </div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#685E65] truncate">
-                        {rel.brand}
+                        {rel.brand === 'Otras marcas' ? t.brandOther : rel.brand}
                       </p>
                       <h3 className="text-xs font-semibold text-[#141113] line-clamp-2 leading-snug mt-0.5 group-hover:text-[#5E1168]">
                         {rel.name}
@@ -348,11 +348,11 @@ export function ProductSheet({
                       <button
                         type="button"
                         onClick={() => onAddToCart(rel, 1)}
-                        aria-label={`Añadir ${rel.name}`}
-                        className="btn-press h-7 px-2.5 rounded-full bg-[#5E1168] text-white text-[11px] font-semibold hover:bg-[#E91E63] inline-flex items-center gap-1 cursor-pointer"
+                        aria-label={t.cardAdd(rel.name)}
+                        className="btn-press h-8 px-2.5 rounded-full bg-[#5E1168] text-white text-[11px] font-semibold hover:bg-[#E91E63] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="h-3 w-3" />
-                        <span>Añadir</span>
+                        <span>{t.sheetAddCta(formatEUR(rel.price)).split(' · ')[0]}</span>
                       </button>
                     </div>
                   </article>
@@ -368,8 +368,8 @@ export function ProductSheet({
             <button
               type="button"
               onClick={() => setQty((q) => Math.max(1, q - 1))}
-              aria-label="Restar unidad"
-              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
+              aria-label={t.sheetQtyMinus}
+              className="btn-press h-10 w-10 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -377,8 +377,8 @@ export function ProductSheet({
             <button
               type="button"
               onClick={() => setQty((q) => q + 1)}
-              aria-label="Sumar unidad"
-              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
+              aria-label={t.sheetQtyPlus}
+              className="btn-press h-10 w-10 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -390,10 +390,10 @@ export function ProductSheet({
               onAddToCart(product, qty);
               onClose();
             }}
-            className="btn-press flex-1 h-12 rounded-full bg-[#5E1168] text-white px-5 text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="btn-press flex-1 h-12 rounded-md bg-[#5E1168] text-white px-5 text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span className="tabular-price">Añadir · {formatEUR(product.price * qty)}</span>
+            <span className="tabular-price">{t.sheetAddCta(formatEUR(product.price * qty))}</span>
           </button>
         </div>
       </section>

@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   ShoppingBag,
 } from 'lucide-react';
+import { TRANSLATIONS, useLang } from '../lib/i18n';
 import {
   clearCart,
   DEFAULT_CHECKOUT_DRAFT,
@@ -35,6 +36,8 @@ export default function SquareCheckoutView({
   products,
   base,
 }: SquareCheckoutViewProps) {
+  const lang = useLang();
+  const t = TRANSLATIONS[lang];
   const [cart, setCart] = useState<CartItem[]>([]);
   const [draft, setDraft] = useState<CheckoutDraft>(DEFAULT_CHECKOUT_DRAFT);
   const [cardNumber, setCardNumber] = useState('');
@@ -101,17 +104,17 @@ export default function SquareCheckoutView({
     setErrorMsg('');
 
     if (cart.length === 0) {
-      setErrorMsg('Tu bolsa está vacía.');
+      setErrorMsg(t.checkoutErrEmpty);
       return;
     }
     if (!draft.fullName.trim() || !draft.email.trim() || !draft.address.trim()) {
-      setErrorMsg('Completa tu nombre, email y dirección de envío.');
+      setErrorMsg(t.checkoutErrShipping);
       return;
     }
     if (draft.paymentMethod === 'card') {
       const cleanCard = cardNumber.replace(/\s/g, '');
       if (cleanCard.length < 15 || cardExpiry.length < 4 || cardCvc.length < 3) {
-        setErrorMsg('Introduce los datos de tu tarjeta o pulsa "Rellenar tarjeta de prueba".');
+        setErrorMsg(t.checkoutErrCard);
         return;
       }
     }
@@ -123,7 +126,7 @@ export default function SquareCheckoutView({
       const newReceipt: SquareOrderReceipt = {
         orderId: orderNum,
         squareTransactionId: txId,
-        createdAt: new Date().toLocaleString('es-ES'),
+        createdAt: new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES'),
         customerName: draft.fullName.trim(),
         email: draft.email.trim(),
         shippingAddress: `${draft.address.trim()}, ${draft.postalCode} ${draft.city} (${draft.province})`,
@@ -150,7 +153,8 @@ export default function SquareCheckoutView({
       setCart([]);
       setReceipt(newReceipt);
       setProcessing(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     }, 1100);
   };
 
@@ -163,13 +167,13 @@ export default function SquareCheckoutView({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <a
             href={withBase(base, '/catalogo/')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#E91E63]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] py-1.5"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Volver al catálogo</span>
+            <span>{t.checkoutBack}</span>
           </a>
 
-          <a href={withBase(base, '/')} aria-label="Hair Co. Inicio">
+          <a href={withBase(base, '/')} aria-label={t.navHomeAria}>
             <img
               src={withBase(base, '/images/logo-hairco-light.webp')}
               alt="Hair Co."
@@ -179,7 +183,7 @@ export default function SquareCheckoutView({
 
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141113]">
             <Lock className="h-3.5 w-3.5 text-[#185AE1]" />
-            <span className="hidden sm:inline">Pago Seguro SSL</span>
+            <span className="hidden sm:inline">{t.checkoutSslBadge}</span>
           </div>
         </div>
       </header>
@@ -193,19 +197,17 @@ export default function SquareCheckoutView({
               <div className="h-13 w-13 rounded-full bg-[#FFFDFB] border border-[#F09BC2]/70 text-[#5E1168] inline-flex items-center justify-center mx-auto mb-3.5">
                 <CheckCircle2 className="h-7 w-7 text-[#E91E63]" />
               </div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63]">
-                Pedido confirmado · Pago autorizado
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B]">
+                {t.thanksBadge}
               </p>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#141113] mt-1.5 leading-snug">
-                {firstName
-                  ? `Gracias, ${firstName}. Tu ritual ya está en camino.`
-                  : 'Gracias. Tu ritual ya está en camino.'}
+                {t.thanksTitle(firstName)}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-[#4A4248]">
-                Pedido <strong className="text-[#5E1168]">#{receipt.orderId}</strong> · {receipt.createdAt}
+                <strong className="text-[#5E1168]">#{receipt.orderId}</strong> · {receipt.createdAt}
               </p>
               <p className="mt-1 text-xs text-[#685E65]">
-                Confirmación enviada a <strong>{receipt.email}</strong>
+                {t.thanksEmailSent} <strong>{receipt.email}</strong>
               </p>
 
               {/* Seguimiento visual horizontal responsive (sin desbordamiento en 320px+) */}
@@ -215,13 +217,13 @@ export default function SquareCheckoutView({
                 </div>
                 <div className="mt-2.5 grid grid-cols-3 gap-2">
                   <div className="text-[11px] leading-tight text-center font-bold text-[#5E1168]">
-                    1. Confirmado ✓
+                    {t.thanksStep1}
                   </div>
                   <div className="text-[11px] leading-tight text-center font-semibold text-[#4A4248]">
-                    2. Preparando en Palma
+                    {t.thanksStep2}
                   </div>
                   <div className="text-[11px] leading-tight text-center text-[#685E65]">
-                    3. Entrega 24–72 h
+                    {t.thanksStep3Prefix}<span className="whitespace-nowrap">{t.thanksStep3Time}</span>
                   </div>
                 </div>
               </div>
@@ -231,12 +233,12 @@ export default function SquareCheckoutView({
               {/* Artículos con miniaturas 64x64 sobre pedestal Pomelo */}
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-2">
-                  Tu selección Hair Co.
+                  {t.thanksSelection}
                 </p>
                 <div className="divide-y divide-[#EADAE2] border-t border-b border-[#EADAE2]">
                   {receipt.items.map((item) => {
                     const displayBrand =
-                      item.brand === 'Otras marcas' ? 'Selección Hair Co.' : item.brand;
+                      item.brand === 'Otras marcas' ? t.brandOther : item.brand;
                     return (
                       <div key={item.id} className="py-3.5 flex items-center gap-3.5">
                         <div className="h-16 w-16 shrink-0 rounded-xl bg-[#F8E2EA]/60 border border-[#EADAE2] p-1.5 flex items-center justify-center">
@@ -251,7 +253,7 @@ export default function SquareCheckoutView({
                             {item.name}
                           </p>
                           <p className="mt-0.5 text-[11px] text-[#685E65]">
-                            {displayBrand} · Cant.: {item.quantity}
+                            {displayBrand} · {t.checkoutQtyPrefix} {item.quantity}
                           </p>
                         </div>
                         <span className="tabular-price text-sm font-bold text-[#141113] shrink-0">
@@ -267,7 +269,7 @@ export default function SquareCheckoutView({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs sm:text-sm">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
-                    Entrega
+                    {t.thanksAddressLabel}
                   </p>
                   <p className="mt-0.5 font-medium text-[#141113] leading-snug">
                     {receipt.shippingAddress}
@@ -275,32 +277,32 @@ export default function SquareCheckoutView({
                 </div>
                 <div className="sm:text-right">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
-                    Método de pago
+                    {t.thanksPaymentLabel}
                   </p>
                   <p className="mt-0.5 font-semibold text-[#141113]">{receipt.cardLast4}</p>
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
-                    Pedido
+                    {t.thanksOrderNumLabel}
                   </p>
                   <p className="mt-0.5 font-semibold text-[#5E1168]">#{receipt.orderId}</p>
                 </div>
                 <div className="sm:text-right space-y-1">
                   <div className="flex sm:justify-end justify-between gap-4 text-[#4A4248]">
-                    <span>Subtotal</span>
+                    <span>{t.checkoutSubtotal}</span>
                     <span className="tabular-price">{formatEUR(receipt.subtotal)}</span>
                   </div>
                   <div className="flex sm:justify-end justify-between gap-4 text-[#4A4248]">
-                    <span>Envío</span>
+                    <span>{t.checkoutShipping}</span>
                     <span className="tabular-price font-semibold text-[#5E1168]">
-                      {receipt.shipping === 0 ? 'Gratis' : formatEUR(receipt.shipping)}
+                      {receipt.shipping === 0 ? t.checkoutFree : formatEUR(receipt.shipping)}
                     </span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-[#EADAE2] flex justify-between items-baseline">
-                <span className="font-bold text-[#141113]">Total (IVA incl.)</span>
+                <span className="font-bold text-[#141113]">{t.thanksTotalPaid}</span>
                 <span className="tabular-price text-xl font-bold text-[#5E1168]">
                   {formatEUR(receipt.total)}
                 </span>
@@ -312,22 +314,21 @@ export default function SquareCheckoutView({
                   href={withBase(base, '/catalogo/')}
                   className="btn-press w-full sm:w-auto sm:flex-1 min-h-12 h-12 px-6 rounded-md bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center"
                 >
-                  Seguir comprando
+                  {t.thanksContinue}
                 </a>
                 <button
                   type="button"
                   onClick={() => window.print()}
                   className="btn-press w-full sm:w-auto min-h-12 h-12 px-5 rounded-md border border-[#EADAE2] bg-[#FFFDFB] text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] inline-flex items-center justify-center cursor-pointer"
                 >
-                  Imprimir / Guardar
+                  {t.thanksPrint}
                 </button>
               </div>
 
               {/* Nota personal de María + referencia técnica discreta */}
               <div className="pt-4 border-t border-[#EADAE2] space-y-2 text-xs text-[#4A4248]">
                 <p className="leading-relaxed">
-                  «Gracias por confiar en nuestro estudio en Palma de Mallorca. Prepararemos tu
-                  ritual con mucho mimo para que lo recibas perfecto.» —{' '}
+                  «{t.thanksMariaNote}» —{' '}
                   <strong className="text-[#5E1168]">María</strong>
                 </p>
                 <p className="font-mono text-[10px] text-[#685E65]">
@@ -354,51 +355,51 @@ export default function SquareCheckoutView({
                 href={`https://wa.me/34656554489?text=${encodeURIComponent(`Hola María, acabo de realizar el pedido #${receipt.orderId} en Hair Co.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="no-print text-xs font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4"
+                className="no-print text-xs font-semibold text-[#5E1168] hover:text-[#C2185B] underline underline-offset-4 py-1"
               >
-                WhatsApp Concierge con María
+                {t.thanksWhatsApp}
               </a>
             </div>
           </section>
         ) : cart.length === 0 ? (
           <section className="max-w-lg mx-auto rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-8 sm:p-12 text-center">
             <ShoppingBag className="h-10 w-10 text-[#DECBD7] mx-auto mb-4 stroke-[1.5]" />
-            <h1 className="t-h2 text-[#141113]">Tu bolsa está vacía</h1>
+            <h1 className="t-h2 text-[#141113]">{t.checkoutEmptyTitle}</h1>
             <p className="mt-2 text-sm text-[#685E65]">
-              Añade productos desde el catálogo para completar tu compra de forma 100 % segura.
+              {t.checkoutEmptyDesc}
             </p>
             <a
               href={withBase(base, '/catalogo/')}
               className="btn-press mt-6 h-12 px-7 rounded-md bg-[#5E1168] text-white text-sm font-bold inline-flex items-center justify-center hover:bg-[#E91E63]"
             >
-              Explorar catálogo
+              {t.checkoutExplore}
             </a>
           </section>
         ) : (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Formulario envío + Pago Square */}
+            {/* Formulario envío + Pago */}
             <form
               onSubmit={handleSubmit}
               className="lg:col-span-7 rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-5 sm:p-8 space-y-6"
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E91E63]">
-                  Paso final · Compra protegida
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2185B]">
+                  {t.checkoutEyebrow}
                 </p>
-                <h1 className="t-h2 text-[#141113] mt-1">Finalizar compra</h1>
+                <h1 className="t-h2 text-[#141113] mt-1">{t.checkoutTitle}</h1>
               </div>
 
               {/* Datos de envío */}
               <div className="space-y-4">
                 <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E1168]">
-                  1. Dirección de entrega
+                  {t.checkoutStep1}
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-3.5">
                   <input
                     type="text"
                     required
                     autoComplete="name"
-                    placeholder="Nombre completo"
+                    placeholder={t.checkoutNamePh}
                     value={draft.fullName}
                     onChange={(e) => updateDraft({ fullName: e.target.value })}
                     className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -407,7 +408,7 @@ export default function SquareCheckoutView({
                     type="email"
                     required
                     autoComplete="email"
-                    placeholder="Correo electrónico"
+                    placeholder={t.checkoutEmailPh}
                     value={draft.email}
                     onChange={(e) => updateDraft({ email: e.target.value })}
                     className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -417,7 +418,7 @@ export default function SquareCheckoutView({
                   type="text"
                   required
                   autoComplete="street-address"
-                  placeholder="Calle, número, piso"
+                  placeholder={t.checkoutAddressPh}
                   value={draft.address}
                   onChange={(e) => updateDraft({ address: e.target.value })}
                   className="w-full h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -427,7 +428,7 @@ export default function SquareCheckoutView({
                     type="text"
                     required
                     autoComplete="postal-code"
-                    placeholder="C.P."
+                    placeholder={t.checkoutZipPh}
                     value={draft.postalCode}
                     onChange={(e) => updateDraft({ postalCode: e.target.value })}
                     className="col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -436,7 +437,7 @@ export default function SquareCheckoutView({
                     type="text"
                     required
                     autoComplete="address-level2"
-                    placeholder="Ciudad"
+                    placeholder={t.checkoutCityPh}
                     value={draft.city}
                     onChange={(e) => updateDraft({ city: e.target.value })}
                     className="col-span-2 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -444,7 +445,7 @@ export default function SquareCheckoutView({
                   <input
                     type="text"
                     required
-                    placeholder="Provincia"
+                    placeholder={t.checkoutProvincePh}
                     value={draft.province}
                     onChange={(e) => updateDraft({ province: e.target.value })}
                     className="col-span-3 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
@@ -456,15 +457,17 @@ export default function SquareCheckoutView({
               <div className="pt-4 border-t border-[#EADAE2] space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E1168]">
-                    2. Pago seguro con tarjeta o Apple Pay
+                    {t.checkoutStep2}
                   </h2>
-                  <button
-                    type="button"
-                    onClick={fillDemoCard}
-                    className="text-xs font-bold text-[#E91E63] hover:underline cursor-pointer"
-                  >
-                    Rellenar tarjeta de prueba
-                  </button>
+                  {draft.paymentMethod === 'card' && (
+                    <button
+                      type="button"
+                      onClick={fillDemoCard}
+                      className="btn-press text-xs font-bold text-[#C2185B] hover:underline cursor-pointer py-1"
+                    >
+                      {t.checkoutFillDemo}
+                    </button>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -478,7 +481,7 @@ export default function SquareCheckoutView({
                     }`}
                   >
                     <CreditCard className="h-4 w-4" />
-                    <span>Tarjeta</span>
+                    <span>{t.checkoutCardLabel}</span>
                   </button>
                   <button
                     type="button"
@@ -499,7 +502,7 @@ export default function SquareCheckoutView({
                       type="text"
                       inputMode="numeric"
                       autoComplete="cc-number"
-                      placeholder="Número de tarjeta (4532 •••• •••• 4242)"
+                      placeholder={t.checkoutCardPh}
                       value={cardNumber}
                       onChange={(e) => setCardNumber(formatCardInput(e.target.value))}
                       className="w-full h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
@@ -509,7 +512,7 @@ export default function SquareCheckoutView({
                         type="text"
                         inputMode="numeric"
                         autoComplete="cc-exp"
-                        placeholder="MM/AA"
+                        placeholder={t.checkoutExpPh}
                         value={cardExpiry}
                         onChange={(e) => setCardExpiry(formatExpiryInput(e.target.value))}
                         className="h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
@@ -518,7 +521,7 @@ export default function SquareCheckoutView({
                         type="text"
                         inputMode="numeric"
                         autoComplete="cc-csc"
-                        placeholder="CVV"
+                        placeholder={t.checkoutCvcPh}
                         value={cardCvc}
                         onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
                         className="h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
@@ -527,7 +530,7 @@ export default function SquareCheckoutView({
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-[#FFF9F5] border border-[#EADAE2] p-4 text-xs text-[#4A4248]">
-                    Autorización rápida con Apple Pay mediante conexión bancaria cifrada en euros (€).
+                    {t.checkoutAppleNote}
                   </div>
                 )}
               </div>
@@ -544,12 +547,12 @@ export default function SquareCheckoutView({
                 {processing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Procesando pago seguro...</span>
+                    <span>{t.checkoutProcessing}</span>
                   </>
                 ) : (
                   <>
                     <Lock className="h-4 w-4" />
-                    <span className="tabular-price">Confirmar y pagar {formatEUR(total)}</span>
+                    <span className="tabular-price">{t.checkoutSubmit(formatEUR(total))}</span>
                   </>
                 )}
               </button>
@@ -557,15 +560,15 @@ export default function SquareCheckoutView({
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#685E65]">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#185AE1]" />
-                  Transacción cifrada SSL · Cobro en EUR
+                  {t.checkoutFooterSsl}
                 </span>
                 <span>·</span>
-                <a href={withBase(base, '/envios-y-devoluciones/')} className="underline hover:text-[#5E1168]">
-                  Envíos y devoluciones
+                <a href={withBase(base, '/envios-y-devoluciones/')} className="underline hover:text-[#5E1168] py-1">
+                  {t.footerLegalShipping}
                 </a>
                 <span>·</span>
-                <a href={withBase(base, '/legal/#privacidad')} className="underline hover:text-[#5E1168]">
-                  Privacidad
+                <a href={withBase(base, '/legal/#privacidad')} className="underline hover:text-[#5E1168] py-1">
+                  {t.footerLegalPrivacy}
                 </a>
               </p>
             </form>
@@ -573,7 +576,7 @@ export default function SquareCheckoutView({
             {/* Resumen del pedido */}
             <aside className="lg:col-span-5 rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-5 sm:p-7 space-y-5">
               <h2 className="font-display text-2xl font-bold text-[#141113]">
-                Resumen ({cart.reduce((s, i) => s + i.quantity, 0)})
+                {t.checkoutSummary(cart.reduce((s, i) => s + i.quantity, 0))}
               </h2>
 
               <div className="divide-y divide-[#EADAE2] max-h-[360px] overflow-y-auto pr-1">
@@ -591,13 +594,14 @@ export default function SquareCheckoutView({
                         {product.name}
                       </p>
                       <div className="mt-1 flex items-center gap-2 text-[11px] text-[#70666D]">
-                        <span>Cant.: {quantity}</span>
+                        <span>{t.checkoutQtyPrefix} {quantity}</span>
                         <button
                           type="button"
                           onClick={() =>
                             setCart(setItemQtyInCart(products, product.id, quantity + 1))
                           }
-                          className="underline hover:text-[#5E1168] cursor-pointer"
+                          aria-label={t.cardAddOne(product.name)}
+                          className="btn-press min-h-8 min-w-8 px-2 inline-flex items-center justify-center underline hover:text-[#5E1168] cursor-pointer"
                         >
                           +1
                         </button>
@@ -612,17 +616,17 @@ export default function SquareCheckoutView({
 
               <div className="pt-4 border-t border-[#EADAE2] space-y-2 text-sm">
                 <div className="flex justify-between text-[#4A4248]">
-                  <span>Subtotal</span>
+                  <span>{t.checkoutSubtotal}</span>
                   <span className="tabular-price font-medium">{formatEUR(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-[#4A4248]">
-                  <span>Envío</span>
+                  <span>{t.checkoutShipping}</span>
                   <span className="tabular-price font-semibold text-[#5E1168]">
-                    {shipping === 0 ? 'Gratis' : formatEUR(shipping)}
+                    {shipping === 0 ? t.checkoutFree : formatEUR(shipping)}
                   </span>
                 </div>
                 <div className="pt-3 border-t border-[#EADAE2] flex justify-between items-baseline">
-                  <span className="font-bold text-[#141113]">Total (IVA incl.)</span>
+                  <span className="font-bold text-[#141113]">{t.checkoutTotalVat}</span>
                   <span className="tabular-price text-2xl font-bold text-[#5E1168]">
                     {formatEUR(total)}
                   </span>

@@ -46,7 +46,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1.5">
               {t.reviewsEyebrow}
             </p>
             <h2 id="resenas-heading" className="t-h2 text-[#141113]">
@@ -55,7 +55,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
           </div>
 
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A4248]">
-            <div className="flex items-center gap-0.5 text-[#E91E63]" aria-hidden="true">
+            <div className="flex items-center gap-0.5 text-[#C2185B]" aria-hidden="true">
               <Star className="h-3.5 w-3.5 fill-current" />
               <Star className="h-3.5 w-3.5 fill-current" />
               <Star className="h-3.5 w-3.5 fill-current" />
@@ -67,19 +67,23 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
         </div>
 
         <div className="snap-track gap-4 sm:gap-5 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3">
-          {REVIEWS.map((review) => (
+          {t.reviewsList.map((review) => (
             <article
               key={review.name}
               className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none bg-[#FFFDFB] border-t-2 border-[#E91E63]/35 p-5 sm:p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-0.5 text-[#E91E63]" aria-label="Valoración 5 de 5">
-                    <Star className="h-4 w-4 fill-current" />
-                    <Star className="h-4 w-4 fill-current" />
-                    <Star className="h-4 w-4 fill-current" />
-                    <Star className="h-4 w-4 fill-current" />
-                    <Star className="h-4 w-4 fill-current" />
+                  <div
+                    role="img"
+                    aria-label={t.reviewsRatingAria}
+                    className="flex items-center gap-0.5 text-[#C2185B]"
+                  >
+                    <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <Star className="h-4 w-4 fill-current" aria-hidden="true" />
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#185AE1]">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -92,7 +96,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#F3ECF0] flex items-center justify-between gap-3">
+              <div className="mt-5 pt-4 border-t border-[#EADAE2] space-y-2.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     aria-hidden="true"
@@ -101,16 +105,16 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
                     {review.initials}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#141113] truncate">{review.name}</p>
-                    <p className="text-[11px] text-[#685E65] truncate">{review.city}</p>
+                    <p className="text-sm font-bold text-[#141113]">{review.name}</p>
+                    <p className="text-[11px] text-[#685E65]">{review.city}</p>
                   </div>
                 </div>
 
                 <a
                   href={withBase(base, `/catalogo/?q=${encodeURIComponent(review.query)}`)}
-                  className="text-[11px] font-semibold text-[#E91E63] hover:text-[#5E1168] underline underline-offset-2 shrink-0 max-w-[125px] truncate"
+                  className="inline-block text-xs font-semibold text-[#C2185B] hover:text-[#5E1168] underline underline-offset-2 py-0.5"
                 >
-                  {review.product}
+                  {review.product} →
                 </a>
               </div>
             </article>

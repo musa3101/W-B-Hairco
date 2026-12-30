@@ -81,7 +81,7 @@ export function SiteFooter({ base }: SiteFooterProps) {
               <div className="text-sm text-white/80 space-y-2">
                 <p className="flex items-start gap-2">
                   <MapPin className="h-4 w-4 text-[#F09BC2] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Palma de Mallorca, Baleares · España</span>
+                  <span>{t.footerLocation}</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-[#185AE1] shrink-0" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function SiteFooter({ base }: SiteFooterProps) {
 
           {/* Enlaces legales en fila horizontal limpia estilo Pull&Bear */}
           <nav
-            aria-label="Enlaces legales"
+            aria-label={t.footerLegalAria}
             className="pt-6 flex flex-wrap items-center gap-y-2 text-[11px] text-white/65"
           >
             <a href={withBase(base, '/envios-y-devoluciones/')} className="pr-3 mr-3 border-r border-white/25 hover:text-white transition-colors">

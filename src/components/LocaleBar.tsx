@@ -16,8 +16,17 @@ export function LocaleBar() {
   const [open, setOpen] = useState(false);
   const [showSuggest, setShowSuggest] = useState(false);
 
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
   useEffect(() => {
     setShowSuggest(shouldSuggestEnglish());
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastHero(window.scrollY > 220);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -47,12 +56,14 @@ export function LocaleBar() {
 
   return (
     <>
-      {/* Discreet English auto-detection prompt */}
+      {/* Discreet English auto-detection prompt (positioned so it never covers Hero CTAs or bottom-left LocaleBar) */}
       {showSuggest && (
         <div
           role="region"
           aria-label="Language suggestion"
-          className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:left-6 z-50 sm:max-w-md bg-[#141113] text-white px-4 py-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col gap-2.5 toast-card-enter"
+          className={`fixed bottom-4 inset-x-3 lg:inset-x-auto lg:right-6 lg:bottom-14 z-50 lg:max-w-sm bg-[#141113] text-white px-4 py-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col gap-2.5 toast-card-enter transition-opacity duration-200 ${
+            scrolledPastHero ? 'opacity-100' : 'opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto'
+          }`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2 text-xs sm:text-sm leading-snug">
@@ -63,7 +74,7 @@ export function LocaleBar() {
               type="button"
               onClick={dismissSuggest}
               aria-label={t.localeClose}
-              className="text-white/60 hover:text-white p-0.5 cursor-pointer shrink-0"
+              className="text-white/60 hover:text-white p-1.5 -m-1 cursor-pointer shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -72,14 +83,14 @@ export function LocaleBar() {
             <button
               type="button"
               onClick={() => chooseLang('en')}
-              className="underline underline-offset-4 text-[#F09BC2] hover:text-white cursor-pointer"
+              className="underline underline-offset-4 text-[#F09BC2] hover:text-white py-1 cursor-pointer"
             >
               {t.localeBannerSwitch}
             </button>
             <button
               type="button"
               onClick={dismissSuggest}
-              className="text-white/70 hover:text-white cursor-pointer"
+              className="text-white/70 hover:text-white py-1 cursor-pointer"
             >
               {t.localeBannerStay}
             </button>

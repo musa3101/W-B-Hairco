@@ -11,7 +11,8 @@ interface HeroFadeSliderProps {
 const SLIDES = [
   {
     src: '/images/hero-slide-1.webp',
-    alt: 'Línea botánica original Origen Botánico con extractos naturales colombianos',
+    altEs: 'Línea botánica original Origen Botánico con extractos naturales colombianos',
+    altEn: 'Origen Botánico original botanical line with natural Colombian extracts',
     brand: 'Origen Botánico',
     captionEs: 'Origen Botánico · Línea S.O.S.',
     captionEn: 'Origen Botánico · S.O.S. Line',
@@ -19,7 +20,8 @@ const SLIDES = [
   },
   {
     src: '/images/hero-slide-2.webp',
-    alt: 'Kit Anticaída de Romero Anyeluz con envases originales etiquetados',
+    altEs: 'Kit Anticaída de Romero Anyeluz con envases originales etiquetados',
+    altEn: 'Anyeluz Rosemary Anti-Hair Loss Kit with original labeled bottles',
     brand: 'Anyeluz',
     captionEs: 'Anyeluz · Ritual Romero',
     captionEn: 'Anyeluz · Rosemary Ritual',
@@ -27,7 +29,8 @@ const SLIDES = [
   },
   {
     src: '/images/hero-slide-3.webp',
-    alt: 'Shampoo Bio-repolarizador Milagros con extracto natural de coco',
+    altEs: 'Shampoo Bio-repolarizador Milagros con extracto natural de coco',
+    altEn: 'Milagros Bio-Repolarizing Shampoo with natural coconut extract',
     brand: 'Milagros',
     captionEs: 'Milagros · Bio-Repolarización',
     captionEn: 'Milagros · Bio-Repolarization',
@@ -70,7 +73,7 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
               <img
                 key={slide.src}
                 src={withBase(base, slide.src)}
-                alt={slide.alt}
+                alt={lang === 'en' ? slide.altEn : slide.altEs}
                 fetchPriority={idx === 0 ? 'high' : 'low'}
                 className={`hero-slide absolute inset-0 h-full w-full object-cover ${slide.objectPos} ${
                   isActive ? 'hero-slide-active z-10' : 'hero-slide-idle z-0 pointer-events-none'
@@ -84,25 +87,25 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
             aria-hidden="true"
           />
 
-          <div className="absolute inset-x-4 bottom-3.5 z-20 flex items-center justify-between gap-3">
+          <div className="absolute inset-x-4 bottom-3 z-20 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => goBrand(currentSlide.brand)}
-              className="text-left text-xs sm:text-sm font-medium text-white/95 hover:text-white underline decoration-white/40 underline-offset-4 cursor-pointer truncate"
+              className="btn-press text-left text-xs sm:text-sm font-medium text-white/95 hover:text-white underline decoration-white/40 underline-offset-4 cursor-pointer truncate py-1"
             >
               {caption}
             </button>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? t.heroPlay : t.heroPause}
-                className="h-7 w-7 inline-flex items-center justify-center text-white/90 hover:text-white cursor-pointer"
+                className="btn-press h-8 w-8 inline-flex items-center justify-center text-white/90 hover:text-white cursor-pointer"
               >
                 {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
               </button>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {SLIDES.map((s, idx) => (
                   <button
                     key={s.src}
@@ -110,10 +113,15 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
                     onClick={() => setActive(idx)}
                     aria-label={lang === 'en' ? s.captionEn : s.captionEs}
                     aria-current={idx === active ? 'true' : undefined}
-                    className={`h-1.5 transition-[width,background-color] duration-200 cursor-pointer ${
-                      idx === active ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
-                    }`}
-                  />
+                    className="btn-press h-6 w-6 inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 block motion-safe:transition-[width,background-color] motion-safe:duration-200 ${
+                        idx === active ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

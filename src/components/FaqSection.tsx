@@ -45,7 +45,7 @@ export function FaqSection({ base }: FaqSectionProps) {
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-2">
             {t.faqEyebrow}
           </p>
           <h2 id="faq-heading" className="t-h2 text-[#141113]">
@@ -57,7 +57,7 @@ export function FaqSection({ base }: FaqSectionProps) {
         </div>
 
         <div className="divide-y divide-[#EADAE2] border-y border-[#EADAE2]">
-          {FAQS.map((item, idx) => (
+          {t.faqsList.map((item, idx) => (
             <details
               key={item.q}
               name="hairco-faq"

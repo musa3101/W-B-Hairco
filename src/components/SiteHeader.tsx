@@ -73,7 +73,8 @@ export function SiteHeader({
     if (activePage === 'catalog') {
       const el = document.getElementById('catalog-search') as HTMLInputElement | null;
       el?.focus();
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     } else {
       saveCatalogState({ scrollY: 0 });
       window.location.href = `${catalogUrl}?focus=search`;
@@ -102,13 +103,13 @@ export function SiteHeader({
 
             <a
               href={homeUrl}
-              aria-label="Hair Co. Inicio"
+              aria-label={t.navHomeAria}
               className="hidden lg:inline-flex items-center gap-3 shrink-0 group"
             >
               <img
                 src={withBase(base, '/images/logo-hairco-light.webp')}
                 alt="Hair Co."
-                className="h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                className="h-14 w-auto object-contain motion-safe:transition-transform motion-safe:duration-200 group-hover:scale-[1.03]"
               />
             </a>
           </div>
@@ -116,7 +117,7 @@ export function SiteHeader({
           {/* Centro: Logo prioritario en móvil / Navegación limpia en desktop */}
           <a
             href={homeUrl}
-            aria-label="Hair Co. Inicio"
+            aria-label={t.navHomeAria}
             className="lg:hidden inline-flex items-center justify-center shrink-0"
           >
             <img
@@ -127,7 +128,7 @@ export function SiteHeader({
           </a>
 
           <nav
-            aria-label="Navegación principal"
+            aria-label={t.navMainAria}
             className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#4A4248]"
           >
             <a
@@ -179,7 +180,8 @@ export function SiteHeader({
                 {t.navBag}
               </span>
               <span
-                className={`tabular-price text-xs font-bold text-[#E91E63] ${
+                aria-hidden="true"
+                className={`tabular-price text-xs font-bold text-[#C2185B] ${
                   badgePop ? 'badge-pop' : ''
                 }`}
               >

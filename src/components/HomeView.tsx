@@ -154,7 +154,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 lg:mb-10">
               <div className="lg:col-span-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-2">
                   {t.aboutEyebrow}
                 </p>
                 <h2 className="t-h2 text-[#141113]">
@@ -213,8 +213,8 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
                       className="img-zoom h-full w-full object-contain"
                     />
                   </div>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#E91E63]">
-                    {product.brand}
+                  <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#C2185B]">
+                    {product.brand === 'Otras marcas' ? t.brandOther : product.brand}
                   </span>
                   <h3 className="t-h3 text-[#141113] line-clamp-2 mt-0.5 group-hover:text-[#5E1168] transition-colors">
                     {product.name}
@@ -240,50 +240,55 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
               </div>
               <a
                 href={withBase(base, '/catalogo/')}
-                className="text-xs sm:text-sm font-semibold text-[#5E1168] hover:text-[#E91E63] inline-flex items-center gap-1 shrink-0 underline underline-offset-4"
+                className="text-xs sm:text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] inline-flex items-center gap-1 shrink-0 underline underline-offset-4 py-1"
               >
                 {t.needsViewAll} <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </div>
 
             <div className="snap-track gap-5 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:gap-y-7">
-              {needs.map((need) => (
-                <button
-                  key={need.id}
-                  type="button"
-                  onClick={() => goCatalogWithNeed(need.id)}
-                  className="snap-item btn-press w-[72vw] max-w-[280px] lg:w-auto lg:max-w-none group flex items-center gap-4 pb-4 border-b border-[#EADAE2] text-left cursor-pointer hover:border-[#5E1168] transition-colors"
-                >
-                  <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 bg-[#FFFDFB] p-2.5 flex items-center justify-center overflow-hidden">
-                    {need.image && (
-                      <img
-                        src={withBase(base, need.image)}
-                        alt={need.label}
-                        loading="lazy"
-                        className="img-zoom h-full w-full object-contain"
-                      />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm sm:text-base font-semibold text-[#141113] group-hover:text-[#5E1168] transition-colors">
-                      {need.label}
-                    </h3>
-                    <p className="text-xs text-[#685E65] line-clamp-2 mt-1">
-                      {need.description}
-                    </p>
-                  </div>
-                </button>
-              ))}
+              {needs.map((need) => {
+                const needText = t.needsMap[need.id];
+                const needLabel = needText?.label || need.label;
+                const needDesc = needText?.description || need.description;
+                return (
+                  <button
+                    key={need.id}
+                    type="button"
+                    onClick={() => goCatalogWithNeed(need.id)}
+                    className="snap-item btn-press w-[76vw] max-w-[300px] lg:w-auto lg:max-w-none group flex items-center gap-4 pb-4 border-b border-[#EADAE2] text-left cursor-pointer hover:border-[#5E1168] transition-colors"
+                  >
+                    <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 bg-[#FFFDFB] p-2.5 flex items-center justify-center overflow-hidden">
+                      {need.image && (
+                        <img
+                          src={withBase(base, need.image)}
+                          alt={needLabel}
+                          loading="lazy"
+                          className="img-zoom h-full w-full object-contain"
+                        />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm sm:text-base font-semibold text-[#141113] group-hover:text-[#5E1168] transition-colors">
+                        {needLabel}
+                      </h3>
+                      <p className="text-xs text-[#685E65] line-clamp-2 mt-1">
+                        {needDesc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* 5. SELECCIÓN DESTACADA ESTILO MINIMALISTA PULL&BEAR */}
+        {/* 5. SELECCIÓN DESTACADA ESTILO MINIMALISTA SOBRE VAINILLA */}
         <section className="reveal py-12 lg:py-20 bg-[#FFF9F5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1.5">
                   {t.featuredEyebrow}
                 </p>
                 <h2 className="t-h2 text-[#141113]">{t.featuredTitle}</h2>
@@ -297,7 +302,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
               </a>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
               {featured.map((product) => (
                 <ProductCard
                   key={product.id}

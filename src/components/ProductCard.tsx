@@ -7,6 +7,8 @@ interface ProductCardProps {
   product: Product;
   base: string;
   cartQty?: number;
+  headingAs?: 'h2' | 'h3';
+  priority?: boolean;
   onOpenProduct: (product: Product) => void;
   onAddToCart: (product: Product, qty: number) => void;
   onSetCartQty?: (productId: number, qty: number) => void;
@@ -16,6 +18,8 @@ export function ProductCard({
   product,
   base,
   cartQty = 0,
+  headingAs = 'h3',
+  priority = false,
   onOpenProduct,
   onAddToCart,
   onSetCartQty,
@@ -23,6 +27,9 @@ export function ProductCard({
   const lang = useLang();
   const t = TRANSLATIONS[lang];
   const [justAdded, setJustAdded] = useState(false);
+
+  const displayBrand = product.brand === 'Otras marcas' ? t.brandOther : product.brand;
+  const HeadingTag = headingAs;
 
   const handleQuickAdd = () => {
     onAddToCart(product, 1);
@@ -32,10 +39,10 @@ export function ProductCard({
 
   return (
     <article className="product-card group flex h-full flex-col">
-      {/* Foto 1:1 limpia sobre fondo suave sin bordes ni caja exterior */}
+      {/* Foto 1:1 limpia sobre pedestal Pomelo suave sin bordes ni caja exterior */}
       <div className="relative aspect-square w-full bg-[#F8E2EA] overflow-hidden">
         {product.isKit && (
-          <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
+          <span className="absolute top-2 left-2 z-10 bg-[#FFFDFB]/90 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
             {t.cardKit}
           </span>
         )}
@@ -48,17 +55,18 @@ export function ProductCard({
           <img
             src={withBase(base, product.mainImage)}
             alt={product.name}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             decoding="async"
             className="img-zoom max-h-full max-w-full object-contain"
           />
         </button>
       </div>
 
-      {/* Info minimalista Pull&Bear: marca -> nombre -> precio izquierda / + derecha */}
+      {/* Info minimalista: marca -> nombre -> precio izquierda / + derecha */}
       <div className="flex flex-1 flex-col pt-2.5 pb-1">
         <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#685E65] truncate">
-          {product.brand}
+          {displayBrand}
         </span>
 
         <button
@@ -66,9 +74,9 @@ export function ProductCard({
           onClick={() => onOpenProduct(product)}
           className="text-left mt-0.5 cursor-pointer"
         >
-          <h3 className="pcard-title font-medium text-[#141113] line-clamp-2 group-hover:text-[#5E1168] transition-colors">
+          <HeadingTag className="pcard-title font-medium text-[#141113] line-clamp-2 group-hover:text-[#5E1168] transition-colors">
             {product.name}
-          </h3>
+          </HeadingTag>
         </button>
 
         <div className="mt-auto pt-2 flex items-center justify-between gap-2">
@@ -84,12 +92,12 @@ export function ProductCard({
           </div>
 
           {cartQty > 0 && onSetCartQty ? (
-            <div className="inline-flex items-center gap-1.5 shrink-0">
+            <div className="inline-flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty - 1)}
                 aria-label={t.cardRemoveOne(product.name)}
-                className="btn-press h-8 w-8 inline-flex items-center justify-center text-[#141113] hover:text-[#E91E63] cursor-pointer"
+                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
               >
                 <Minus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
@@ -100,7 +108,7 @@ export function ProductCard({
                 type="button"
                 onClick={() => onSetCartQty(product.id, cartQty + 1)}
                 aria-label={t.cardAddOne(product.name)}
-                className="btn-press h-8 w-8 inline-flex items-center justify-center text-[#141113] hover:text-[#E91E63] cursor-pointer"
+                className="btn-press h-9 w-9 inline-flex items-center justify-center text-[#141113] hover:text-[#C2185B] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[1.7]" />
               </button>
@@ -110,9 +118,9 @@ export function ProductCard({
               type="button"
               onClick={handleQuickAdd}
               aria-label={t.cardAdd(product.name)}
-              className={`btn-press h-9 w-9 shrink-0 inline-flex items-center justify-center cursor-pointer transition-colors ${
+              className={`btn-press h-10 w-10 shrink-0 inline-flex items-center justify-center cursor-pointer transition-colors ${
                 justAdded
-                  ? 'text-[#E91E63]'
+                  ? 'text-[#C2185B]'
                   : 'text-[#141113] hover:text-[#5E1168]'
               }`}
             >
