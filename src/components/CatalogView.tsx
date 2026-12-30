@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { mergeLivePrices } from '../lib/livePrices';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
 import {
   addItemToCart,
@@ -15,6 +16,7 @@ import {
 } from '../lib/storeMemory';
 import { withBase, type CartItem, type Product, type Taxonomy } from '../types/store';
 import { CartDrawer } from './CartDrawer';
+import { CartToast } from './CartToast';
 import { ProductCard } from './ProductCard';
 import { ProductSheet } from './ProductSheet';
 import { SiteFooter } from './SiteFooter';
@@ -26,7 +28,8 @@ interface CatalogViewProps {
   base: string;
 }
 
-export default function CatalogView({ products, taxonomy, base }: CatalogViewProps) {
+export default function CatalogView({ products: initialProducts, taxonomy, base }: CatalogViewProps) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [hydrated, setHydrated] = useState(false);
   const [filters, setFilters] = useState<CatalogMemoryState>({
     brand: 'ALL',
@@ -43,8 +46,12 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
   const [cartOpen, setCartOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toastProduct, setToastProduct] = useState<Product | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    mergeLivePrices(base, initialProducts).then(setProducts);
+  }, [base, initialProducts]);
 
   // Hidratar memoria al entrar a /catalogo/ (URL params tienen prioridad sobre sessionStorage)
   useEffect(() => {
@@ -117,16 +124,21 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
   }, [filterOpen]);
 
   useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
+    if (!toastProduct) return;
+    const t = setTimeout(() => setToastProduct(null), 3200);
     return () => clearTimeout(t);
-  }, [toast]);
+  }, [toastProduct]);
 
   const cartQtyMap = useMemo(() => {
     const map = new Map<number, number>();
     for (const item of cart) map.set(item.product.id, item.quantity);
     return map;
   }, [cart]);
+
+  const cartSubtotal = useMemo(
+    () => cart.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
+    [cart]
+  );
 
   const filteredProducts = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
@@ -184,7 +196,7 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
 
   const handleAdd = (product: Product, qty = 1) => {
     setCart(addItemToCart(products, product, qty));
-    setToast(`Añadido: ${product.name}`);
+    setToastProduct(product);
   };
 
   const handleSetQty = (productId: number, qty: number) => {
@@ -534,8 +546,10 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
 
       <ProductSheet
         product={selectedProduct}
+        allProducts={products}
         base={base}
         onClose={() => setSelectedProduct(null)}
+        onSelectProduct={handleOpenProduct}
         onAddToCart={handleAdd}
       />
 
@@ -554,23 +568,16 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
         }}
       />
 
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="toast-enter fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#141113] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 max-w-[92vw]"
-        >
-          <Check className="h-4 w-4 text-[#F09BC2] shrink-0" />
-          <span className="truncate">{toast}</span>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="ml-1 underline text-[#F09BC2] shrink-0 cursor-pointer"
-          >
-            Ver bolsa
-          </button>
-        </div>
-      )}
+      <CartToast
+        product={toastProduct}
+        subtotal={cartSubtotal}
+        base={base}
+        onOpenCart={() => {
+          setToastProduct(null);
+          setCartOpen(true);
+        }}
+        onDismiss={() => setToastProduct(null)}
+      />
     </div>
   );
 }

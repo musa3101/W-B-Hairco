@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Award, Check, Heart, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Award, Heart, ShieldCheck, Truck } from 'lucide-react';
+import { mergeLivePrices } from '../lib/livePrices';
 import {
   addItemToCart,
   clearCart,
@@ -12,6 +13,7 @@ import {
 import { formatEUR, withBase, type CartItem, type Product, type Taxonomy } from '../types/store';
 import { BrandMarquee } from './BrandMarquee';
 import { CartDrawer } from './CartDrawer';
+import { CartToast } from './CartToast';
 import { FaqSection } from './FaqSection';
 import { HeroFadeSlider } from './HeroFadeSlider';
 import { ProductCard } from './ProductCard';
@@ -53,11 +55,16 @@ const TRUST_PILLARS = [
   },
 ] as const;
 
-export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
+export default function HomeView({ products: initialProducts, taxonomy, base }: HomeViewProps) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toastProduct, setToastProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    mergeLivePrices(base, initialProducts).then(setProducts);
+  }, [base, initialProducts]);
 
   useEffect(() => {
     const sync = () => setCart(loadCart(products));
@@ -71,16 +78,21 @@ export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
   }, [products]);
 
   useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
+    if (!toastProduct) return;
+    const t = setTimeout(() => setToastProduct(null), 3200);
     return () => clearTimeout(t);
-  }, [toast]);
+  }, [toastProduct]);
 
   const cartQtyMap = useMemo(() => {
     const map = new Map<number, number>();
     for (const item of cart) map.set(item.product.id, item.quantity);
     return map;
   }, [cart]);
+
+  const cartSubtotal = useMemo(
+    () => cart.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
+    [cart]
+  );
 
   // 4 productos icono para la sección Quiénes Somos
   const iconicProducts = useMemo(() => {
@@ -120,7 +132,7 @@ export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
 
   const handleAdd = (product: Product, qty = 1) => {
     setCart(addItemToCart(products, product, qty));
-    setToast(`Añadido: ${product.name}`);
+    setToastProduct(product);
   };
 
   const handleSetQty = (productId: number, qty: number) => {
@@ -325,8 +337,10 @@ export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
 
       <ProductSheet
         product={selectedProduct}
+        allProducts={products}
         base={base}
         onClose={() => setSelectedProduct(null)}
+        onSelectProduct={handleOpenProduct}
         onAddToCart={handleAdd}
       />
 
@@ -345,23 +359,16 @@ export default function HomeView({ products, taxonomy, base }: HomeViewProps) {
         }}
       />
 
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="toast-enter fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#141113] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 max-w-[92vw]"
-        >
-          <Check className="h-4 w-4 text-[#F09BC2] shrink-0" />
-          <span className="truncate">{toast}</span>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="ml-1 underline text-[#F09BC2] shrink-0 cursor-pointer"
-          >
-            Ver bolsa
-          </button>
-        </div>
-      )}
+      <CartToast
+        product={toastProduct}
+        subtotal={cartSubtotal}
+        base={base}
+        onOpenCart={() => {
+          setToastProduct(null);
+          setCartOpen(true);
+        }}
+        onDismiss={() => setToastProduct(null)}
+      />
     </div>
   );
 }

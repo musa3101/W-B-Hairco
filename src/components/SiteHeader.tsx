@@ -22,12 +22,20 @@ export function SiteHeader({
   onOpenCart,
 }: SiteHeaderProps) {
   const [cartCount, setCartCount] = useState(0);
+  const [badgePop, setBadgePop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    let prev = -1;
     const sync = () => {
       const items = loadCart(products);
-      setCartCount(items.reduce((sum, i) => sum + i.quantity, 0));
+      const next = items.reduce((sum, i) => sum + i.quantity, 0);
+      if (prev >= 0 && next > prev) {
+        setBadgePop(true);
+        window.setTimeout(() => setBadgePop(false), 360);
+      }
+      prev = next;
+      setCartCount(next);
     };
     sync();
     window.addEventListener(STORE_EVENT, sync);
@@ -167,7 +175,11 @@ export function SiteHeader({
               <span className="hidden lg:inline text-xs font-bold tracking-wide">
                 Bolsa
               </span>
-              <span className="tabular-price absolute top-1.5 right-0.5 lg:static inline-flex h-[18px] min-w-[18px] lg:h-5 lg:min-w-[20px] items-center justify-center rounded-full bg-[#E91E63] lg:bg-white px-1 text-[10px] lg:text-[11px] font-bold text-white lg:text-[#5E1168]">
+              <span
+                className={`tabular-price absolute top-1.5 right-0.5 lg:static inline-flex h-[18px] min-w-[18px] lg:h-5 lg:min-w-[20px] items-center justify-center rounded-full bg-[#E91E63] lg:bg-white px-1 text-[10px] lg:text-[11px] font-bold text-white lg:text-[#5E1168] ${
+                  badgePop ? 'badge-pop' : ''
+                }`}
+              >
                 {cartCount}
               </span>
             </button>

@@ -150,6 +150,7 @@ export default function SquareCheckoutView({
       setCart([]);
       setReceipt(newReceipt);
       setProcessing(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 1100);
   };
 
@@ -184,68 +185,146 @@ export default function SquareCheckoutView({
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {receipt && cart.length === 0 ? (
-          /* Recibo Confirmado */
-          <section className="max-w-xl mx-auto rounded-3xl bg-white border border-[#EFE6EC] p-6 sm:p-10 shadow-sm text-center">
-            <div className="h-14 w-14 rounded-full bg-[#FDF2F7] text-[#5E1168] inline-flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="h-8 w-8 text-[#E91E63]" />
-            </div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E91E63]">
-              Pedido confirmado · Pago autorizado
-            </p>
-            <h1 className="t-h1 text-[#141113] mt-1">Pedido {receipt.orderId}</h1>
-            <p className="mt-2 text-sm text-[#4A4248]">
-              Confirmación enviada a <strong>{receipt.email}</strong>.
-            </p>
+          /* Comprobante / Ticket de Pedido Hair Co. */
+          <section className="max-w-xl mx-auto rounded-3xl bg-white border border-[#EFE6EC] overflow-hidden shadow-[0_14px_40px_rgba(94,17,104,0.08)]">
+            <div className="bg-gradient-to-b from-[#FDF2F7] to-white px-6 sm:px-9 pt-8 pb-6 text-center border-b border-[#EFE6EC]">
+              <div className="h-14 w-14 rounded-full bg-white border border-[#F09BC2]/60 text-[#5E1168] inline-flex items-center justify-center mx-auto mb-3.5 shadow-xs">
+                <CheckCircle2 className="h-8 w-8 text-[#E91E63]" />
+              </div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63]">
+                Pedido confirmado · Pago autorizado
+              </p>
+              <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#141113] mt-1">
+                ¡Gracias por tu compra!
+              </h1>
+              <p className="mt-1.5 text-sm text-[#4A4248]">
+                Pedido <strong className="text-[#5E1168]">{receipt.orderId}</strong> · {receipt.createdAt}
+              </p>
+              <p className="mt-1 text-xs text-[#685E65]">
+                Confirmación enviada a <strong>{receipt.email}</strong>
+              </p>
 
-            <div className="mt-6 rounded-2xl bg-[#FAF7F9] border border-[#EFE6EC] p-5 text-left space-y-3 text-sm">
-              <div className="flex justify-between">
-                <span className="text-[#685E65]">Referencia de pago</span>
-                <span className="font-mono font-semibold text-[#141113] text-xs">
-                  {receipt.squareTransactionId}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#685E65]">Método</span>
-                <span className="font-semibold text-[#141113]">{receipt.cardLast4}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#685E65]">Envío</span>
-                <span className="font-medium text-[#141113] text-right max-w-[60%]">
-                  {receipt.shippingAddress}
-                </span>
-              </div>
-              <div className="pt-3 border-t border-[#EFE6EC] space-y-2">
-                {receipt.items.map((item) => (
-                  <div key={item.id} className="flex justify-between text-xs text-[#4A4248]">
-                    <span>
-                      {item.quantity} × {item.name}
-                    </span>
-                    <span className="tabular-price font-semibold">
-                      {formatEUR(item.unitPrice * item.quantity)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="pt-3 border-t border-[#EFE6EC] flex justify-between items-baseline">
-                <span className="font-bold text-[#141113]">Total pagado</span>
-                <span className="tabular-price text-xl font-bold text-[#5E1168]">
-                  {formatEUR(receipt.total)}
-                </span>
+              {/* Seguimiento visual en 3 pasos */}
+              <div className="mt-6 grid grid-cols-3 gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-semibold">
+                <div className="rounded-xl bg-[#5E1168] text-white py-2 px-1.5 whitespace-nowrap">
+                  1. Confirmado ✓
+                </div>
+                <div className="rounded-xl bg-white border border-[#EFE6EC] text-[#5E1168] py-2 px-1.5 whitespace-nowrap">
+                  2. Preparando
+                </div>
+                <div className="rounded-xl bg-white border border-[#EFE6EC] text-[#685E65] py-2 px-1.5 whitespace-nowrap">
+                  3. Entrega 24–72 h
+                </div>
               </div>
             </div>
 
-            <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="p-6 sm:p-9 space-y-5 text-sm">
+              {/* Artículos con miniaturas reales */}
+              <div className="space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168]">
+                  Tu selección Hair Co.
+                </p>
+                <div className="divide-y divide-[#F3ECF0] rounded-2xl border border-[#EFE6EC] bg-[#FAF7F9] px-4">
+                  {receipt.items.map((item) => (
+                    <div key={item.id} className="py-3 flex items-center gap-3">
+                      <div className="h-12 w-12 shrink-0 rounded-xl bg-white border border-[#EFE6EC] p-1 flex items-center justify-center">
+                        <img
+                          src={withBase(base, item.image)}
+                          alt={item.name}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold text-[#141113] line-clamp-2">
+                          {item.name}
+                        </p>
+                        <p className="text-[11px] text-[#685E65]">
+                          {item.brand} · Cant.: {item.quantity}
+                        </p>
+                      </div>
+                      <span className="tabular-price text-sm font-bold text-[#141113] shrink-0">
+                        {formatEUR(item.unitPrice * item.quantity)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Detalles y totales */}
+              <div className="rounded-2xl bg-[#FAF7F9] border border-[#EFE6EC] p-4 space-y-2.5 text-xs sm:text-sm">
+                <div className="flex justify-between gap-4">
+                  <span className="text-[#685E65]">Referencia de pago</span>
+                  <span className="font-mono font-semibold text-[#141113] text-xs">
+                    {receipt.squareTransactionId}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <span className="text-[#685E65]">Método de pago</span>
+                  <span className="font-semibold text-[#141113]">{receipt.cardLast4}</span>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <span className="text-[#685E65]">Dirección de envío</span>
+                  <span className="font-medium text-[#141113] text-right max-w-[62%]">
+                    {receipt.shippingAddress}
+                  </span>
+                </div>
+                <div className="pt-2.5 border-t border-[#EFE6EC] flex justify-between text-[#4A4248]">
+                  <span>Subtotal</span>
+                  <span className="tabular-price">{formatEUR(receipt.subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-[#4A4248]">
+                  <span>Envío</span>
+                  <span className="tabular-price font-semibold text-[#5E1168]">
+                    {receipt.shipping === 0 ? 'Gratis' : formatEUR(receipt.shipping)}
+                  </span>
+                </div>
+                <div className="pt-2.5 border-t border-[#EFE6EC] flex justify-between items-baseline">
+                  <span className="font-bold text-[#141113]">Total pagado (IVA incl.)</span>
+                  <span className="tabular-price text-xl font-bold text-[#5E1168]">
+                    {formatEUR(receipt.total)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Botones de acción */}
+              <div className="no-print flex flex-col sm:flex-row gap-3 pt-1">
+                <a
+                  href={withBase(base, '/catalogo/')}
+                  className="btn-press flex-1 h-12 px-6 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center"
+                >
+                  Seguir comprando
+                </a>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-press h-12 px-5 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] inline-flex items-center justify-center cursor-pointer"
+                >
+                  Imprimir / Guardar
+                </button>
+              </div>
+            </div>
+
+            {/* Pie del ticket con identidad Hair Co. */}
+            <div className="colombia-divider" aria-hidden="true" />
+            <div className="bg-[#FDF2F7]/65 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <img
+                  src={withBase(base, '/images/logo-hairco-light.webp')}
+                  alt="Hair Co."
+                  className="h-11 w-auto object-contain"
+                />
+                <div className="text-xs text-[#685E65]">
+                  <p className="font-bold text-[#141113]">Hair Co. · Palma de Mallorca</p>
+                  <p>info@hairco.net · +34 656 554 489</p>
+                </div>
+              </div>
               <a
-                href={withBase(base, '/catalogo/')}
-                className="btn-press h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center"
+                href={`https://wa.me/34656554489?text=${encodeURIComponent(`Hola María, acabo de realizar el pedido ${receipt.orderId} en Hair Co.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-print text-xs font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4"
               >
-                Seguir comprando
-              </a>
-              <a
-                href={withBase(base, '/')}
-                className="btn-press h-12 px-6 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-sm font-semibold inline-flex items-center justify-center"
-              >
-                Ir al inicio
+                ¿Dudas? WhatsApp directo
               </a>
             </div>
           </section>
