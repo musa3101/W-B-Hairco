@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import InfoPageShell from '../components/InfoPageShell';
+import { ArrowFillButton } from '../components/ui/arrow-fill-button';
 import productsData from '../data/products.json';
 import { withBase, type Product } from '../types/store';
 
@@ -65,9 +66,7 @@ const base = import.meta.env.BASE_URL;
       </div>
 
       <div class="pt-6 border-t border-[#EFE6EC] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
-        <a href={withBase(base, '/catalogo/')} class="text-[#5E1168] underline underline-offset-4 hover:text-[#E91E63]">
-          Volver al catálogo
-        </a>
+        <ArrowFillButton client:load href={withBase(base, '/catalogo/')} btnText="Volver al catálogo" />
         <a href={withBase(base, '/legal/')} class="text-[#4A4248] underline underline-offset-4 hover:text-[#5E1168]">
           Aviso Legal y Privacidad
         </a>

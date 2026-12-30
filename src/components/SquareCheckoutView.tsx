@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowLeft,
   CheckCircle2,
   CreditCard,
   Download,
@@ -9,6 +8,8 @@ import {
   ShieldCheck,
   ShoppingBag,
 } from 'lucide-react';
+import { ArrowFillButton } from './ui/arrow-fill-button';
+import { ShimmerButton } from './ui/shimmer-button';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { buildOrderReceiptPdfUrl, downloadOrderReceiptPdf } from '../lib/receiptPdf';
 import {
@@ -151,7 +152,9 @@ export default function SquareCheckoutView({
       const newReceipt: SquareOrderReceipt = {
         orderId: orderNum,
         squareTransactionId: txId,
-        createdAt: new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES'),
+        createdAt: new Date().toLocaleString(
+          lang === 'de' ? 'de-DE' : lang === 'en' ? 'en-GB' : 'es-ES'
+        ),
         customerName: draft.fullName.trim(),
         email: draft.email.trim(),
         shippingAddress: `${draft.address.trim()}, ${draft.postalCode} ${draft.city} (${draft.province})`,
@@ -190,13 +193,10 @@ export default function SquareCheckoutView({
       {/* Header minimalista de Pasarela Segura */}
       <header className="bg-[#FDF2F7]/95 backdrop-blur-md border-b border-[#EADAE2]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <a
+          <ArrowFillButton
             href={withBase(base, '/catalogo/')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] py-1.5"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t.checkoutBack}</span>
-          </a>
+            btnText={t.checkoutBack}
+          />
 
           <a href={withBase(base, '/')} aria-label={t.navHomeAria}>
             <img
@@ -335,12 +335,11 @@ export default function SquareCheckoutView({
 
               {/* Botones de acción: Seguir comprando + Descargar comprobante PDF */}
               <div className="no-print flex flex-col sm:flex-row gap-3 pt-1">
-                <a
+                <ShimmerButton
                   href={withBase(base, '/catalogo/')}
-                  className="btn-press w-full sm:w-auto sm:flex-1 min-h-12 h-12 px-6 rounded-md bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center"
-                >
-                  {t.thanksContinue}
-                </a>
+                  text={t.thanksContinue}
+                  className="w-full sm:w-auto sm:flex-1 min-h-12 px-6 font-bold"
+                />
                 {pdfUrl ? (
                   <a
                     href={pdfUrl}
@@ -413,12 +412,11 @@ export default function SquareCheckoutView({
             <p className="mt-2 text-sm text-[#685E65]">
               {t.checkoutEmptyDesc}
             </p>
-            <a
+            <ShimmerButton
               href={withBase(base, '/catalogo/')}
-              className="btn-press mt-6 h-12 px-7 rounded-md bg-[#5E1168] text-white text-sm font-bold inline-flex items-center justify-center hover:bg-[#E91E63]"
-            >
-              {t.checkoutExplore}
-            </a>
+              text={t.checkoutExplore}
+              className="mt-6 min-h-12 px-7 font-bold"
+            />
           </section>
         ) : (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
@@ -584,23 +582,19 @@ export default function SquareCheckoutView({
                 <p className="text-xs font-semibold text-[#DC1834]">{errorMsg}</p>
               )}
 
-              <button
+              <ShimmerButton
                 type="submit"
                 disabled={processing}
-                className="btn-press h-12 w-full rounded-md bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] disabled:opacity-70 inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {processing ? (
-                  <>
+                text={processing ? t.checkoutProcessing : t.checkoutSubmit(formatEUR(total))}
+                icon={
+                  processing ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>{t.checkoutProcessing}</span>
-                  </>
-                ) : (
-                  <>
+                  ) : (
                     <Lock className="h-4 w-4" />
-                    <span className="tabular-price">{t.checkoutSubmit(formatEUR(total))}</span>
-                  </>
-                )}
-              </button>
+                  )
+                }
+                className="w-full min-h-12 font-bold tabular-price"
+              />
 
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#685E65]">
                 <span className="inline-flex items-center gap-1">

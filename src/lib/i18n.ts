@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type Lang = 'es' | 'en';
+export type Lang = 'es' | 'en' | 'de';
 
 const STORAGE_KEY = 'hairco_lang_v1';
 const DISMISS_KEY = 'hairco_lang_prompt_dismissed_v1';
@@ -10,7 +10,8 @@ export function getSavedLang(): Lang {
   if (typeof window === 'undefined') return 'es';
   try {
     const val = window.localStorage.getItem(STORAGE_KEY);
-    return val === 'en' ? 'en' : 'es';
+    if (val === 'en' || val === 'de') return val;
+    return 'es';
   } catch {
     return 'es';
   }
@@ -20,7 +21,7 @@ export function hasSavedLang(): boolean {
   if (typeof window === 'undefined') return true;
   try {
     const val = window.localStorage.getItem(STORAGE_KEY);
-    return val === 'es' || val === 'en';
+    return val === 'es' || val === 'en' || val === 'de';
   } catch {
     return true;
   }
@@ -37,16 +38,22 @@ export function setLang(lang: Lang): void {
   window.dispatchEvent(new CustomEvent(LANG_EVENT, { detail: lang }));
 }
 
-export function shouldSuggestEnglish(): boolean {
-  if (typeof window === 'undefined') return false;
+export function getSuggestedLang(): 'en' | 'de' | null {
+  if (typeof window === 'undefined') return null;
   try {
-    if (hasSavedLang()) return false;
-    if (window.sessionStorage.getItem(DISMISS_KEY) === '1') return false;
+    if (hasSavedLang()) return null;
+    if (window.sessionStorage.getItem(DISMISS_KEY) === '1') return null;
     const browserLang = (navigator.language || '').toLowerCase();
-    return browserLang.startsWith('en');
+    if (browserLang.startsWith('de')) return 'de';
+    if (browserLang.startsWith('en')) return 'en';
+    return null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function shouldSuggestEnglish(): boolean {
+  return getSuggestedLang() === 'en';
 }
 
 export function dismissEnglishSuggestion(): void {
@@ -75,7 +82,7 @@ export function useLang(): Lang {
 
     const onCustom = (e: Event) => {
       const custom = e as CustomEvent<Lang>;
-      if (custom.detail === 'es' || custom.detail === 'en') {
+      if (custom.detail === 'es' || custom.detail === 'en' || custom.detail === 'de') {
         setLangState(custom.detail);
       } else {
         sync();
@@ -250,33 +257,73 @@ export const TRANSLATIONS = {
 
     reviewsEyebrow: 'Experiencias reales',
     reviewsTitle: 'Qué dicen de Hair Co.',
-    reviewsSummary: '4,9 / 5 · Clientas en toda España',
+    reviewsSummary: '4,9 / 5 · 83 reseñas verificadas',
     reviewsVerified: 'Verificada',
     reviewsRatingAria: 'Valoración 5 de 5',
     reviewsList: [
       {
-        name: 'Lucía Sandoval',
-        initials: 'LS',
-        city: 'Palma de Mallorca',
-        product: 'Champú Ají + Mascarilla Bomba',
+        name: 'Marta Méndez',
+        initials: 'MM',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Kit de Keratina Evolución 250 ml',
+        query: 'Keratina',
+        text: 'Muy buen producto, llegó en perfectas condiciones y con caramelos colombianos de regalo. La verdad muy rápido el envío, volveré a comprar.',
+      },
+      {
+        name: 'Andrea Acosta',
+        initials: 'AA',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Kit de Keratina Evolución 250 ml',
+        query: 'Keratina',
+        text: 'Llegó en 24h y todo perfecto. El producto es maravilloso.',
+      },
+      {
+        name: 'Pablo Otero',
+        initials: 'PO',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Keratina sin formol Ritual Botánico',
         query: 'Ritual Botánico',
-        text: 'Excelentes productos. Antes usaba otro champú y mi cabello se resecaba mucho. Desde que probé el Champú de Ají y la mascarilla bomba de Ritual Botánico, el pelo me queda suave, suelto y brillante varios días.',
+        text: 'Está espectacular el producto, huele rico y además me enviaron unos deliciosos dulces colombianos. Gracias.',
       },
       {
-        name: 'Karla María Venegas',
-        initials: 'KV',
-        city: 'Madrid',
-        product: 'Champú Control Grasa',
-        query: 'Control Grasa',
-        text: 'El champú control grasa ofrece una calidad increíble para el uso diario. Limpia el cuero cabelludo con suavidad, reduce la caspa y deja una sensación fresca y ligera desde el primer lavado.',
+        name: 'María Álvarez',
+        initials: 'MA',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Anyeluz Shampoo de Cebolla',
+        query: 'Anyeluz',
+        text: 'Me encantan sus productos, es la segunda vez que pido y seguiré pidiendo.',
       },
       {
-        name: 'Juan Gabriel Estévez',
-        initials: 'JG',
-        city: 'Valencia',
-        product: 'Línea Botánica Anticaída',
-        query: 'Anticaída',
-        text: 'La calidad, el tamaño y el empaque cumplieron todas mis expectativas. Se nota que son originales colombianos; tiene un aroma limpio muy agradable y el cuero cabelludo se siente mucho más fuerte.',
+        name: 'Isabel Ibáñez',
+        initials: 'II',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Origen Botánico Shampoo de Cebolla',
+        query: 'Origen Botánico',
+        text: 'Me llegó súper rápido, bien embalado. La recomiendo al 100 %.',
+      },
+      {
+        name: 'Natalia Navarro',
+        initials: 'NN',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Perfume Termoprotector Desenredante',
+        query: 'Termoprotector',
+        text: 'No ha tardado mucho en venir y el protector huele bien a pelo limpio. Viene con un detallito que se agradece. Muy contenta, deja el pelo suave y oloroso.',
+      },
+      {
+        name: 'Tatiana Torres',
+        initials: 'TT',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Mantequilla Perfumada + Ritual Botánico',
+        query: 'Ritual Botánico',
+        text: 'La mantequilla perfumada es una delicia, huele riquísimo, me encantó, y el Ritual Botánico también huele una locura. Llegó súper rápido, gracias.',
+      },
+      {
+        name: 'Camila Castro',
+        initials: 'CC',
+        city: 'Compra verificada · TikTok Shop',
+        product: 'Origen Botánico Shampoo de Cebolla',
+        query: 'Origen Botánico',
+        text: 'Me encanta todo súper bien, volveré a comprar sin duda. Gracias.',
       },
     ],
 
@@ -302,14 +349,6 @@ export const TRANSLATIONS = {
       {
         q: '¿Cómo funcionan los cambios y devoluciones?',
         a: 'Dispones de 14 días naturales desde la recepción para devolver productos sin abrir ni desprecintar. Si algún envase llegara dañado durante el transporte, te enviamos uno nuevo sin coste adicional en 24 h.',
-      },
-      {
-        q: '¿Qué métodos de pago aceptáis y es seguro comprar?',
-        a: 'Puedes pagar con tarjeta Visa, Mastercard o Apple Pay a través de nuestra pasarela bancaria con cifrado SSL en euros (€), sin comisiones ocultas.',
-      },
-      {
-        q: '¿No sabes qué rutina elegir para tu tipo de cabello?',
-        a: 'Escríbenos por WhatsApp al +34 656 554 489 o a info@hairco.net y María te orienta personalmente según tu raíz, puntas y objetivo capilar.',
       },
     ],
 
@@ -470,6 +509,8 @@ export const TRANSLATIONS = {
     localeSpainSub: 'Español · EUR €',
     localeIntl: 'International / UK',
     localeIntlSub: 'English · EUR €',
+    localeGermany: 'Deutschland / AT / CH',
+    localeGermanySub: 'Deutsch · EUR €',
     localeBannerText: "We noticed you're browsing in English. Switch to English?",
     localeBannerSwitch: 'Switch to English',
     localeBannerStay: 'Seguir en Español',
@@ -630,33 +671,73 @@ export const TRANSLATIONS = {
 
     reviewsEyebrow: 'Real experiences',
     reviewsTitle: 'What they say about Hair Co.',
-    reviewsSummary: '4.9 / 5 · Customers across Spain',
+    reviewsSummary: '4.9 / 5 · 83 verified reviews',
     reviewsVerified: 'Verified',
     reviewsRatingAria: 'Rated 5 out of 5',
     reviewsList: [
       {
-        name: 'Lucía Sandoval',
-        initials: 'LS',
-        city: 'Palma de Mallorca',
-        product: 'Chili Shampoo + Bomba Mask',
+        name: 'Marta Méndez',
+        initials: 'MM',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Keratin Evolución Kit 250 ml',
+        query: 'Keratina',
+        text: 'Great product, arrived in perfect condition with Colombian candies as a gift. Shipping was really fast, I will definitely buy again.',
+      },
+      {
+        name: 'Andrea Acosta',
+        initials: 'AA',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Keratin Evolución Kit 250 ml',
+        query: 'Keratina',
+        text: 'Arrived in 24h and everything was perfect. The product is wonderful.',
+      },
+      {
+        name: 'Pablo Otero',
+        initials: 'PO',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Formaldehyde-Free Keratin · Ritual Botánico',
         query: 'Ritual Botánico',
-        text: 'Amazing products. My hair used to feel super dry with other shampoos. Since trying the Chili Shampoo and Bomba Mask from Ritual Botánico, my hair stays soft, bouncy and shiny for days.',
+        text: 'The product is amazing, smells great and they even sent delicious Colombian sweets. Thank you.',
       },
       {
-        name: 'Karla María Venegas',
-        initials: 'KV',
-        city: 'Madrid',
-        product: 'Oil Control Shampoo',
-        query: 'Control Grasa',
-        text: 'The oil control shampoo is incredible for daily use. It cleanses the scalp gently, reduces flaking and leaves a fresh, weightless feel from the very first wash.',
+        name: 'María Álvarez',
+        initials: 'MA',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Anyeluz Onion Shampoo',
+        query: 'Anyeluz',
+        text: 'I love their products, this is the second time I order and I will keep ordering.',
       },
       {
-        name: 'Juan Gabriel Estévez',
-        initials: 'JG',
-        city: 'Valencia',
-        product: 'Anti-Hair Loss Botanical Line',
-        query: 'Anticaída',
-        text: 'Quality, size and packaging exceeded my expectations. You can tell these are authentic Colombian formulas; clean scent and my scalp feels noticeably stronger.',
+        name: 'Isabel Ibáñez',
+        initials: 'II',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Origen Botánico Onion Shampoo',
+        query: 'Origen Botánico',
+        text: 'Arrived super fast, well packaged. I recommend it 100%.',
+      },
+      {
+        name: 'Natalia Navarro',
+        initials: 'NN',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Detangling Heat-Protectant Perfume',
+        query: 'Termoprotector',
+        text: 'Didn’t take long to arrive and the protectant smells like clean hair. Comes with a thoughtful little gift. Very happy, leaves hair soft and fragrant.',
+      },
+      {
+        name: 'Tatiana Torres',
+        initials: 'TT',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Scented Butter + Ritual Botánico',
+        query: 'Ritual Botánico',
+        text: 'The scented butter is a delight, smells amazing, I loved it, and Ritual Botánico smells incredible too. Arrived super fast, thank you.',
+      },
+      {
+        name: 'Camila Castro',
+        initials: 'CC',
+        city: 'Verified purchase · TikTok Shop',
+        product: 'Origen Botánico Onion Shampoo',
+        query: 'Origen Botánico',
+        text: 'I love everything, super good, I will buy again without a doubt. Thank you.',
       },
     ],
 
@@ -682,14 +763,6 @@ export const TRANSLATIONS = {
       {
         q: 'How do returns and exchanges work?',
         a: 'You have 14 calendar days from delivery to return unopened, sealed products. If any bottle arrives damaged in transit, we send a replacement at no extra cost within 24 h.',
-      },
-      {
-        q: 'Which payment methods do you accept and is checkout secure?',
-        a: 'You can pay by Visa, Mastercard or Apple Pay through our SSL-encrypted checkout in euros (€), with no hidden fees.',
-      },
-      {
-        q: 'Not sure which routine fits your hair type?',
-        a: 'Message us on WhatsApp at +34 656 554 489 or info@hairco.net and María will personally recommend the right routine for your scalp, ends and goals.',
       },
     ],
 
@@ -850,8 +923,424 @@ export const TRANSLATIONS = {
     localeSpainSub: 'Español · EUR €',
     localeIntl: 'International / UK',
     localeIntlSub: 'English · EUR €',
+    localeGermany: 'Deutschland / AT / CH',
+    localeGermanySub: 'Deutsch · EUR €',
     localeBannerText: "We noticed you're browsing in English. Switch to English?",
     localeBannerSwitch: 'Switch to English',
     localeBannerStay: 'Keep Spanish',
+  },
+  de: {
+    announcement: 'Gratis Versand ab 45 € in Spanien & auf den Balearen · Lieferung in 24–72 Std.',
+    navHome: 'Startseite',
+    navCatalog: 'Katalog (64)',
+    navBrands: 'Marken',
+    navReviews: 'Bewertungen',
+    navFaq: 'FAQ',
+    navKits: 'Sets & Duos',
+    navShipping: 'Versand & Rückgabe',
+    navSearchAria: 'Produkte suchen',
+    navOpenMenu: 'Menü öffnen',
+    navCloseMenu: 'Menü schließen',
+    navBag: 'Warenkorb',
+    navBagAria: (n: number) => `Warenkorb (${n} Artikel)`,
+    navHomeAria: 'Hair Co. Startseite',
+    navMainAria: 'Hauptnavigation',
+    navWhatsApp: 'Haarberatung per WhatsApp',
+    navBrandsFull: 'Offizielle Marken',
+    navReviewsFull: 'Was unsere Kundinnen sagen',
+    navFaqFull: 'Häufige Fragen',
+
+    heroEyebrow: 'Palma de Mallorca · Spanien',
+    heroTitleLine1: 'Kolumbianische',
+    heroTitleAria: 'Kolumbianische Haarpflege',
+    heroDesc:
+      'Originale botanische Formeln für Feuchtigkeit, Kraft und natürlichen Glanz – spürbar ab der ersten Haarwäsche.',
+    heroCta: 'Katalog entdecken',
+    heroSecondary: 'Über uns',
+    heroPause: 'Diashow pausieren',
+    heroPlay: 'Diashow fortsetzen',
+
+    brandsEyebrow: 'Offizielle Marken aus Kolumbien',
+    brandsTitle: 'Unsere botanischen Häuser',
+    brandsPause: 'Pause',
+    brandsResume: 'Weiter',
+    brandAllLabel: 'Alle Marken ansehen',
+    brandOther: 'Hair Co. Auswahl',
+
+    aboutEyebrow: 'Über uns',
+    aboutTitle: 'Echte kolumbianische Botanik – direkt aus Palma de Mallorca für ganz Spanien',
+    aboutBodyPrefix: 'Bei ',
+    aboutBodySuffix:
+      ' führen wir ausschließlich originale Marken aus Kolumbien – Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico und Kaba – mit Zwiebel, Rosmarin, Honig, Chili und Gelée Royale für starke Wurzeln und gesunden Glanz.',
+
+    pillars: [
+      { title: '100 % Original', text: 'Direktimport aus Kolumbien mit geprüfter Charge und Originalsiegel.' },
+      { title: 'Versand 24–72 Std.', text: 'Ab 45 € gratis auf den Balearen und dem spanischen Festland.' },
+      { title: 'Sicher per SSL', text: 'Kartenzahlung oder Apple Pay mit vollem Käuferschutz.' },
+      { title: 'Beratung von María', text: 'Wir finden deine ideale Pflegeroutine per WhatsApp.' },
+    ],
+
+    mariaEyebrow: 'Über die Gründerin · Palma de Mallorca',
+    mariaName: 'María Luisa Rivadeneira',
+    mariaTitle: 'María Luisa Rivadeneira',
+    mariaLead:
+      'Verantwortlich für Produktauswahl und persönliche Haarberatung bei Hair Co. Von Palma de Mallorca aus helfe ich dir, genau das zu finden, was dein Haar braucht.',
+    mariaBtnOpen: 'Über mich',
+    mariaBtnClose: 'Geschichte schließen',
+    mariaPageBack: 'Zurück zum Shop',
+    mariaPageHeading: 'Wer ist María',
+    mariaPageQuote:
+      '„Jedes Haar hat seinen eigenen Rhythmus; meine Aufgabe ist es, dir zuzuhören und die botanischen Formeln zu wählen, die ihm wirklich Kraft und Glanz zurückgeben.“',
+    mariaPageBio: [
+      'Von Palma de Mallorca aus leitet María Hair Co. mit einer klaren Mission: die besten botanischen Haarpflegeformeln Kolumbiens nach Spanien zu bringen – sorgfältig ausgewählt und mit persönlicher Begleitung.',
+      'Aus echter Leidenschaft für Haarpflege prüft sie jede Linie persönlich – Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico und Kaba –, testet Texturen und kontrolliert jede Charge für 100 % Originalqualität.',
+      'Wenn du zwischen mehreren Pflegeprodukten schwankst oder nicht weißt, womit du starten sollst, schreib ihr einfach unverbindlich. Gemeinsam schaut ihr auf Kopfhaut, Spitzen, Keratin oder Farbe für deine perfekte Routine.',
+    ],
+    mariaPageCtaTitle: 'Termin mit María',
+    mariaPageCtaSub:
+      'Buche online deine persönliche Haarberatung oder schreib ihr direkt per WhatsApp.',
+    mariaBookBtn: 'Online buchen',
+    mariaWhatsappAria: 'Per WhatsApp fragen',
+    mariaWhatsappMsg:
+      'Hallo María! Ich komme von deiner Website und habe ein paar Fragen zur Haarpflege. Vielen Dank!',
+    mariaBookedNotice:
+      'Dein Termin mit María ist bestätigt. Wenn du vorab noch Details teilen möchtest, schreib ihr gern per WhatsApp.',
+    mariaPhotoAlt: 'Schwarz-Weiß-Porträt von María Luisa Rivadeneira im Hair Co. T-Shirt.',
+    mariaWhatsApp: 'Mit María per WhatsApp schreiben',
+    mariaEmail: 'E-Mail an info@hairco.net',
+
+    bookingBack: 'Zurück zu María',
+    bookingEyebrow: '1-zu-1 Haarberatung',
+    bookingTitle: 'Buche deinen Termin mit María',
+    bookingSubtitle:
+      'Wähle Tag und Uhrzeit, die dir am besten passen. Nach der Bestätigung kehrst du automatisch zu María zurück.',
+    bookingCountdown: (s: number) => `Termin bestätigt · Zurück zu María in ${s} Sek.…`,
+    bookingReturnNow: 'Jetzt zurück',
+    bookingStay: 'Hier bleiben',
+    bookingOpenExternal: 'Kalender in neuem Tab öffnen',
+
+    tiktokEyebrow: 'Direkt aus unserem Studio',
+    tiktokTitle: 'So zeigen wir es auf TikTok',
+    tiktokSubtitle: 'Echte Einblicke in unsere Routinen. Tippe ein Video an, um es auf @hair.co38 anzusehen.',
+    tiktokWatchCta: 'Auf TikTok',
+    tiktokFollowCta: '@hair.co38 folgen',
+    tiktokViewsSuffix: 'Aufrufe',
+
+    needsEyebrow: 'Pflege nach Maß',
+    needsTitle: 'Nach Bedürfnis shoppen',
+    needsViewAll: 'Alle ansehen',
+    needsMap: {
+      crecimiento: {
+        label: 'Wachstum & Haarausfall',
+        shortLabel: 'Wachstum',
+        description: 'Formeln mit Zwiebel, Rosmarin und Chili, die den Follikel stärken und Haarausfall mindern.',
+      },
+      reparacion: {
+        label: 'Reparatur & Aufbau',
+        shortLabel: 'Reparatur',
+        description: 'Intensive Pflege bei Spliss, chemischen Schäden oder brüchigem Haar.',
+      },
+      'control-grasa': {
+        label: 'Fettiger Ansatz & Schuppen',
+        shortLabel: 'Anti-Fett',
+        description: 'Klärende botanische Reinigung für fettige Ansätze und langanhaltende Frische.',
+      },
+      'alisado-antifrizz': {
+        label: 'Glättung & Anti-Frizz',
+        shortLabel: 'Anti-Frizz',
+        description: 'Keratin, Hitzeschutz und Seren gegen Frizz für geschmeidige Längen.',
+      },
+      'nutricion-brillo': {
+        label: 'Nährpflege & Glanz',
+        shortLabel: 'Glanz & Pflege',
+        description: 'Honig, Avocado, Argan und Gelée Royale für seidige Geschmeidigkeit und Spiegelglanz.',
+      },
+      'perfumes-proteccion': {
+        label: 'Haarparfüms & Schutz',
+        shortLabel: 'Parfüms',
+        description: 'Langanhaltende Haardüfte und täglicher UV- und Hitzeschutz.',
+      },
+      corporal: {
+        label: 'Körperpflege',
+        shortLabel: 'Körper',
+        description: 'Körperbutter, Peelings und botanische Feuchtigkeit mit natürlichen Extrakten.',
+      },
+    } as Record<string, { label: string; shortLabel: string; description: string }>,
+
+    categoriesMap: {
+      'Kits y Dúos': 'Sets & Duos',
+      'Shampoos': 'Shampoos',
+      'Tratamientos y Mascarillas': 'Kuren & Masken',
+      'Acondicionadores': 'Conditioner',
+      'Tónicos y Goteros': 'Tonika & Seren',
+      'Sueros y Termoprotectores': 'Seren & Hitzeschutz',
+      'Perfumes Capilares': 'Haarparfüms',
+      'Cuidado Corporal': 'Körperpflege',
+      'Keratinas y Alisados': 'Keratin & Glättung',
+    } as Record<string, string>,
+
+    featuredEyebrow: 'Hair Co. Auswahl',
+    featuredTitle: 'Unsere Bestseller',
+    featuredViewAll: (n: number) => `Alle ${n} Produkte`,
+
+    reviewsEyebrow: 'Echte Erfahrungen',
+    reviewsTitle: 'Das sagen unsere Kundinnen',
+    reviewsSummary: '4,9 / 5 · 83 verifizierte Bewertungen',
+    reviewsVerified: 'Verifiziert',
+    reviewsRatingAria: 'Bewertung 5 von 5',
+    reviewsList: [
+      {
+        name: 'Marta Méndez',
+        initials: 'MM',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Keratin Evolución Set 250 ml',
+        query: 'Keratina',
+        text: 'Sehr gutes Produkt, kam in perfektem Zustand und mit kolumbianischen Bonbons als Geschenk. Super schneller Versand, ich bestelle wieder.',
+      },
+      {
+        name: 'Andrea Acosta',
+        initials: 'AA',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Keratin Evolución Set 250 ml',
+        query: 'Keratina',
+        text: 'Kam in 24 Stunden an und alles war perfekt. Das Produkt ist wunderbar.',
+      },
+      {
+        name: 'Pablo Otero',
+        initials: 'PO',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Formaldehydfreies Keratin · Ritual Botánico',
+        query: 'Ritual Botánico',
+        text: 'Spektakuläres Produkt, riecht toll und es lagen sogar leckere kolumbianische Süßigkeiten bei. Danke!',
+      },
+      {
+        name: 'María Álvarez',
+        initials: 'MA',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Anyeluz Zwiebel-Shampoo',
+        query: 'Anyeluz',
+        text: 'Ich liebe die Produkte, es ist schon meine zweite Bestellung und es folgen sicher noch mehr.',
+      },
+      {
+        name: 'Isabel Ibáñez',
+        initials: 'II',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Origen Botánico Zwiebel-Shampoo',
+        query: 'Origen Botánico',
+        text: 'Kam superschnell und bestens verpackt an. 100 % Empfehlung.',
+      },
+      {
+        name: 'Natalia Navarro',
+        initials: 'NN',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Hitzeschutz-Parfüm Entwirrend',
+        query: 'Termoprotector',
+        text: 'Sehr schnelle Lieferung und der Hitzeschutz duftet wunderbar frisch. Mit kleinem Extra-Geschenk. Macht die Haare super weich.',
+      },
+      {
+        name: 'Tatiana Torres',
+        initials: 'TT',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Duftende Körperbutter + Ritual Botánico',
+        query: 'Ritual Botánico',
+        text: 'Die Körperbutter ist ein Traum, riecht himmlisch, und Ritual Botánico duftet genauso fantastisch. Superschnell geliefert, danke!',
+      },
+      {
+        name: 'Camila Castro',
+        initials: 'CC',
+        city: 'Verifizierter Kauf · TikTok Shop',
+        product: 'Origen Botánico Zwiebel-Shampoo',
+        query: 'Origen Botánico',
+        text: 'Alles top, ich bestelle garantiert wieder. Vielen Dank.',
+      },
+    ],
+
+    faqEyebrow: 'Häufige Fragen',
+    faqTitle: 'Alles Wichtige vor deiner Bestellung',
+    faqSubtitle: 'Versand, Echtheit und kolumbianische Haarpflege klar erklärt.',
+    faqMoreTitle: 'Noch Fragen oder Wunsch nach Beratung?',
+    faqMoreSubtitle: 'Sieh dir unsere Lieferzeiten an oder schreib direkt an María.',
+    faqShippingLink: 'Versand & Rückgabe',
+    faqsList: [
+      {
+        q: 'Sind alle Produkte 100 % originale Importe aus Kolumbien?',
+        a: 'Ja. Wir arbeiten direkt mit den Original-Marken — Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico, Kaba und Lluvia de Estrellas — mit versiegelten Flaschen und geprüfter Charge ab Palma de Mallorca.',
+      },
+      {
+        q: 'Wie lange dauert die Lieferung und was kostet der Versand?',
+        a: 'Wir packen deine Bestellung noch am selben Werktag. Lieferung auf den Balearen in 24–48 Std. und auf dem spanischen Festland in 48–72 Std. Standardversand 4,90 €, ab 45 € komplett GRATIS.',
+      },
+      {
+        q: 'Sind die Produkte für Keratin-Glättung oder sensible Kopfhaut geeignet?',
+        a: 'Die meisten unserer Linien (besonders salzfreies Anyeluz, Origen Botánico und Click Hair mit Honig) sind ohne zugesetztes Salz und aggressive Parabene formuliert – ideal zum Schutz von Keratin und Farbe.',
+      },
+      {
+        q: 'Wie funktionieren Umtausch und Rückgabe?',
+        a: 'Du hast 14 Kalendertage ab Lieferung Zeit, ungeöffnete und versiegelte Produkte zurückzusenden. Sollte ein Artikel beschädigt ankommen, senden wir innerhalb von 24 Std. kostenlosen Ersatz.',
+      },
+    ],
+
+    catalogEyebrow: 'Hair Co. Shop',
+    catalogTitle: 'Katalog',
+    catalogCount: (shown: number, total: number) => `${shown} von ${total} Produkten`,
+    catalogSearchPlaceholder: 'Produkt, Marke oder Wirkstoff suchen',
+    catalogFilterBtn: 'Filtern & sortieren',
+    catalogCloseFilters: 'Filter schließen',
+    catalogAll: 'Alle',
+    catalogKits: 'Sets & Duos',
+    catalogClearAll: 'Alle löschen',
+    catalogMemoryNote: 'Deine Filter bleiben beim Stöbern gespeichert',
+    catalogNoResultsTitle: 'Keine Treffer',
+    catalogNoResultsDesc: 'Versuche die Filter zurückzusetzen oder einen anderen Suchbegriff.',
+    catalogShowAll: (n: number) => `Alle ${n} Produkte`,
+    catalogRecentTitle: 'Zuletzt angesehen',
+    catalogSortLabel: 'Sortieren nach',
+    catalogSortFeatured: 'Empfohlen',
+    catalogSortPriceAsc: 'Preis: aufsteigend',
+    catalogSortPriceDesc: 'Preis: absteigend',
+    catalogSortName: 'Name A–Z',
+    catalogBrandLabel: 'Marke',
+    catalogNeedLabel: 'Haarbedürfnis',
+    catalogCategoryLabel: 'Kategorie',
+    catalogAllFemale: 'Alle',
+    catalogAllCategories: 'Alle Kategorien',
+    catalogClear: 'Zurücksetzen',
+    catalogSeeCount: (n: number) => `${n} Produkte anzeigen`,
+
+    sheetBack: 'Zurück',
+    sheetClose: 'Details schließen',
+    sheetKit: 'Spar-Set',
+    sheetBestSeller: 'Bestseller',
+    sheetVat: 'Inkl. MwSt.',
+    sheetScalpLabel: 'Kopfhaut:',
+    sheetAllHair: 'Alle Haartypen',
+    sheetScalpMap: { graso: 'Fettig', mixto: 'Gemischt', seco: 'Trocken' } as Record<string, string>,
+    sheetTabDesc: 'Details',
+    sheetTabBenefits: 'Vorteile',
+    sheetTabUsage: 'Anwendung',
+    sheetTabShipping: 'Versand',
+    sheetShipping1Title: 'Schneller Versand ab Palma de Mallorca',
+    sheetShipping1Desc: '24–48 Std. Balearen · 48–72 Std. Festland. Gratis ab 45 €.',
+    sheetShipping2Title: '100 % Original aus Kolumbien',
+    sheetShipping2Desc: 'Geprüfte Charge und originalversiegelte Verpackung.',
+    sheetShipping3Title: '14 Tage Rückgaberecht',
+    sheetShipping3Desc: 'Geschützter Einkauf und direkte Beratung durch María.',
+    sheetRelatedEyebrow: 'Routine ergänzen',
+    sheetRelatedTitle: 'Passende Produkte',
+    sheetSwipe: 'Wischen →',
+    sheetQtyLabel: 'Menge',
+    sheetQtyMinus: 'Weniger',
+    sheetQtyPlus: 'Mehr',
+    sheetAddCta: (price: string) => `Hinzufügen · ${price}`,
+
+    checkoutBack: 'Zurück zum Katalog',
+    checkoutSslBadge: 'SSL-sicherer Checkout',
+    checkoutEmptyTitle: 'Dein Warenkorb ist leer',
+    checkoutEmptyDesc: 'Füge Produkte aus dem Katalog hinzu, um sicher einzukaufen.',
+    checkoutExplore: 'Katalog entdecken',
+    checkoutEyebrow: 'Letzter Schritt · Käuferschutz',
+    checkoutTitle: 'Kasse',
+    checkoutStep1: '1. Lieferadresse',
+    checkoutNamePh: 'Vollständiger Name',
+    checkoutEmailPh: 'E-Mail-Adresse',
+    checkoutAddressPh: 'Straße, Hausnummer, Etage',
+    checkoutZipPh: 'PLZ',
+    checkoutCityPh: 'Stadt',
+    checkoutProvincePh: 'Provinz / Region',
+    checkoutStep2: '2. Sicher zahlen mit Karte oder Apple Pay',
+    checkoutFillDemo: 'Testkarte ausfüllen',
+    checkoutCardLabel: 'Karte',
+    checkoutCardPh: '4532 •••• •••• 4242',
+    checkoutExpPh: 'MM/JJ',
+    checkoutCvcPh: 'CVV',
+    checkoutAppleNote: 'Schnelle Freigabe mit Apple Pay über verschlüsselte EUR (€) Bankverbindung.',
+    checkoutProcessing: 'Sichere Zahlung wird verarbeitet...',
+    checkoutSubmit: (total: string) => `Jetzt zahlen · ${total}`,
+    checkoutFooterSsl: 'SSL-verschlüsselte Zahlung · Abrechnung in EUR',
+    checkoutSummary: (n: number) => `Übersicht (${n})`,
+    checkoutQtyPrefix: 'Menge:',
+    checkoutSubtotal: 'Zwischensumme',
+    checkoutShipping: 'Versand',
+    checkoutFree: 'Gratis',
+    checkoutTotalVat: 'Gesamt (inkl. MwSt.)',
+    checkoutErrEmpty: 'Dein Warenkorb ist leer.',
+    checkoutErrShipping: 'Bitte fülle Name, E-Mail und Lieferadresse aus.',
+    checkoutErrCard: 'Gib deine Kartendaten ein oder klicke auf „Testkarte ausfüllen“.',
+    thanksBadge: 'Bestellung bestätigt · Zahlung autorisiert',
+    thanksTitle: (firstName: string) =>
+      firstName ? `Danke, ${firstName}. Dein Ritual ist unterwegs.` : 'Vielen Dank für deine Bestellung!',
+    thanksSubtitle: (orderId: string, date: string) => `Bestellung ${orderId} · ${date}`,
+    thanksEmailSent: 'Wir haben deine Bestätigung gesendet an',
+    thanksStep1: '1. Bestätigt ✓',
+    thanksStep2: '2. Verpackung in Palma',
+    thanksStep3Prefix: '3. Lieferung ',
+    thanksStep3Time: '24–72 Std.',
+    thanksSelection: 'Deine Hair Co. Auswahl',
+    thanksAddressLabel: 'Lieferadresse',
+    thanksPaymentLabel: 'Zahlungsart',
+    thanksOrderNumLabel: 'Bestellnummer',
+    thanksTotalPaid: 'Gesamt bezahlt (inkl. MwSt.)',
+    thanksMariaNote:
+      'María packt deine Bestellung noch heute in Palma de Mallorca. Für Anwendungstipps zu deiner Routine schreib uns gern per WhatsApp.',
+    thanksWhatsApp: 'WhatsApp-Beratung mit María',
+    thanksContinue: 'Weiter einkaufen',
+    thanksPrint: 'Beleg herunterladen',
+    thanksDownloading: 'PDF wird erstellt…',
+
+    cardKit: 'SET',
+    cardAdd: (name: string) => `${name} hinzufügen`,
+    cardRemoveOne: (name: string) => `Einmal ${name} entfernen`,
+    cardAddOne: (name: string) => `Noch einmal ${name} hinzufügen`,
+
+    cartTitle: 'Warenkorb',
+    cartClose: 'Warenkorb schließen',
+    cartFreeRemaining: 'bis zum Gratis-Versand',
+    cartFreeMissing: 'Noch',
+    cartFreeUnlocked: 'Gratis-Versand freigeschaltet',
+    cartEmptyTitle: 'Dein Warenkorb ist leer',
+    cartEmptySub: 'Wie wäre es mit einer unserer beliebtesten Empfehlungen?',
+    cartRecommended: 'Für dich empfohlen',
+    cartExplore: 'Katalog entdecken',
+    cartSubtotal: 'Zwischensumme (inkl. MwSt.)',
+    cartCheckout: 'Zur Kasse',
+    cartFreeNote: 'Gratis Versand ab 45 €',
+    cartClear: 'Warenkorb leeren',
+    cartRemoveItem: (name: string) => `${name} entfernen`,
+
+    toastAdded: 'Im Warenkorb',
+    toastView: 'Ansehen',
+    toastDismiss: 'Hinweis schließen',
+    toastMissingPrefix: 'Noch',
+
+    footerDesc:
+      'Originale kolumbianische Haarpflege aus Palma de Mallorca. Hochwirksame botanische Formeln mit Versand in ganz Spanien.',
+    footerExplore: 'Entdecken',
+    footerContact: 'Service & Zahlung',
+    footerLocation: 'Palma de Mallorca, Balearen · Spanien',
+    footerWhatsApp: 'Per WhatsApp schreiben',
+    footerSsl: 'SSL-verschlüsselte Zahlung',
+    footerLegalAria: 'Rechtliche Hinweise',
+    footerLegalShipping: 'Versand & Rückgabe',
+    footerLegalNotice: 'Impressum',
+    footerLegalPrivacy: 'Datenschutz',
+    footerLegalCookies: 'Cookie-Richtlinie',
+    footerLegalTerms: 'AGB',
+    footerRights: '© 2026 Hair Co. · Alle Rechte vorbehalten.',
+    footerOrigin: 'Palma de Mallorca · Originale kolumbianische Haarpflege',
+
+    localeLabel: 'Deutschland / AT / CH  |  Deutsch',
+    localeChange: 'Ändern',
+    localeModalTitle: 'Land & Sprache',
+    localeModalSub: 'Wähle deine Sprache. Alle Preise werden in Euro (€) angezeigt.',
+    localeClose: 'Sprachauswahl schließen',
+    localeSpain: 'España',
+    localeSpainSub: 'Español · EUR €',
+    localeIntl: 'International / UK',
+    localeIntlSub: 'English · EUR €',
+    localeGermany: 'Deutschland / AT / CH',
+    localeGermanySub: 'Deutsch · EUR €',
+    localeBannerText: 'Möchtest du Hair Co. auf Deutsch anzeigen?',
+    localeBannerSwitch: 'Auf Deutsch wechseln',
+    localeBannerStay: 'Auf Spanisch bleiben',
   },
 } as const;

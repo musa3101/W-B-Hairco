@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
+import { ArrowFillButton } from './ui/arrow-fill-button';
 import { BOOKING_MEMORY_KEY } from './MariaPageView';
 
 interface BookingViewProps {
@@ -9,7 +9,6 @@ interface BookingViewProps {
 }
 
 const CAL_LINK = 'hair-co-nqbn0s';
-const CAL_URL = `https://cal.com/${CAL_LINK}`;
 
 export function BookingView({ base }: BookingViewProps) {
   const lang = useLang();
@@ -137,49 +136,28 @@ export function BookingView({ base }: BookingViewProps) {
   }, [countdown, stayHere, returnUrl]);
 
   return (
-    <div className="bg-[#FFF9F5] min-h-[75dvh] overflow-x-clip">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-8 pb-3 sm:pb-6">
-        {/* Retorno limpio */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-6">
-          <a
-            href={returnUrl}
-            className="btn-press inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] py-1"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>{t.bookingBack}</span>
-          </a>
-
-          <a
-            href={CAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[11px] sm:text-xs font-medium text-[#685E65] hover:text-[#5E1168] underline underline-offset-4 inline-flex items-center gap-1 py-1"
-          >
-            <span>{t.bookingOpenExternal}</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
-
-        {/* Cabecera compacta en móvil para que el calendario quepa en una pantalla */}
-        <div className="max-w-2xl">
-          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-0.5 sm:mb-1.5">
-            {t.bookingEyebrow}
-          </p>
-          <h1 className="font-display text-xl sm:text-4xl font-semibold tracking-tight text-[#141113] leading-tight">
+    <section
+      className="relative min-h-[calc(100dvh-74px)] bg-[#2A0830] overflow-x-clip"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 50% 0%, rgba(194, 24, 91, 0.22), transparent 58%)',
+      }}
+    >
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-16">
+        {/* Cabecera minimalista sin ruido visual */}
+        <div className="text-center mb-5 sm:mb-8 px-2">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white leading-tight">
             {t.bookingTitle}
           </h1>
-          <p className="hidden sm:block mt-2.5 text-base text-[#4A4248] leading-relaxed">
-            {t.bookingSubtitle}
-          </p>
         </div>
 
         {/* Aviso sutil de redirección automática tras confirmar en Cal.com */}
         {countdown !== null && (
           <div
             role="status"
-            className="mt-3 sm:mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md bg-[#FDF2F7] border border-[#EADAE2] px-4 py-3 text-xs sm:text-sm text-[#141113]"
+            className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-white"
           >
-            <span className="font-semibold text-[#5E1168]">
+            <span className="font-medium text-[#F09BC2]">
               {stayHere ? t.mariaBookedNotice : t.bookingCountdown(countdown)}
             </span>
             <div className="flex items-center gap-3 shrink-0">
@@ -187,29 +165,25 @@ export function BookingView({ base }: BookingViewProps) {
                 <button
                   type="button"
                   onClick={() => setStayHere(true)}
-                  className="text-xs font-medium text-[#685E65] hover:text-[#141113] underline underline-offset-4 cursor-pointer py-1"
+                  className="text-xs font-medium text-white/75 hover:text-white underline underline-offset-4 cursor-pointer py-1"
                 >
                   {t.bookingStay}
                 </button>
               )}
-              <a
+              <ArrowFillButton
                 href={returnUrl}
-                className="btn-press h-9 px-4 rounded-md bg-[#5E1168] text-white text-xs font-semibold hover:bg-[#E91E63] inline-flex items-center justify-center"
-              >
-                {t.bookingReturnNow}
-              </a>
+                btnText={t.bookingReturnNow}
+              />
             </div>
           </div>
         )}
-      </div>
 
-      {/* Contenedor Cal.com estable y full responsive (ancho completo en móvil) */}
-      <div className="max-w-5xl mx-auto px-0 sm:px-6 lg:px-8 pb-8 sm:pb-14">
-        <div className="relative w-full min-h-[460px] sm:min-h-[540px] rounded-none sm:rounded-xl bg-[#FFFDFB] border-y sm:border border-[#EADAE2] overflow-hidden">
+        {/* Tarjeta blanca de Cal.com elevada sobre fondo ciruela profundo */}
+        <div className="relative w-full min-h-[520px] sm:min-h-[580px] rounded-2xl bg-white shadow-[0_24px_60px_rgba(0,0,0,0.42)] ring-1 ring-white/15 overflow-hidden">
           {!calReady && (
             <div
               aria-hidden="true"
-              className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#FFFDFB] px-6 text-center pointer-events-none"
+              className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-6 text-center pointer-events-none"
             >
               <div className="h-8 w-8 rounded-full border-2 border-[#EADAE2] border-t-[#5E1168] animate-spin" />
               <p className="text-xs font-medium text-[#685E65]">{t.bookingTitle}…</p>
@@ -218,10 +192,10 @@ export function BookingView({ base }: BookingViewProps) {
           <div
             ref={containerRef}
             id="hairco-cal-embed"
-            className="w-full min-h-[460px] sm:min-h-[540px]"
+            className="w-full min-h-[520px] sm:min-h-[580px]"
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

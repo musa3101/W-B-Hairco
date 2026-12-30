@@ -16,6 +16,7 @@ const TIKTOK_CLIPS = [
     views: '8.0K',
     titleEs: 'Mascarilla Jalea Real · Nutrición y brillo',
     titleEn: 'Royal Jelly Mask · Deep shine',
+    titleDe: 'Gelée-Royale-Maske · Pflege & Glanz',
   },
   {
     id: '7710209458638540054',
@@ -25,6 +26,7 @@ const TIKTOK_CLIPS = [
     views: '3.2K',
     titleEs: 'El secreto de un cabello sano desde casa',
     titleEn: 'Healthy hair routine from Colombia',
+    titleDe: 'Das Geheimnis gesunder Haare zu Hause',
   },
   {
     id: '7720239839102225686',
@@ -34,6 +36,7 @@ const TIKTOK_CLIPS = [
     views: '1.0K',
     titleEs: 'Kit Rutina Capilar Kaba · Paso a paso',
     titleEn: 'Kaba Hair Routine Kit · Step by step',
+    titleDe: 'Kaba Pflegeset · Schritt für Schritt',
   },
   {
     id: '7702597513894825238',
@@ -43,6 +46,7 @@ const TIKTOK_CLIPS = [
     views: '869',
     titleEs: 'Termoprotector Milagros · Protección diaria',
     titleEn: 'Milagros Heat Protectant · Daily care',
+    titleDe: 'Milagros Hitzeschutz · Tägliche Pflege',
   },
   {
     id: '7724499584730369303',
@@ -52,6 +56,7 @@ const TIKTOK_CLIPS = [
     views: '606',
     titleEs: 'Keratina Ritual Botánico 120 ml',
     titleEn: 'Ritual Botánico Keratin 120 ml',
+    titleDe: 'Ritual Botánico Keratin 120 ml',
   },
   {
     id: '7713121360494480662',
@@ -61,6 +66,7 @@ const TIKTOK_CLIPS = [
     views: '430',
     titleEs: 'Favoritos colombianos en Palma de Mallorca',
     titleEn: 'Colombian favorites shipped from Palma',
+    titleDe: 'Kolumbianische Favoriten aus Palma',
   },
 ];
 
@@ -164,7 +170,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
   };
 
   const renderCard = (clip: (typeof TIKTOK_CLIPS)[number], keyPrefix: string, decorative = false) => {
-    const title = lang === 'en' ? clip.titleEn : clip.titleEs;
+    const title = lang === 'de' ? clip.titleDe : lang === 'en' ? clip.titleEn : clip.titleEs;
     return (
       <a
         key={`${keyPrefix}-${clip.id}`}
@@ -173,7 +179,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         rel={isMobileDevice ? undefined : 'noopener noreferrer'}
         tabIndex={decorative ? -1 : undefined}
         aria-label={decorative ? undefined : `${title} — ${t.tiktokWatchCta}`}
-        className="btn-press group relative shrink-0 w-[56vw] max-w-[215px] sm:w-[230px] lg:w-[245px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#141113] shadow-[0_10px_26px_rgba(20,17,19,0.12)]"
+        className="btn-press group relative shrink-0 w-56 sm:w-64 h-[340px] sm:h-[368px] rounded-2xl overflow-hidden bg-[#141113] shadow-[0_10px_28px_rgba(20,17,19,0.10)]"
       >
         <video
           src={withBase(base, clip.preview)}
@@ -187,27 +193,19 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
         />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/35"
-        />
-
-        <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-semibold text-white">
-          <span className="bg-black/45 backdrop-blur-xs px-2 py-0.5 rounded-md tabular-price">
-            {clip.views} {t.tiktokViewsSuffix}
-          </span>
-          <span className="h-7 w-7 rounded-full bg-white/90 text-[#141113] inline-flex items-center justify-center motion-safe:transition-transform motion-safe:duration-200 group-hover:scale-110">
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </div>
-
-        <div className="absolute bottom-3 inset-x-3.5 text-left text-white space-y-1">
-          <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">
+        {/* Tarjeta inferior estilo 21st.dev (vídeo siempre a todo color) */}
+        <div className="absolute bottom-2.5 inset-x-2.5 rounded-xl bg-[#FFFDFB]/90 backdrop-blur-md p-2.5 sm:p-3 text-left shadow-sm">
+          <h3 className="font-semibold text-[#141113] text-xs sm:text-sm leading-snug line-clamp-2">
             {title}
-          </p>
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#F09BC2] inline-flex items-center gap-1">
-            <span>{t.tiktokWatchCta}</span>
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </h3>
+          <p className="mt-1 text-[11px] font-medium text-[#685E65] flex items-center justify-between gap-2">
+            <span className="tabular-price">
+              {clip.views} {t.tiktokViewsSuffix}
+            </span>
+            <span className="text-[#C2185B] font-semibold inline-flex items-center gap-0.5">
+              <span>{t.tiktokWatchCta}</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </span>
           </p>
         </div>
       </a>
@@ -256,23 +254,34 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         </div>
       </div>
 
-      {/* Contenedor táctil bidireccional con autoplay en bucle */}
-      <div
-        ref={scrollerRef}
-        onTouchStart={pauseInteraction}
-        onTouchEnd={resumeInteractionLater}
-        onTouchCancel={resumeInteractionLater}
-        onPointerDown={pauseInteraction}
-        onPointerUp={resumeInteractionLater}
-        onPointerCancel={resumeInteractionLater}
-        onMouseEnter={pauseInteraction}
-        onMouseLeave={resumeInteractionLater}
-        onScroll={handleManualScrollLoop}
-        className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x will-change-scroll"
-      >
-        {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
-        <div className="flex gap-4 sm:gap-5 shrink-0" aria-hidden="true">
-          {TIKTOK_CLIPS.map((c) => renderCard(c, 'b', true))}
+      {/* Contenedor táctil bidireccional con degradados laterales estilo 21st.dev */}
+      <div className="relative w-full">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-10 h-full w-10 sm:w-24 bg-gradient-to-r from-[#FFF9F5] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 z-10 h-full w-10 sm:w-24 bg-gradient-to-l from-[#FFF9F5] to-transparent"
+        />
+
+        <div
+          ref={scrollerRef}
+          onTouchStart={pauseInteraction}
+          onTouchEnd={resumeInteractionLater}
+          onTouchCancel={resumeInteractionLater}
+          onPointerDown={pauseInteraction}
+          onPointerUp={resumeInteractionLater}
+          onPointerCancel={resumeInteractionLater}
+          onMouseEnter={pauseInteraction}
+          onMouseLeave={resumeInteractionLater}
+          onScroll={handleManualScrollLoop}
+          className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x will-change-scroll"
+        >
+          {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
+          <div className="flex gap-5 sm:gap-6 shrink-0" aria-hidden="true">
+            {TIKTOK_CLIPS.map((c) => renderCard(c, 'b', true))}
+          </div>
         </div>
       </div>
     </section>

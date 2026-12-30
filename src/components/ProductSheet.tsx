@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Truck, X } from 'lucide-react';
+import { Check, Minus, Plus, ShoppingBag, Truck, X } from 'lucide-react';
+import { ArrowFillButton } from './ui/arrow-fill-button';
+import { ShimmerButton } from './ui/shimmer-button';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { parseProductDescription } from '../lib/parseProductDescription';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
@@ -112,14 +114,10 @@ export function ProductSheet({
       >
         {/* Top bar limpia */}
         <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
-          <button
-            type="button"
+          <ArrowFillButton
             onClick={onClose}
-            className="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#5E1168] hover:text-[#C2185B] cursor-pointer py-1.5"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t.sheetBack}</span>
-          </button>
+            btnText={t.sheetBack}
+          />
 
           <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#685E65]">
             {displayBrand}
@@ -384,17 +382,15 @@ export function ProductSheet({
             </button>
           </div>
 
-          <button
-            type="button"
+          <ShimmerButton
             onClick={() => {
               onAddToCart(product, qty);
               onClose();
             }}
-            className="btn-press flex-1 h-12 rounded-md bg-[#5E1168] text-white px-5 text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <ShoppingBag className="h-4 w-4" />
-            <span className="tabular-price">{t.sheetAddCta(formatEUR(product.price * qty))}</span>
-          </button>
+            text={t.sheetAddCta(formatEUR(product.price * qty))}
+            icon={<ShoppingBag className="h-4 w-4" />}
+            className="flex-1 px-5 font-bold tabular-price"
+          />
         </div>
       </section>
     </div>
