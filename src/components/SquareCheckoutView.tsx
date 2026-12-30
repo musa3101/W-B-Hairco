@@ -3,12 +3,14 @@ import {
   ArrowLeft,
   CheckCircle2,
   CreditCard,
+  Download,
   Loader2,
   Lock,
   ShieldCheck,
   ShoppingBag,
 } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
+import { buildOrderReceiptPdfUrl, downloadOrderReceiptPdf } from '../lib/receiptPdf';
 import {
   clearCart,
   DEFAULT_CHECKOUT_DRAFT,
@@ -44,6 +46,8 @@ export default function SquareCheckoutView({
   const [cardExpiry, setCardExpiry] = useState('');
   const [cardCvc, setCardCvc] = useState('');
   const [processing, setProcessing] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [receipt, setReceipt] = useState<SquareOrderReceipt | null>(null);
 
@@ -58,6 +62,27 @@ export default function SquareCheckoutView({
     window.addEventListener(STORE_EVENT, sync);
     return () => window.removeEventListener(STORE_EVENT, sync);
   }, [products]);
+
+  useEffect(() => {
+    if (!receipt) {
+      setPdfUrl(null);
+      return;
+    }
+    let cancelled = false;
+    let generatedUrl: string | null = null;
+    buildOrderReceiptPdfUrl(receipt, base, lang).then((url) => {
+      if (cancelled) {
+        if (url) URL.revokeObjectURL(url);
+        return;
+      }
+      generatedUrl = url;
+      setPdfUrl(url);
+    });
+    return () => {
+      cancelled = true;
+      if (generatedUrl) URL.revokeObjectURL(generatedUrl);
+    };
+  }, [receipt, base, lang]);
 
   const updateDraft = (partial: Partial<CheckoutDraft>) => {
     setDraft((prev) => {
@@ -191,10 +216,10 @@ export default function SquareCheckoutView({
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-24 sm:pb-12">
         {receipt && cart.length === 0 ? (
-          /* Comprobante Boutique Editorial Hair Co. */
-          <section className="max-w-xl mx-auto rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] overflow-hidden shadow-[0_14px_40px_rgba(94,17,104,0.06)]">
-            <div className="bg-gradient-to-b from-[#FDF2F7] to-[#FFFDFB] px-5 sm:px-9 pt-8 pb-7 text-center border-b border-[#EADAE2]">
-              <div className="h-13 w-13 rounded-full bg-[#FFFDFB] border border-[#F09BC2]/70 text-[#5E1168] inline-flex items-center justify-center mx-auto mb-3.5">
+          /* Comprobante Boutique Editorial Hair Co. (Blush + Pomelo + Vainilla) */
+          <section className="max-w-xl mx-auto rounded-2xl bg-[#FDF2F7] border border-[#EADAE2] overflow-hidden shadow-[0_14px_40px_rgba(94,17,104,0.08)]">
+            <div className="bg-gradient-to-b from-[#FCEAEF] to-[#FDF2F7] px-5 sm:px-9 pt-8 pb-7 text-center border-b border-[#EADAE2]">
+              <div className="h-13 w-13 rounded-full bg-[#FFF9F5] border border-[#F09BC2]/80 text-[#5E1168] inline-flex items-center justify-center mx-auto mb-3.5">
                 <CheckCircle2 className="h-7 w-7 text-[#E91E63]" />
               </div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B]">
@@ -229,7 +254,7 @@ export default function SquareCheckoutView({
               </div>
             </div>
 
-            <div className="p-5 sm:p-9 space-y-6 text-sm">
+            <div className="bg-[#FFF9F5]/85 p-5 sm:p-9 space-y-6 text-sm">
               {/* Artículos con miniaturas 64x64 sobre pedestal Pomelo */}
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E1168] mb-2">
@@ -241,7 +266,7 @@ export default function SquareCheckoutView({
                       item.brand === 'Otras marcas' ? t.brandOther : item.brand;
                     return (
                       <div key={item.id} className="py-3.5 flex items-center gap-3.5">
-                        <div className="h-16 w-16 shrink-0 rounded-xl bg-[#F8E2EA]/60 border border-[#EADAE2] p-1.5 flex items-center justify-center">
+                        <div className="h-16 w-16 shrink-0 rounded-xl bg-[#F8E2EA]/80 border border-[#EADAE2] p-1.5 flex items-center justify-center">
                           <img
                             src={withBase(base, item.image)}
                             alt={item.name}
@@ -308,7 +333,7 @@ export default function SquareCheckoutView({
                 </span>
               </div>
 
-              {/* Botones de acción: sin flex-1 en flex-col para evitar aplastamiento en iPhone */}
+              {/* Botones de acción: Seguir comprando + Descargar comprobante PDF */}
               <div className="no-print flex flex-col sm:flex-row gap-3 pt-1">
                 <a
                   href={withBase(base, '/catalogo/')}
@@ -316,13 +341,33 @@ export default function SquareCheckoutView({
                 >
                   {t.thanksContinue}
                 </a>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="btn-press w-full sm:w-auto min-h-12 h-12 px-5 rounded-md border border-[#EADAE2] bg-[#FFFDFB] text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] inline-flex items-center justify-center cursor-pointer"
-                >
-                  {t.thanksPrint}
-                </button>
+                {pdfUrl ? (
+                  <a
+                    href={pdfUrl}
+                    download={`Comprobante-HairCo-${receipt.orderId}.pdf`}
+                    className="btn-press w-full sm:w-auto min-h-12 h-12 px-5 rounded-md border border-[#DECBD7] bg-[#FDF2F7] text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] inline-flex items-center justify-center gap-2"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>{t.thanksPrint}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={downloadingPdf}
+                    onClick={async () => {
+                      setDownloadingPdf(true);
+                      try {
+                        await downloadOrderReceiptPdf(receipt, base, lang);
+                      } finally {
+                        setDownloadingPdf(false);
+                      }
+                    }}
+                    className="btn-press w-full sm:w-auto min-h-12 h-12 px-5 rounded-md border border-[#DECBD7] bg-[#FDF2F7] text-[#5E1168] text-sm font-semibold hover:border-[#5E1168] disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>{downloadingPdf ? t.thanksDownloading : t.thanksPrint}</span>
+                  </button>
+                )}
               </div>
 
               {/* Nota personal de María + referencia técnica discreta */}
@@ -339,7 +384,7 @@ export default function SquareCheckoutView({
 
             {/* Pie del ticket con identidad Hair Co. y WhatsApp concierge */}
             <div className="colombia-divider" aria-hidden="true" />
-            <div className="bg-[#FDF2F7]/75 px-5 sm:px-9 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div className="bg-[#FCEAEF] px-5 sm:px-9 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div className="flex items-center gap-3">
                 <img
                   src={withBase(base, '/images/logo-hairco-light.webp')}

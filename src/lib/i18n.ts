@@ -417,7 +417,8 @@ export const TRANSLATIONS = {
       'María está preparando tu pedido hoy mismo en Palma de Mallorca. Si quieres consejos de aplicación para tu rutina capilar, escríbenos por WhatsApp.',
     thanksWhatsApp: 'WhatsApp Concierge con María',
     thanksContinue: 'Seguir comprando',
-    thanksPrint: 'Imprimir / Guardar',
+    thanksPrint: 'Descargar comprobante',
+    thanksDownloading: 'Generando PDF…',
 
     cardKit: 'KIT',
     cardAdd: (name: string) => `Añadir ${name}`,
@@ -796,7 +797,8 @@ export const TRANSLATIONS = {
       'María is preparing your order today in Palma de Mallorca. If you would like application tips for your routine, message us on WhatsApp.',
     thanksWhatsApp: 'WhatsApp Concierge with María',
     thanksContinue: 'Continue shopping',
-    thanksPrint: 'Print / Save',
+    thanksPrint: 'Download receipt',
+    thanksDownloading: 'Generating PDF…',
 
     cardKit: 'KIT',
     cardAdd: (name: string) => `Add ${name}`,

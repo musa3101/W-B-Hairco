@@ -483,6 +483,10 @@ body {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
   header,
   .colombia-divider,
   .no-print {
@@ -490,6 +494,9 @@ body {
   }
   body {
     background: #ffffff !important;
+  }
+  main {
+    padding: 0 !important;
   }
 }
 
