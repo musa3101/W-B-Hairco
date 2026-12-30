@@ -24,7 +24,6 @@ import { ProductSheet } from './ProductSheet';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { TestimonialsSection } from './TestimonialsSection';
-import { TikTokCarousel } from './TikTokCarousel';
 
 interface HomeViewProps {
   products: Product[];
@@ -328,9 +327,6 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
 
         {/* 7. PREGUNTAS FRECUENTES (FAQ E-COMMERCE) */}
         <FaqSection base={base} />
-
-        {/* 8. CARRUSEL EN BUCLE CON AUTOPLAY DE VÍDEOS TIKTOK @hair.co38 */}
-        <TikTokCarousel base={base} />
       </main>
 
       <div className="colombia-divider" aria-hidden="true" />

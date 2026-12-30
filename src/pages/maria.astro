@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InfoPageShell from '../components/InfoPageShell';
+import { MariaPageView } from '../components/MariaPageView';
+import productsData from '../data/products.json';
+import type { Product } from '../types/store';
+
+const products = productsData as Product[];
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="María Luisa Rivadeneira · Fundadora de Hair Co."
+  description="Conoce a María Luisa Rivadeneira, fundadora de Hair Co. en Palma de Mallorca, su asesoramiento capilar personalizado y sus rutinas en TikTok."
+>
+  <InfoPageShell client:load products={products} base={base}>
+    <MariaPageView client:load base={base} />
+  </InfoPageShell>
+</Layout>

@@ -145,13 +145,21 @@ export const TRANSLATIONS = {
       { title: 'Asesoría de María', text: 'Te ayudamos a elegir tu ritual ideal por WhatsApp.' },
     ],
 
-    mariaEyebrow: 'Detrás de Hair Co. · Palma de Mallorca',
+    mariaEyebrow: 'Sobre la fundadora · Palma de Mallorca',
     mariaName: 'María Luisa Rivadeneira',
-    mariaTitle: 'Hola, soy María',
+    mariaTitle: 'María Luisa Rivadeneira',
     mariaLead:
-      'Fundadora de Hair Co. Selecciono personalmente cada fórmula colombiana y te acompaño para que encuentres exactamente lo que tu cabello necesita.',
+      'Fundadora de Hair Co. Selecciono personalmente cada fórmula colombiana y te acompaño para que encuentres lo que tu cabello necesita.',
     mariaBtnOpen: 'Conóceme',
     mariaBtnClose: 'Cerrar historia',
+    mariaPageBack: 'Volver a la tienda',
+    mariaPageQuote:
+      '«Cada cabello cuenta una historia distinta; mi trabajo es escucharte y elegir contigo la fórmula botánica que de verdad le devuelva la vida.»',
+    mariaPageTrust1: 'Asesoría directa 1 a 1',
+    mariaPageTrust2: 'Envíos diarios desde Palma',
+    mariaPageCtaTitle: '¿Tienes dudas sobre tu cabello o tu rutina?',
+    mariaPageCtaSub:
+      'Escríbeme directamente y te recomiendo paso a paso qué usar según tu raíz, puntas o tratamiento.',
     mariaPhotoAlt: 'Retrato en blanco y negro de María Luisa Rivadeneira, fundadora de Hair Co.',
     mariaWhoTitle: 'Quién soy',
     mariaWhoBody:
@@ -505,13 +513,21 @@ export const TRANSLATIONS = {
       { title: "María's Advice", text: 'Personal guidance to choose your ideal hair routine via WhatsApp.' },
     ],
 
-    mariaEyebrow: 'Behind Hair Co. · Palma de Mallorca',
+    mariaEyebrow: 'About the founder · Palma de Mallorca',
     mariaName: 'María Luisa Rivadeneira',
-    mariaTitle: "Hi, I'm María",
+    mariaTitle: 'María Luisa Rivadeneira',
     mariaLead:
-      'Founder of Hair Co. I personally curate every Colombian botanical formula and guide you to find exactly what your hair needs.',
+      'Founder of Hair Co. I personally curate every Colombian botanical formula and guide you to find what your hair needs.',
     mariaBtnOpen: 'Meet me',
     mariaBtnClose: 'Close story',
+    mariaPageBack: 'Back to store',
+    mariaPageQuote:
+      '"Every head of hair tells a different story; my job is to listen and choose the botanical formula that truly brings it back to life."',
+    mariaPageTrust1: '1-on-1 personal advice',
+    mariaPageTrust2: 'Daily dispatch from Palma',
+    mariaPageCtaTitle: 'Questions about your hair or routine?',
+    mariaPageCtaSub:
+      'Message me directly and I will guide you step by step based on your scalp, ends, or treatment.',
     mariaPhotoAlt: 'Black-and-white portrait of María Luisa Rivadeneira, founder of Hair Co.',
     mariaWhoTitle: 'Who I am',
     mariaWhoBody:

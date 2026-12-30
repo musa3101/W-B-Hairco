@@ -127,7 +127,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
     <section
       id="tiktok"
       aria-labelledby="tiktok-heading"
-      className="reveal scroll-mt-20 py-12 lg:py-16 bg-[#FDF2F7] border-t border-[#EADAE2]"
+      className="scroll-mt-20 py-12 lg:py-16 bg-[#FDF2F7] border-t border-[#EADAE2]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
