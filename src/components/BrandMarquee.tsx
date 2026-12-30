@@ -8,42 +8,13 @@ interface BrandMarqueeProps {
 }
 
 const OFFICIAL_BRANDS = [
-  {
-    name: 'Anyeluz',
-    logo: '/images/brands/anyeluz.webp',
-    tagline: 'Cebolla y Romero',
-  },
-  {
-    name: 'Milagros',
-    logo: '/images/brands/milagros.webp',
-    tagline: 'Biorepolarización',
-  },
-  {
-    name: 'Origen Botánico',
-    logo: '/images/brands/origen-botanico.webp',
-    tagline: 'Jalea Real y S.O.S.',
-  },
-  {
-    name: 'Click Hair',
-    logo: '/images/brands/click-hair.webp',
-    tagline: 'Miel y Brillo',
-  },
-  {
-    name: 'Kaba',
-    logo: '/images/brands/kaba.webp',
-    tagline: 'Ceramidas y Fuerza',
-  },
-  {
-    name: 'Lluvia de Estrellas',
-    logo: '/images/brands/lluvia-de-estrellas.webp',
-    tagline: 'Miel Rosada',
-  },
-  {
-    name: 'ALL',
-    label: '64 Originales',
-    logo: '/images/brands/varias-marcas.webp',
-    tagline: 'Catálogo completo',
-  },
+  { name: 'Anyeluz', logo: '/images/brands/anyeluz.webp' },
+  { name: 'Milagros', logo: '/images/brands/milagros.webp' },
+  { name: 'Origen Botánico', logo: '/images/brands/origen-botanico.webp' },
+  { name: 'Click Hair', logo: '/images/brands/click-hair.webp' },
+  { name: 'Kaba', logo: '/images/brands/kaba.webp' },
+  { name: 'Lluvia de Estrellas', logo: '/images/brands/lluvia-de-estrellas.webp' },
+  { name: 'ALL', label: 'Ver todas las marcas', logo: '/images/brands/varias-marcas.webp' },
 ];
 
 export function BrandMarquee({ base }: BrandMarqueeProps) {
@@ -62,20 +33,15 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       key={`${keyPrefix}-${item.name}`}
       type="button"
       onClick={() => goBrand(item.name)}
-      className="btn-press group shrink-0 w-32 sm:w-40 py-2 px-3 flex flex-col items-center text-center cursor-pointer"
+      aria-label={item.label || `Ver productos de ${item.name}`}
+      className="btn-press group shrink-0 w-36 sm:w-44 h-24 sm:h-28 px-2 flex items-center justify-center cursor-pointer"
     >
-      <div className="h-16 sm:h-20 w-full flex items-center justify-center mb-1.5">
-        <img
-          src={withBase(base, item.logo)}
-          alt={item.label || item.name}
-          loading="lazy"
-          className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-        />
-      </div>
-      <span className="text-xs font-bold text-[#5E1168] group-hover:text-[#E91E63] truncate w-full">
-        {item.label || item.name}
-      </span>
-      <span className="text-[11px] text-[#685E65] truncate w-full">{item.tagline}</span>
+      <img
+        src={withBase(base, item.logo)}
+        alt={item.label || item.name}
+        loading="lazy"
+        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+      />
     </button>
   );
 
@@ -107,9 +73,9 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       </div>
 
       <div className="marquee-viewport">
-        <div className={`marquee-track py-1 ${paused ? 'is-paused' : ''}`}>
+        <div className={`marquee-track gap-6 sm:gap-8 py-1 ${paused ? 'is-paused' : ''}`}>
           {OFFICIAL_BRANDS.map((b) => renderItem(b, 'a'))}
-          <div className="flex gap-3.5" aria-hidden="true">
+          <div className="flex gap-6 sm:gap-8" aria-hidden="true">
             {OFFICIAL_BRANDS.map((b) => renderItem(b, 'b'))}
           </div>
         </div>
