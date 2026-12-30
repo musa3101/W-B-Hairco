@@ -514,3 +514,27 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+#hairco-cal-embed {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  contain: layout style;
+}
+
+#hairco-cal-embed > style,
+#hairco-cal-embed > script {
+  display: none !important;
+}
+
+#hairco-cal-embed > div,
+#hairco-cal-embed > cal-inline,
+#hairco-cal-embed iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: block;
+}
+
+
