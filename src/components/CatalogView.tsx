@@ -225,7 +225,7 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
                 type="search"
                 value={filters.query}
                 onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-                placeholder="Buscar por nombre, marca o ingrediente..."
+                placeholder="Buscar producto, marca o ingrediente"
                 aria-label="Buscar productos"
                 className="w-full h-11 rounded-full bg-[#FAF7F9] border border-[#EFE6EC] pl-10 pr-4 text-sm text-[#141113] placeholder:text-[#70666D] focus:outline-none focus:border-[#5E1168]"
               />
@@ -358,6 +358,7 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
         )}
       </main>
 
+      <div className="colombia-divider" aria-hidden="true" />
       <SiteFooter base={base} />
 
       {/* Panel lateral de filtros y ordenación con fondo congelado */}
@@ -542,8 +543,10 @@ export default function CatalogView({ products, taxonomy, base }: CatalogViewPro
         open={cartOpen}
         base={base}
         items={cart}
+        suggestions={products.filter((p) => p.isBestSeller).slice(0, 3)}
         onClose={() => setCartOpen(false)}
         onUpdateQty={(id, delta) => handleSetQty(id, (cartQtyMap.get(id) || 0) + delta)}
+        onQuickAdd={(p) => handleAdd(p, 1)}
         onRemove={(id) => handleSetQty(id, 0)}
         onClear={() => {
           clearCart();

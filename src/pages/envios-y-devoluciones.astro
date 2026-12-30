@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InfoPageShell from '../components/InfoPageShell';
+import productsData from '../data/products.json';
+import { withBase, type Product } from '../types/store';
+
+const products = productsData as Product[];
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Envíos y Devoluciones · Hair Co."
+  description="Plazos de entrega en Baleares y Península, envío gratis desde 45 € y política de devoluciones y roturas de Hair Co."
+>
+  <InfoPageShell client:load products={products} base={base}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div class="rounded-3xl bg-white border border-[#EFE6EC] p-6 sm:p-10 shadow-xs">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E91E63] mb-2">
+          Logística y Garantía Hair Co.
+        </p>
+        <h1 class="t-h1 text-[#141113]">Envíos y Devoluciones</h1>
+        <p class="mt-3 text-sm sm:text-base text-[#4A4248] leading-relaxed">
+          Preparamos cada pedido con mimo desde nuestro almacén en <strong>Palma de Mallorca</strong> para que tus productos capilares colombianos lleguen rápido y perfectamente protegidos.
+        </p>
+
+        <div class="mt-8 grid sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-[#FDF2F7] border border-[#EFE6EC] p-4">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168]">Baleares</p>
+            <p class="font-display text-2xl font-bold text-[#141113] mt-1">24–48 h</p>
+            <p class="text-xs text-[#685E65] mt-1">Días laborables desde Palma.</p>
+          </div>
+          <div class="rounded-2xl bg-[#FDF2F7] border border-[#EFE6EC] p-4">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#5E1168]">Península</p>
+            <p class="font-display text-2xl font-bold text-[#141113] mt-1">48–72 h</p>
+            <p class="text-xs text-[#685E65] mt-1">Envío urgente certificado.</p>
+          </div>
+          <div class="rounded-2xl bg-[#5E1168] text-white p-4">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#F09BC2]">Envío Gratis</p>
+            <p class="font-display text-2xl font-bold mt-1">Desde 45 €</p>
+            <p class="text-xs text-white/80 mt-1">Tarifa estándar 4,90 € debajo de 45 €.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="rounded-3xl bg-white border border-[#EFE6EC] p-6 sm:p-10 space-y-6 text-sm leading-relaxed text-[#4A4248]">
+        <div>
+          <h2 class="t-h2 text-[#141113] mb-2">1. Preparación y seguimiento</h2>
+          <p>
+            Los pedidos confirmados antes de las <strong>14:00 h</strong> (días laborables) se preparan y salen el mismo día. En cuanto la agencia recoja tu paquete recibirás un correo con el número de seguimiento para consultar el estado en todo momento.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-[#EFE6EC]">
+          <h2 class="t-h2 text-[#141113] mb-2">2. Derecho de desistimiento y devoluciones (14 días)</h2>
+          <p>
+            Conforme a la Ley General para la Defensa de los Consumidores y Usuarios, dispones de <strong>14 días naturales</strong> desde la recepción del pedido para solicitar una devolución.
+          </p>
+          <p class="mt-2">
+            Por motivos de higiene y seguridad sanitaria en productos cosméticos y capilares (Art. 103.e), solo podremos aceptar devoluciones de artículos que conserven su <strong>precinto de seguridad intacto, sin abrir ni usar</strong> y en su embalaje original.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-[#EFE6EC]">
+          <h2 class="t-h2 text-[#141113] mb-2">3. Envases dañados o error en el pedido</h2>
+          <p>
+            Si algún producto sufriera un golpe o derrame durante el transporte, o recibieras un artículo equivocado, escríbenos dentro de las <strong>48 horas</strong> siguientes a la entrega a <a href="mailto:info@hairco.net" class="text-[#5E1168] font-semibold underline">info@hairco.net</a> o por WhatsApp al <a href="https://wa.me/34656554489" class="text-[#5E1168] font-semibold underline">+34 656 554 489</a> adjuntando una foto. Te enviaremos la reposición sin ningún coste adicional.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-[#EFE6EC]">
+          <h2 class="t-h2 text-[#141113] mb-2">4. Reembolsos</h2>
+          <p>
+            Una vez recibido y verificado el estado del producto devuelto en nuestras instalaciones (C/ Bisbe Maura 17, 07005 Palma de Mallorca), procesaremos el reembolso en un plazo máximo de <strong>3 a 5 días laborables</strong> mediante el mismo método de pago utilizado en la compra.
+          </p>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a
+            href={withBase(base, '/catalogo/')}
+            class="btn-press h-11 px-6 rounded-full bg-[#5E1168] text-white text-xs sm:text-sm font-bold hover:bg-[#E91E63] inline-flex items-center"
+          >
+            Volver al catálogo
+          </a>
+          <a
+            href={withBase(base, '/legal/')}
+            class="btn-press h-11 px-6 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-xs sm:text-sm font-semibold hover:border-[#5E1168] inline-flex items-center"
+          >
+            Ver Aviso Legal y Privacidad
+          </a>
+        </div>
+      </section>
+    </div>
+  </InfoPageShell>
+</Layout>

@@ -97,7 +97,7 @@ export function ProductCard({
             <button
               type="button"
               onClick={() => onAddToCart(product, 1)}
-              className="w-full h-10 rounded-full bg-[#5E1168] text-white text-xs font-semibold tracking-wide hover:bg-[#E91E63] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="btn-press w-full h-10 rounded-full bg-[#5E1168] text-white text-xs font-semibold tracking-wide hover:bg-[#E91E63] inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Añadir</span>

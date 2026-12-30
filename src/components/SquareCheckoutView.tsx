@@ -111,7 +111,7 @@ export default function SquareCheckoutView({
     if (draft.paymentMethod === 'card') {
       const cleanCard = cardNumber.replace(/\s/g, '');
       if (cleanCard.length < 15 || cardExpiry.length < 4 || cardCvc.length < 3) {
-        setErrorMsg('Introduce los datos de tarjeta o pulsa "Usar tarjeta demo Square".');
+        setErrorMsg('Introduce los datos de tu tarjeta o pulsa "Rellenar tarjeta de prueba".');
         return;
       }
     }
@@ -119,7 +119,7 @@ export default function SquareCheckoutView({
     setProcessing(true);
     window.setTimeout(() => {
       const orderNum = `HC-${Math.floor(100000 + Math.random() * 900000)}`;
-      const txId = `sq_live_${Date.now().toString(36).toUpperCase()}`;
+      const txId = `HC_PAY_${Date.now().toString(36).toUpperCase()}`;
       const newReceipt: SquareOrderReceipt = {
         orderId: orderNum,
         squareTransactionId: txId,
@@ -155,8 +155,8 @@ export default function SquareCheckoutView({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F9]">
-      {/* Header minimalista de Pasarela Square */}
-      <header className="bg-white border-b border-[#EFE6EC]">
+      {/* Header minimalista de Pasarela Segura */}
+      <header className="bg-[#FDF2F7]/95 backdrop-blur-md border-b border-[#EFE6EC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <a
             href={withBase(base, '/catalogo/')}
@@ -175,21 +175,22 @@ export default function SquareCheckoutView({
           </a>
 
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141113]">
-            <Lock className="h-3.5 w-3.5 text-[#5E1168]" />
-            <span className="hidden sm:inline">Square Secure Checkout</span>
+            <Lock className="h-3.5 w-3.5 text-[#185AE1]" />
+            <span className="hidden sm:inline">Pago Seguro SSL</span>
           </div>
         </div>
       </header>
+      <div className="colombia-divider" aria-hidden="true" />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {receipt && cart.length === 0 ? (
-          /* Recibo Square Confirmado */
+          /* Recibo Confirmado */
           <section className="max-w-xl mx-auto rounded-3xl bg-white border border-[#EFE6EC] p-6 sm:p-10 shadow-sm text-center">
             <div className="h-14 w-14 rounded-full bg-[#FDF2F7] text-[#5E1168] inline-flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="h-8 w-8 text-[#E91E63]" />
             </div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E91E63]">
-              Pago autorizado por Square
+              Pedido confirmado · Pago autorizado
             </p>
             <h1 className="t-h1 text-[#141113] mt-1">Pedido {receipt.orderId}</h1>
             <p className="mt-2 text-sm text-[#4A4248]">
@@ -198,17 +199,17 @@ export default function SquareCheckoutView({
 
             <div className="mt-6 rounded-2xl bg-[#FAF7F9] border border-[#EFE6EC] p-5 text-left space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#70666D]">Referencia Square</span>
+                <span className="text-[#685E65]">Referencia de pago</span>
                 <span className="font-mono font-semibold text-[#141113] text-xs">
                   {receipt.squareTransactionId}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#70666D]">Método</span>
+                <span className="text-[#685E65]">Método</span>
                 <span className="font-semibold text-[#141113]">{receipt.cardLast4}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#70666D]">Envío</span>
+                <span className="text-[#685E65]">Envío</span>
                 <span className="font-medium text-[#141113] text-right max-w-[60%]">
                   {receipt.shippingAddress}
                 </span>
@@ -236,13 +237,13 @@ export default function SquareCheckoutView({
             <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href={withBase(base, '/catalogo/')}
-                className="h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] transition-colors inline-flex items-center justify-center"
+                className="btn-press h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] inline-flex items-center justify-center"
               >
                 Seguir comprando
               </a>
               <a
                 href={withBase(base, '/')}
-                className="h-12 px-6 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-sm font-semibold inline-flex items-center justify-center"
+                className="btn-press h-12 px-6 rounded-full border border-[#DECBD7] bg-white text-[#5E1168] text-sm font-semibold inline-flex items-center justify-center"
               >
                 Ir al inicio
               </a>
@@ -252,12 +253,12 @@ export default function SquareCheckoutView({
           <section className="max-w-lg mx-auto rounded-3xl bg-white border border-[#EFE6EC] p-8 sm:p-12 text-center">
             <ShoppingBag className="h-10 w-10 text-[#DECBD7] mx-auto mb-4 stroke-[1.5]" />
             <h1 className="t-h2 text-[#141113]">Tu bolsa está vacía</h1>
-            <p className="mt-2 text-sm text-[#70666D]">
-              Añade productos desde el catálogo para completar tu pago seguro con Square.
+            <p className="mt-2 text-sm text-[#685E65]">
+              Añade productos desde el catálogo para completar tu compra de forma 100 % segura.
             </p>
             <a
               href={withBase(base, '/catalogo/')}
-              className="mt-6 h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold inline-flex items-center justify-center hover:bg-[#E91E63] transition-colors"
+              className="btn-press mt-6 h-12 px-7 rounded-full bg-[#5E1168] text-white text-sm font-bold inline-flex items-center justify-center hover:bg-[#E91E63]"
             >
               Explorar catálogo
             </a>
@@ -271,7 +272,7 @@ export default function SquareCheckoutView({
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E91E63]">
-                  Paso final · Pasarela Square
+                  Paso final · Compra protegida
                 </p>
                 <h1 className="t-h2 text-[#141113] mt-1">Finalizar compra</h1>
               </div>
@@ -310,7 +311,7 @@ export default function SquareCheckoutView({
                   onChange={(e) => updateDraft({ address: e.target.value })}
                   className="w-full h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
                 />
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-3 gap-3">
                   <input
                     type="text"
                     required
@@ -318,7 +319,7 @@ export default function SquareCheckoutView({
                     placeholder="C.P."
                     value={draft.postalCode}
                     onChange={(e) => updateDraft({ postalCode: e.target.value })}
-                    className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3 text-sm focus:outline-none focus:border-[#5E1168]"
                   />
                   <input
                     type="text"
@@ -327,7 +328,7 @@ export default function SquareCheckoutView({
                     placeholder="Ciudad"
                     value={draft.city}
                     onChange={(e) => updateDraft({ city: e.target.value })}
-                    className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-2 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
                   />
                   <input
                     type="text"
@@ -335,23 +336,23 @@ export default function SquareCheckoutView({
                     placeholder="Provincia"
                     value={draft.province}
                     onChange={(e) => updateDraft({ province: e.target.value })}
-                    className="col-span-2 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-3 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
                   />
                 </div>
               </div>
 
-              {/* Método de pago Square */}
+              {/* Método de pago */}
               <div className="pt-4 border-t border-[#EFE6EC] space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5E1168]">
-                    2. Pago seguro con Square
+                    2. Pago seguro con tarjeta o Apple Pay
                   </h2>
                   <button
                     type="button"
                     onClick={fillDemoCard}
                     className="text-xs font-bold text-[#E91E63] hover:underline cursor-pointer"
                   >
-                    Usar tarjeta demo Square
+                    Rellenar tarjeta de prueba
                   </button>
                 </div>
 
@@ -359,7 +360,7 @@ export default function SquareCheckoutView({
                   <button
                     type="button"
                     onClick={() => updateDraft({ paymentMethod: 'card' })}
-                    className={`h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`btn-press h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
                       draft.paymentMethod === 'card'
                         ? 'border-[#5E1168] bg-[#FDF2F7] text-[#5E1168]'
                         : 'border-[#EFE6EC] text-[#4A4248]'
@@ -371,7 +372,7 @@ export default function SquareCheckoutView({
                   <button
                     type="button"
                     onClick={() => updateDraft({ paymentMethod: 'applepay' })}
-                    className={`h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`btn-press h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
                       draft.paymentMethod === 'applepay'
                         ? 'border-[#141113] bg-[#141113] text-white'
                         : 'border-[#EFE6EC] text-[#4A4248]'
@@ -415,7 +416,7 @@ export default function SquareCheckoutView({
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-[#FAF7F9] border border-[#EFE6EC] p-4 text-xs text-[#4A4248]">
-                    Autorización rápida Apple Pay procesada a través de tu terminal Square de Hair Co.
+                    Autorización rápida con Apple Pay mediante conexión bancaria cifrada en euros (€).
                   </div>
                 )}
               </div>
@@ -427,24 +428,34 @@ export default function SquareCheckoutView({
               <button
                 type="submit"
                 disabled={processing}
-                className="h-12 w-full rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] disabled:opacity-70 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-press h-12 w-full rounded-full bg-[#5E1168] text-white text-sm font-bold hover:bg-[#E91E63] disabled:opacity-70 inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 {processing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Procesando pago Square...</span>
+                    <span>Procesando pago seguro...</span>
                   </>
                 ) : (
                   <>
                     <Lock className="h-4 w-4" />
-                    <span className="tabular-price">Pagar {formatEUR(total)} con Square</span>
+                    <span className="tabular-price">Confirmar y pagar {formatEUR(total)}</span>
                   </>
                 )}
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#70666D]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#5E1168]" />
-                Transacción cifrada · Catálogo Hair Co. Square (EUR)
+              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#685E65]">
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#185AE1]" />
+                  Transacción cifrada SSL · Cobro en EUR
+                </span>
+                <span>·</span>
+                <a href={withBase(base, '/envios-y-devoluciones/')} className="underline hover:text-[#5E1168]">
+                  Envíos y devoluciones
+                </a>
+                <span>·</span>
+                <a href={withBase(base, '/legal/#privacidad')} className="underline hover:text-[#5E1168]">
+                  Privacidad
+                </a>
               </p>
             </form>
 

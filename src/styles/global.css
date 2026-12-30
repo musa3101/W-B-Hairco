@@ -11,15 +11,20 @@
   --hc-black: #000000;
   --hc-ink: #141113;
   --hc-ink-2: #4A4248;
-  --hc-muted: #70666D;
+  --hc-muted: #685E65;
   --hc-border: #EFE6EC;
   --hc-border-strong: #DECBD7;
   --hc-surface-soft: #FAF7F9;
 
-  /* Bandera Colombia */
-  --col-yellow: #EAB308;
+  /* Bandera Colombia Oficial Brand Brief */
+  --col-yellow: #FCD116;
   --col-blue: #185AE1;
   --col-red: #DC1834;
+
+  /* Curvas Emil Design Eng */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --font-display: "Zodiak", Georgia, serif;
   --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -37,8 +42,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   background-color: #FFFFFF;
   color: var(--hc-ink);
   font-family: var(--font-sans);
@@ -57,19 +67,31 @@ body {
   overflow-x: clip;
 }
 
-/* Strict Typographic Hierarchy: Zodiak (display/editorial) + Satoshi (UI/ecommerce) */
+/* Tipografía Editorial: Zodiak más ligera y femenina en móvil, firme en desktop */
 h1, .t-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.45rem);
-  line-height: 1.05;
+  font-size: clamp(1.95rem, 1.35rem + 2.6vw, 3.35rem);
+  line-height: 1.07;
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  h1, .t-h1 {
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 1024px) {
+  h1, .t-h1 {
+    font-weight: 700;
+  }
 }
 
 h2, .t-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
-  line-height: 1.12;
+  font-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.2rem);
+  line-height: 1.14;
   letter-spacing: -0.015em;
   font-weight: 600;
 }
@@ -90,34 +112,62 @@ h3, .t-h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle top announcement bar */
+/* Barra superior femenina Rosa Luz -> Rosa */
 .announcement-bar {
-  background: linear-gradient(90deg, #E78AB6 0%, #F09BC2 50%, #E78AB6 100%);
+  background: linear-gradient(90deg, #E91E63 0%, #F09BC2 50%, #E91E63 100%);
 }
 
-/* Hero blush transition */
+/* Separador editorial tricolor Colombia (proporción 2:1:1) */
+.colombia-divider {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--col-yellow) 0%,
+    var(--col-yellow) 50%,
+    var(--col-blue) 50%,
+    var(--col-blue) 75%,
+    var(--col-red) 75%,
+    var(--col-red) 100%
+  );
+}
+
+@media (forced-colors: active) {
+  .colombia-divider {
+    border-top: 2px solid CanvasText;
+    height: 0;
+  }
+}
+
+/* Hero blush femenino */
 .hero-blush {
-  background: linear-gradient(180deg, #FDF2F7 0%, #FCECF4 68%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #FDF2F7 0%, #FCEBF3 72%, #FFFFFF 100%);
 }
 
 @media (min-width: 1024px) {
   .hero-blush {
-    background: linear-gradient(135deg, #FDF2F7 0%, #F9E7F1 100%);
+    background: linear-gradient(135deg, #FDF2F7 0%, #F9E6F0 100%);
   }
 }
 
-/* Hero fade-in / fade-out crossfade */
+/* Hero crossfade suave en GPU (opacity siempre activa aunque haya reduced-motion) */
+.hero-slide-active {
+  opacity: 1;
+}
+.hero-slide-idle {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-slide {
-    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 5.5s ease-out;
+    transition: opacity 0.9s var(--ease-out), transform 5.8s ease-out;
+    will-change: opacity, transform;
   }
   .hero-slide-active {
-    opacity: 1;
     transform: scale(1);
   }
   .hero-slide-idle {
-    opacity: 0;
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
   @keyframes fade-up-enter {
     from {
@@ -130,11 +180,97 @@ h3, .t-h3 {
     }
   }
   .hero-copy-enter {
-    animation: fade-up-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-up-enter 0.6s var(--ease-out) both;
   }
 }
 
-/* Native CSS Scroll-Snap Carousel inside @layer components */
+/* Feedback táctil Emil Design Eng en botones y controles */
+.btn-press {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-press {
+    transition: transform 150ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .btn-press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Pasarela infinita de marcas oficiales (GPU marquee + WCAG pause) */
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:focus-within .marquee-track,
+  .marquee-track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* Acordeón FAQ nativo accesible */
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-chevron {
+    transition: transform 200ms var(--ease-out);
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item::details-content {
+      transition: block-size 260ms var(--ease-in-out), content-visibility 260ms allow-discrete;
+    }
+  }
+}
+
+/* Native CSS Scroll-Snap Carousel */
 @layer components {
   .snap-track {
     display: flex;
@@ -163,7 +299,7 @@ h3, .t-h3 {
   }
 }
 
-/* Product Card with Container Queries */
+/* Product Card con Container Queries */
 .product-card {
   container-type: inline-size;
   container-name: pcard;
@@ -188,7 +324,7 @@ h3, .t-h3 {
   }
 }
 
-/* Full-screen / Side-panel Overlays (zero mini-windows) */
+/* Overlays con entrada suave (@starting-style + curva iOS) */
 .overlay-backdrop {
   position: fixed;
   inset: 0;
@@ -237,35 +373,61 @@ h3, .t-h3 {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .overlay-backdrop {
+    transition: opacity 220ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .panel-left {
+    transition: transform 280ms var(--ease-drawer);
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+  .panel-right,
+  .panel-product {
+    transition: transform 280ms var(--ease-drawer);
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+}
+
 .safe-pb {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Hover solo en dispositivos con puntero fino (evita falsos hover en táctil) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hover-lift {
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 180ms ease;
   }
   .hover-lift:hover {
     transform: translateY(-2px);
   }
   .img-zoom {
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 380ms var(--ease-out);
   }
   .group:hover .img-zoom {
     transform: scale(1.04);
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   @keyframes toast-in {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(10px) scale(0.97);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
   .toast-enter {
-    animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: toast-in 200ms var(--ease-out) forwards;
   }
 }
 
