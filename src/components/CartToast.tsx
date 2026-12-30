@@ -31,10 +31,10 @@ export function CartToast({
     <div
       role="status"
       aria-live="polite"
-      className="toast-card-enter fixed top-[104px] sm:top-auto sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 z-50 sm:w-[370px] bg-white/97 backdrop-blur-md border border-[#DECBD7] shadow-[0_18px_42px_rgba(20,17,19,0.14)] p-3.5"
+      className="toast-card-enter fixed top-[104px] sm:top-auto sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 z-50 sm:w-[370px] bg-[#FFFDFB]/97 backdrop-blur-md border border-[#DECBD7] shadow-[0_18px_42px_rgba(20,17,19,0.14)] p-3.5"
     >
       <div className="flex items-center gap-3">
-        <div className="h-12 w-12 shrink-0 bg-[#FAF7F9] p-1 flex items-center justify-center">
+        <div className="h-12 w-12 shrink-0 bg-[#F8E2EA] p-1 flex items-center justify-center">
           <img
             src={withBase(base, product.mainImage)}
             alt={product.name}
@@ -89,7 +89,7 @@ export function CartToast({
             {formatEUR(subtotal)}
           </span>
         </div>
-        <div className="h-[2px] w-full bg-[#EFE6EC] overflow-hidden">
+        <div className="h-[2px] w-full bg-[#EADAE2] overflow-hidden">
           <div
             className="h-full bg-[#5E1168] transition-[width] duration-300"
             style={{ width: `${progress}%` }}

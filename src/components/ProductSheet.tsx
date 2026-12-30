@@ -107,11 +107,11 @@ export function ProductSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-sheet-title"
-        className="panel-product bg-white flex flex-col shadow-2xl border-l border-[#EFE6EC]"
+        className="panel-product bg-[#FFFDFB] flex flex-col shadow-2xl border-l border-[#EADAE2]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar limpia */}
-        <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#EFE6EC] bg-white shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -138,8 +138,8 @@ export function ProductSheet({
         {/* Cuerpo scrollable */}
         <div ref={scrollBodyRef} className="flex-1 overflow-y-auto overscroll-contain">
           {/* Galería de producto */}
-          <div className="bg-white border-b border-[#EFE6EC]">
-            <div className="relative aspect-[4/3.4] w-full flex items-center justify-center p-6 sm:p-8 bg-white">
+          <div className="bg-[#FFFDFB] border-b border-[#EADAE2]">
+            <div className="relative aspect-[4/3.4] w-full flex items-center justify-center p-6 sm:p-8 bg-[#FFFDFB]">
               <img
                 src={gallery[activeImage] || withBase(base, product.mainImage)}
                 alt={product.name}
@@ -160,8 +160,8 @@ export function ProductSheet({
                     type="button"
                     onClick={() => setActiveImage(idx)}
                     aria-label={`Ver foto ${idx + 1}`}
-                    className={`btn-press h-15 w-15 shrink-0 rounded-xl bg-white p-1.5 border transition-colors cursor-pointer ${
-                      activeImage === idx ? 'border-[#5E1168] ring-1 ring-[#5E1168]' : 'border-[#EFE6EC]'
+                    className={`btn-press h-15 w-15 shrink-0 rounded-xl bg-[#FFFDFB] p-1.5 border transition-colors cursor-pointer ${
+                      activeImage === idx ? 'border-[#5E1168] ring-1 ring-[#5E1168]' : 'border-[#EADAE2]'
                     }`}
                   >
                     <img src={src} alt="" className="h-full w-full object-contain" />
@@ -216,7 +216,7 @@ export function ProductSheet({
               <div
                 role="tablist"
                 aria-label="Información del producto"
-                className="flex items-center gap-5 border-b border-[#EFE6EC] overflow-x-auto no-scrollbar"
+                className="flex items-center gap-5 border-b border-[#EADAE2] overflow-x-auto no-scrollbar"
               >
                 {tabs.map((tab) => {
                   const isActive = activeTab === tab.id;
@@ -300,7 +300,7 @@ export function ProductSheet({
           {related.length > 0 && (
             <section
               aria-label="Productos relacionados"
-              className="border-t border-[#EFE6EC] bg-[#FAF7F9] px-5 sm:px-7 py-6"
+              className="border-t border-[#EADAE2] bg-[#F8E2EA] px-5 sm:px-7 py-6"
             >
               <div className="flex items-baseline justify-between mb-4">
                 <div>
@@ -318,14 +318,14 @@ export function ProductSheet({
                 {related.map((rel) => (
                   <article
                     key={rel.id}
-                    className="snap-item w-[44vw] max-w-[172px] rounded-2xl bg-white border border-[#EFE6EC] p-2.5 flex flex-col justify-between hover:border-[#DECBD7] transition-colors"
+                    className="snap-item w-[44vw] max-w-[172px] rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-2.5 flex flex-col justify-between hover:border-[#DECBD7] transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectProduct?.(rel)}
                       className="text-left cursor-pointer group"
                     >
-                      <div className="aspect-square w-full rounded-xl bg-white p-2 mb-2 flex items-center justify-center border border-[#F7F1F5] overflow-hidden">
+                      <div className="aspect-square w-full rounded-xl bg-[#FFFDFB] p-2 mb-2 flex items-center justify-center border border-[#EADAE2] overflow-hidden">
                         <img
                           src={withBase(base, rel.mainImage)}
                           alt={rel.name}
@@ -341,7 +341,7 @@ export function ProductSheet({
                       </h3>
                     </button>
 
-                    <div className="mt-2.5 pt-2 border-t border-[#F7F1F5] flex items-center justify-between gap-1.5">
+                    <div className="mt-2.5 pt-2 border-t border-[#EADAE2] flex items-center justify-between gap-1.5">
                       <span className="tabular-price text-xs font-bold text-[#5E1168]">
                         {formatEUR(rel.price)}
                       </span>
@@ -363,13 +363,13 @@ export function ProductSheet({
         </div>
 
         {/* Sticky purchase footer */}
-        <div className="border-t border-[#EFE6EC] bg-white p-4 sm:px-6 safe-pb flex items-center gap-3 shrink-0">
-          <div className="inline-flex items-center rounded-full border border-[#DECBD7] bg-[#FAF7F9] h-12 px-1 shrink-0">
+        <div className="border-t border-[#EADAE2] bg-[#FFFDFB] p-4 sm:px-6 safe-pb flex items-center gap-3 shrink-0">
+          <div className="inline-flex items-center rounded-full border border-[#DECBD7] bg-[#F8E2EA] h-12 px-1 shrink-0">
             <button
               type="button"
               onClick={() => setQty((q) => Math.max(1, q - 1))}
               aria-label="Restar unidad"
-              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-white cursor-pointer"
+              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -378,7 +378,7 @@ export function ProductSheet({
               type="button"
               onClick={() => setQty((q) => q + 1)}
               aria-label="Sumar unidad"
-              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-white cursor-pointer"
+              className="btn-press h-10 w-9 inline-flex items-center justify-center rounded-full text-[#5E1168] hover:bg-[#FFFDFB] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>

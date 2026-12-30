@@ -48,7 +48,7 @@ export default function InfoPageShell({ products, base, children }: InfoPageShel
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
       <SiteHeader
         base={base}
         products={products}

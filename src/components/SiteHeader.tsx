@@ -87,7 +87,7 @@ export function SiteHeader({
         <span>{t.announcement}</span>
       </div>
 
-      <header className="sticky top-0 z-40 bg-[#FDF2F7]/94 backdrop-blur-md border-b border-[#EFE6EC]">
+      <header className="sticky top-0 z-40 bg-[#FDF2F7]/94 backdrop-blur-md border-b border-[#EADAE2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
           {/* Izquierda: Menú móvil / Logo prioritario en desktop */}
           <div className="flex items-center gap-2 min-w-0">
@@ -198,11 +198,11 @@ export function SiteHeader({
           role="presentation"
         >
           <aside
-            className="panel-left bg-white flex flex-col shadow-2xl border-r border-[#EFE6EC]"
+            className="panel-left bg-[#FFFDFB] flex flex-col shadow-2xl border-r border-[#EADAE2]"
             onClick={(e) => e.stopPropagation()}
             aria-label="Menú móvil"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EFE6EC] bg-[#FDF2F7]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#EADAE2] bg-[#FDF2F7]">
               <img
                 src={withBase(base, '/images/logo-hairco-light.webp')}
                 alt="Hair Co."
@@ -276,7 +276,7 @@ export function SiteHeader({
               </a>
             </nav>
 
-            <div className="border-t border-[#EFE6EC] p-5 safe-pb bg-[#FDF2F7]/70 space-y-3">
+            <div className="border-t border-[#EADAE2] p-5 safe-pb bg-[#FDF2F7]/70 space-y-3">
               <a
                 href="https://wa.me/34656554489"
                 target="_blank"

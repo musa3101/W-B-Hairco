@@ -62,11 +62,11 @@ export function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-drawer-title"
-        className="panel-right bg-white flex flex-col shadow-2xl border-l border-[#EFE6EC]"
+        className="panel-right bg-[#FFFDFB] flex flex-col shadow-2xl border-l border-[#EADAE2]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera minimalista estilo Pull&Bear */}
-        <div className="flex items-center justify-between px-5 h-14 border-b border-[#EFE6EC] bg-white shrink-0">
+        <div className="flex items-center justify-between px-5 h-14 border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
           <div className="flex items-baseline gap-2">
             <h2 id="cart-drawer-title" className="font-sans text-sm font-bold tracking-wide text-[#141113]">
               {t.cartTitle}
@@ -88,7 +88,7 @@ export function CartDrawer({
         </div>
 
         {/* Barra fina de envío gratis */}
-        <div className="px-5 py-2.5 bg-[#FAF7F9] border-b border-[#EFE6EC] shrink-0">
+        <div className="px-5 py-2.5 bg-[#F8E2EA] border-b border-[#EADAE2] shrink-0">
           <p className="text-[11px] font-medium text-[#4A4248] mb-1.5 text-center">
             {remaining > 0 ? (
               <>
@@ -100,7 +100,7 @@ export function CartDrawer({
               <span className="font-semibold text-[#5E1168]">{t.cartFreeUnlocked}</span>
             )}
           </p>
-          <div className="h-[2px] w-full bg-[#EFE6EC] overflow-hidden">
+          <div className="h-[2px] w-full bg-[#EADAE2] overflow-hidden">
             <div
               className="h-full bg-[#5E1168] transition-[width] duration-300"
               style={{ width: `${progress}%` }}
@@ -129,7 +129,7 @@ export function CartDrawer({
                   <div className="grid grid-cols-3 gap-x-2.5 gap-y-5 items-start">
                     {suggestions.slice(0, 6).map((prod) => (
                       <div key={prod.id} className="flex flex-col items-center text-center min-w-0">
-                        <div className="aspect-square w-full bg-[#FAF7F9] p-1.5 flex items-center justify-center mb-2 overflow-hidden">
+                        <div className="aspect-square w-full bg-[#F8E2EA] p-1.5 flex items-center justify-center mb-2 overflow-hidden">
                           <img
                             src={withBase(base, prod.mainImage)}
                             alt={prod.name}
@@ -164,10 +164,10 @@ export function CartDrawer({
               </div>
             </div>
           ) : (
-            <div className="px-5 py-2 divide-y divide-[#EFE6EC]">
+            <div className="px-5 py-2 divide-y divide-[#EADAE2]">
               {items.map(({ product, quantity }) => (
                 <div key={product.id} className="py-4 flex gap-3.5">
-                  <div className="h-24 w-20 shrink-0 bg-[#FAF7F9] p-1.5 flex items-center justify-center">
+                  <div className="h-24 w-20 shrink-0 bg-[#F8E2EA] p-1.5 flex items-center justify-center">
                     <img
                       src={withBase(base, product.mainImage)}
                       alt={product.name}
@@ -231,7 +231,7 @@ export function CartDrawer({
 
         {/* Footer limpio sin píldoras */}
         {items.length > 0 && (
-          <div className="border-t border-[#EFE6EC] bg-white px-5 py-4 safe-pb space-y-3 shrink-0">
+          <div className="border-t border-[#EADAE2] bg-[#FFFDFB] px-5 py-4 safe-pb space-y-3 shrink-0">
             <div className="flex items-baseline justify-between">
               <span className="text-xs text-[#4A4248]">{t.cartSubtotal}</span>
               <span className="tabular-price text-xl font-bold text-[#141113]">

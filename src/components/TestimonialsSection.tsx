@@ -41,7 +41,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
     <section
       id="resenas"
       aria-labelledby="resenas-heading"
-      className="reveal scroll-mt-20 py-12 lg:py-20 bg-gradient-to-b from-[#FDF2F7] to-[#FCEBF3] border-y border-[#EFE6EC]"
+      className="reveal scroll-mt-20 py-12 lg:py-20 bg-gradient-to-b from-[#FCEAEF] to-[#FDF2F7] border-y border-[#EADAE2]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
@@ -70,7 +70,7 @@ export function TestimonialsSection({ base }: TestimonialsSectionProps) {
           {REVIEWS.map((review) => (
             <article
               key={review.name}
-              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none bg-white border-t-2 border-[#E91E63]/35 p-5 sm:p-6 flex flex-col justify-between"
+              className="snap-item w-[82vw] max-w-[340px] lg:w-auto lg:max-w-none bg-[#FFFDFB] border-t-2 border-[#E91E63]/35 p-5 sm:p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">

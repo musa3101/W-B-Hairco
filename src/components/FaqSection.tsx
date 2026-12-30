@@ -41,7 +41,7 @@ export function FaqSection({ base }: FaqSectionProps) {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="reveal scroll-mt-20 py-12 lg:py-20 bg-white"
+      className="reveal scroll-mt-20 py-12 lg:py-20 bg-[#FFF9F5]"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
@@ -56,7 +56,7 @@ export function FaqSection({ base }: FaqSectionProps) {
           </p>
         </div>
 
-        <div className="divide-y divide-[#EFE6EC] border-y border-[#EFE6EC]">
+        <div className="divide-y divide-[#EADAE2] border-y border-[#EADAE2]">
           {FAQS.map((item, idx) => (
             <details
               key={item.q}

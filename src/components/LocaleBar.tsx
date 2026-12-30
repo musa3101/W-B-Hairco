@@ -116,10 +116,10 @@ export function LocaleBar() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="locale-dialog-title"
-            className="panel-right bg-white text-[#141113] flex flex-col shadow-2xl border-l border-[#EFE6EC]"
+            className="panel-right bg-[#FFFDFB] text-[#141113] flex flex-col shadow-2xl border-l border-[#EADAE2]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 h-16 border-b border-[#EFE6EC] shrink-0">
+            <div className="flex items-center justify-between px-6 h-16 border-b border-[#EADAE2] shrink-0">
               <h2 id="locale-dialog-title" className="font-sans text-base font-bold text-[#141113]">
                 {t.localeModalTitle}
               </h2>
@@ -138,7 +138,7 @@ export function LocaleBar() {
                 {t.localeModalSub}
               </p>
 
-              <div className="divide-y divide-[#EFE6EC] border-y border-[#EFE6EC]">
+              <div className="divide-y divide-[#EADAE2] border-y border-[#EADAE2]">
                 <button
                   type="button"
                   onClick={() => chooseLang('es')}

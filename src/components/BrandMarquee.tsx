@@ -37,7 +37,7 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       type="button"
       onClick={() => goBrand(item.name)}
       aria-label={item.label || item.name}
-      className="btn-press group shrink-0 w-36 sm:w-44 h-24 sm:h-28 px-2 flex items-center justify-center cursor-pointer"
+      className="btn-press group shrink-0 w-44 sm:w-56 lg:w-60 h-28 sm:h-34 lg:h-38 px-3 flex items-center justify-center cursor-pointer"
     >
       <img
         src={withBase(base, item.logo)}
@@ -52,7 +52,7 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
     <section
       id="marcas"
       aria-labelledby="marcas-heading"
-      className="reveal scroll-mt-20 py-9 sm:py-11 bg-white border-b border-[#EFE6EC]"
+      className="reveal scroll-mt-20 py-9 sm:py-11 bg-[#FFF9F5] border-b border-[#EADAE2]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-end justify-between gap-4">
         <div>
@@ -76,9 +76,9 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
       </div>
 
       <div className="marquee-viewport">
-        <div className={`marquee-track gap-6 sm:gap-8 py-1 ${paused ? 'is-paused' : ''}`}>
+        <div className={`marquee-track gap-8 sm:gap-12 py-1 ${paused ? 'is-paused' : ''}`}>
           {OFFICIAL_BRANDS.map((b) => renderItem(b, 'a'))}
-          <div className="flex gap-6 sm:gap-8" aria-hidden="true">
+          <div className="flex gap-8 sm:gap-12" aria-hidden="true">
             {OFFICIAL_BRANDS.map((b) => renderItem(b, 'b'))}
           </div>
         </div>

@@ -33,7 +33,7 @@ export function ProductCard({
   return (
     <article className="product-card group flex h-full flex-col">
       {/* Foto 1:1 limpia sobre fondo suave sin bordes ni caja exterior */}
-      <div className="relative aspect-square w-full bg-[#FAF7F9] overflow-hidden">
+      <div className="relative aspect-square w-full bg-[#F8E2EA] overflow-hidden">
         {product.isKit && (
           <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5E1168] pointer-events-none">
             {t.cardKit}

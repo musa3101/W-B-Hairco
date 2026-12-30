@@ -210,7 +210,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
       <SiteHeader
         base={base}
         products={products}
@@ -234,7 +234,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
 
         {/* Barra de búsqueda y tabs subrayados minimalistas (cero píldoras, cero cajas) */}
         <div className="mb-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-[#EFE6EC] pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-[#EADAE2] pb-3">
             <div className="relative flex-1">
               <Search className="h-4 w-4 text-[#685E65] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -262,7 +262,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
           </div>
 
           {/* 1 sola fila horizontal de tabs subrayados */}
-          <div className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b border-[#EFE6EC]">
+          <div className="flex items-center gap-5 overflow-x-auto no-scrollbar border-b border-[#EADAE2]">
             <button
               type="button"
               onClick={resetAll}
@@ -350,7 +350,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
 
         {/* Memoria de vistos recientemente */}
         {recentProducts.length > 0 && (
-          <section className="reveal mt-16 pt-10 border-t border-[#EFE6EC]">
+          <section className="reveal mt-16 pt-10 border-t border-[#EADAE2]">
             <h2 className="t-h2 text-[#141113] mb-6">{t.catalogRecentTitle}</h2>
             <div className="snap-track gap-4 -mx-4 px-4 sm:mx-0 sm:px-0">
               {recentProducts.map((product) => (
@@ -384,10 +384,10 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
             role="dialog"
             aria-modal="true"
             aria-labelledby="catalog-filter-title"
-            className="panel-right bg-white flex flex-col shadow-2xl border-l border-[#EFE6EC]"
+            className="panel-right bg-[#FFFDFB] flex flex-col shadow-2xl border-l border-[#EADAE2]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 h-14 border-b border-[#EFE6EC]">
+            <div className="flex items-center justify-between px-6 h-14 border-b border-[#EADAE2]">
               <h2 id="catalog-filter-title" className="font-sans text-sm font-bold tracking-wide text-[#141113]">
                 {t.catalogFilterBtn}
               </h2>
@@ -524,7 +524,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               </div>
             </div>
 
-            <div className="border-t border-[#EFE6EC] p-5 safe-pb flex items-center gap-4">
+            <div className="border-t border-[#EADAE2] p-5 safe-pb flex items-center gap-4">
               <button
                 type="button"
                 onClick={resetAll}

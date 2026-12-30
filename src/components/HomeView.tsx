@@ -131,7 +131,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
       <SiteHeader
         base={base}
         products={products}
@@ -149,7 +149,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
         {/* 3. QUIÉNES SOMOS + PILARES SIN CAJAS + PRODUCTOS ICONO SIN BORDES */}
         <section
           id="quienes-somos"
-          className="reveal scroll-mt-20 py-12 lg:py-20 bg-[#FDF2F7]/55 border-b border-[#EFE6EC]"
+          className="reveal scroll-mt-20 py-12 lg:py-20 bg-[#FDF2F7] border-b border-[#EADAE2]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 lg:mb-10">
@@ -171,7 +171,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
             </div>
 
             {/* Tira editorial limpia de 4 garantías (sin cajas ni bordes) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-[#EFE6EC] mb-10">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-5 border-y border-[#EADAE2] mb-10">
               {t.pillars.map((pillar, idx) => {
                 const { icon: Icon, tone } = PILLAR_ICONS[idx];
                 const isBlue = tone === 'blue';
@@ -203,9 +203,9 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
                   key={product.id}
                   type="button"
                   onClick={() => handleOpenProduct(product)}
-                  className="snap-item btn-press w-[62vw] max-w-[240px] lg:w-auto lg:max-w-none group text-left cursor-pointer flex flex-col"
+                  className="snap-item btn-press w-[70vw] max-w-[260px] lg:w-auto lg:max-w-none group text-left cursor-pointer flex flex-col"
                 >
-                  <div className="aspect-square w-full bg-white p-4 mb-2.5 flex items-center justify-center overflow-hidden">
+                  <div className="aspect-square w-full bg-[#FFFDFB] p-4 mb-2.5 flex items-center justify-center overflow-hidden">
                     <img
                       src={withBase(base, product.mainImage)}
                       alt={product.name}
@@ -229,7 +229,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
         </section>
 
         {/* 4. EXPLORAR POR NECESIDAD (sin cajas ni bordes) */}
-        <section className="reveal py-12 lg:py-20 bg-white border-b border-[#EFE6EC]">
+        <section className="reveal py-12 lg:py-20 bg-[#FCEAEF]/70 border-b border-[#EADAE2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-end justify-between gap-4 mb-7">
               <div>
@@ -252,9 +252,9 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
                   key={need.id}
                   type="button"
                   onClick={() => goCatalogWithNeed(need.id)}
-                  className="snap-item btn-press w-[72vw] max-w-[280px] lg:w-auto lg:max-w-none group flex items-center gap-4 pb-4 border-b border-[#EFE6EC] text-left cursor-pointer hover:border-[#5E1168] transition-colors"
+                  className="snap-item btn-press w-[72vw] max-w-[280px] lg:w-auto lg:max-w-none group flex items-center gap-4 pb-4 border-b border-[#EADAE2] text-left cursor-pointer hover:border-[#5E1168] transition-colors"
                 >
-                  <div className="h-20 w-20 shrink-0 bg-[#FAF7F9] p-2 flex items-center justify-center overflow-hidden">
+                  <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 bg-[#FFFDFB] p-2.5 flex items-center justify-center overflow-hidden">
                     {need.image && (
                       <img
                         src={withBase(base, need.image)}
@@ -279,7 +279,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
         </section>
 
         {/* 5. SELECCIÓN DESTACADA ESTILO MINIMALISTA PULL&BEAR */}
-        <section className="reveal py-12 lg:py-20 bg-white">
+        <section className="reveal py-12 lg:py-20 bg-[#FFF9F5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>

@@ -12,9 +12,13 @@
   --hc-ink: #141113;
   --hc-ink-2: #4A4248;
   --hc-muted: #685E65;
-  --hc-border: #EFE6EC;
+  --hc-vanilla: #FFF9F5;
+  --hc-vanilla-cream: #FFFDFB;
+  --hc-pomelo: #FCEAEF;
+  --hc-pomelo-soft: #F8E2EA;
+  --hc-border: #EADAE2;
   --hc-border-strong: #DECBD7;
-  --hc-surface-soft: #FAF7F9;
+  --hc-surface-soft: #FFFDFB;
 
   /* Bandera Colombia Oficial Brand Brief */
   --col-yellow: #FCD116;
@@ -49,7 +53,7 @@
 }
 
 html {
-  background-color: #FFFFFF;
+  background-color: var(--hc-vanilla);
   color: var(--hc-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -61,7 +65,7 @@ html.is-scroll-locked {
 }
 
 body {
-  background-color: #FFFFFF;
+  background-color: var(--hc-vanilla);
   color: var(--hc-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -143,7 +147,7 @@ body {
 
 /* Hero blush femenino */
 .hero-blush {
-  background: linear-gradient(180deg, #FDF2F7 0%, #FCEBF3 72%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #FDF2F7 0%, #FCEBF3 72%, #FFF9F5 100%);
 }
 
 @media (min-width: 1024px) {
