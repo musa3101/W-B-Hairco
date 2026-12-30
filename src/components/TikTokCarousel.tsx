@@ -71,18 +71,20 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
   const [isMobileDevice, setIsMobileDevice] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const interactingRef = useRef(false);
+  const posRef = useRef(0);
   const resumeTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setIsMobileDevice(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
   }, []);
 
-  // Autoplay continuo en bucle que permite deslizar con el dedo adelante/atrás sin bloquearse
+  // Autoplay continuo en bucle sin tirones (acumulador sub-píxel para iOS Safari)
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el || paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    posRef.current = el.scrollLeft;
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -92,10 +94,11 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
 
       if (!interactingRef.current && el.scrollWidth > el.clientWidth) {
         const half = el.scrollWidth / 2;
-        el.scrollLeft += dt * 0.042;
-        if (el.scrollLeft >= half) {
-          el.scrollLeft -= half;
+        posRef.current += dt * 0.045;
+        if (posRef.current >= half) {
+          posRef.current -= half;
         }
+        el.scrollLeft = posRef.current;
       }
       rafId = requestAnimationFrame(step);
     };
@@ -103,6 +106,35 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [paused]);
+
+  // Si el usuario toca o hace scroll fuera del carrusel, reanuda el autoplay al instante
+  useEffect(() => {
+    const onOutsideTouch = (e: TouchEvent | PointerEvent) => {
+      const el = scrollerRef.current;
+      if (!el || el.contains(e.target as Node)) return;
+      if (interactingRef.current) {
+        window.clearTimeout(resumeTimerRef.current);
+        interactingRef.current = false;
+        posRef.current = el.scrollLeft;
+      }
+    };
+    const onPageScroll = () => {
+      const el = scrollerRef.current;
+      if (!el || !interactingRef.current) return;
+      window.clearTimeout(resumeTimerRef.current);
+      interactingRef.current = false;
+      posRef.current = el.scrollLeft;
+    };
+
+    window.addEventListener('touchstart', onOutsideTouch, { passive: true });
+    window.addEventListener('pointerdown', onOutsideTouch, { passive: true });
+    window.addEventListener('scroll', onPageScroll, { passive: true });
+    return () => {
+      window.removeEventListener('touchstart', onOutsideTouch);
+      window.removeEventListener('pointerdown', onOutsideTouch);
+      window.removeEventListener('scroll', onPageScroll);
+    };
+  }, []);
 
   const handleManualScrollLoop = () => {
     const el = scrollerRef.current;
@@ -114,18 +146,21 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
     } else if (el.scrollLeft <= 1) {
       el.scrollLeft += half;
     }
+    posRef.current = el.scrollLeft;
   };
 
   const pauseInteraction = () => {
     window.clearTimeout(resumeTimerRef.current);
     interactingRef.current = true;
+    if (scrollerRef.current) posRef.current = scrollerRef.current.scrollLeft;
   };
 
   const resumeInteractionLater = () => {
     window.clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = window.setTimeout(() => {
+      if (scrollerRef.current) posRef.current = scrollerRef.current.scrollLeft;
       interactingRef.current = false;
-    }, 1500);
+    }, 1000);
   };
 
   const renderCard = (clip: (typeof TIKTOK_CLIPS)[number], keyPrefix: string, decorative = false) => {
@@ -226,12 +261,14 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         ref={scrollerRef}
         onTouchStart={pauseInteraction}
         onTouchEnd={resumeInteractionLater}
+        onTouchCancel={resumeInteractionLater}
         onPointerDown={pauseInteraction}
         onPointerUp={resumeInteractionLater}
+        onPointerCancel={resumeInteractionLater}
         onMouseEnter={pauseInteraction}
         onMouseLeave={resumeInteractionLater}
         onScroll={handleManualScrollLoop}
-        className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x"
+        className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x will-change-scroll"
       >
         {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
         <div className="flex gap-4 sm:gap-5 shrink-0" aria-hidden="true">

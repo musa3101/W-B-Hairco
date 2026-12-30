@@ -157,9 +157,9 @@ export const TRANSLATIONS = {
     mariaPageQuote:
       '«Cada cabello tiene su propio ritmo; mi trabajo es escucharte y elegir contigo las fórmulas botánicas que de verdad le devuelven la fuerza y el brillo.»',
     mariaPageBio: [
-      'Hair Co. nace como un proyecto en pareja con una idea muy clara: acercar a España las mejores fórmulas capilares botánicas de Colombia, seleccionadas con criterio real y trato cercano desde Palma de Mallorca.',
-      'Como mujer y apasionada del cuidado del cabello, me encargo personalmente de estudiar cada línea —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba—, comprobar texturas y verificar cada lote para que recibas en casa productos 100 % originales.',
-      'Si dudas entre varios tratamientos o no sabes por dónde empezar, escríbeme sin compromiso. Analizamos juntas tu tipo de raíz, puntas, keratina o tinte para armar tu rutina ideal sin gastar de más.',
+      'Al frente de Hair Co. desde Palma de Mallorca, María lidera la tienda con una idea muy clara: acercar a España las mejores fórmulas capilares botánicas de Colombia, seleccionadas con criterio real y trato cercano.',
+      'Apasionada del cuidado del cabello, estudia personalmente cada línea —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba—, prueba las texturas y verifica cada lote para que recibas en casa productos 100 % originales.',
+      'Si dudas entre varios tratamientos o no sabes por dónde empezar, escríbele sin compromiso. Analiza contigo tu tipo de raíz, puntas, keratina o tinte para armar tu rutina ideal sin gastar de más.',
     ],
     mariaPageCtaTitle: '¿Tienes dudas sobre tu cabello o tu rutina?',
     mariaPageCtaSub:
@@ -520,9 +520,9 @@ export const TRANSLATIONS = {
     mariaPageQuote:
       '"Every head of hair has its own rhythm; my job is to listen and choose the botanical formulas that truly restore its strength and shine."',
     mariaPageBio: [
-      'Hair Co. started as a couple-run project with a clear goal: bringing Colombia’s finest botanical hair-care formulas to Spain, curated with real standards and personal care from Palma de Mallorca.',
-      'As a woman passionate about hair care, I personally study every line —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico and Kaba—, test textures, and verify every batch so you receive 100% authentic products.',
-      'If you are unsure which treatment fits best, message me anytime. Together we look at your scalp, ends, keratin or color to build your ideal routine without overspending.',
+      'Leading Hair Co. from Palma de Mallorca, María runs the store with a clear purpose: bringing Colombia’s finest botanical hair-care formulas to Spain, curated with real standards and personal attention.',
+      'Passionate about hair care, she personally studies every line —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico and Kaba—, tests textures, and verifies every batch so you receive 100% authentic products.',
+      'If you are unsure which treatment fits best, message her anytime. Together you will look at your scalp, ends, keratin or color to build your ideal routine without overspending.',
     ],
     mariaPageCtaTitle: 'Questions about your hair or routine?',
     mariaPageCtaSub:
