@@ -104,7 +104,7 @@ export const TRANSLATIONS = {
   es: {
     announcement: 'Envío gratis en Península y Baleares desde 45 € · Entrega urgente 24–72 h',
     navHome: 'Inicio',
-    navCatalog: 'Catálogo (64)',
+    navCatalog: 'Catálogo',
     navBrands: 'Marcas',
     navReviews: 'Reseñas',
     navFaq: 'FAQ',
@@ -140,15 +140,15 @@ export const TRANSLATIONS = {
     brandOther: 'Selección Hair Co.',
 
     aboutEyebrow: 'Quiénes somos',
-    aboutTitle: 'Botánica colombiana auténtica, desde Palma de Mallorca para toda España',
-    aboutBodyPrefix: 'En ',
+    aboutTitle: 'Cuidado capilar colombiano original, con criterio y cercanía',
+    aboutBodyPrefix: '',
     aboutBodySuffix:
-      ' seleccionamos únicamente marcas originales de Colombia —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico y Kaba— formuladas con cebolla, romero, miel, ají y jalea real para fortalecer la raíz, reparar la fibra y devolver el brillo natural.',
+      ' nace en Palma de Mallorca para acercarte las fórmulas botánicas más buscadas de Colombia con total garantía de autenticidad. Cada producto llega con importación directa, lote verificado y asesoramiento real para que encuentres exactamente lo que tu cabello necesita.',
 
     pillars: [
       { title: '100 % Originales', text: 'Importación directa de Colombia con lote y precinto oficial.' },
       { title: 'Envío 24–72 h', text: 'Gratis desde 45 € en Península y Baleares desde Palma.' },
-      { title: 'Pago seguro SSL', text: 'Tarjeta o Apple Pay con total protección al comprador.' },
+      { title: 'Pago seguro', text: 'Tarjeta o Apple Pay con total protección al comprador.' },
       { title: 'Asesoría de María', text: 'Te ayudamos a elegir tu ritual ideal por WhatsApp.' },
     ],
 
@@ -253,7 +253,7 @@ export const TRANSLATIONS = {
 
     featuredEyebrow: 'Selección Hair Co.',
     featuredTitle: 'Los más buscados',
-    featuredViewAll: (n: number) => `Ver los ${n} productos`,
+    featuredViewAll: (_n: number) => 'Ver todo el catálogo',
 
     reviewsEyebrow: 'Experiencias reales',
     reviewsTitle: 'Qué dicen de Hair Co.',
@@ -356,7 +356,7 @@ export const TRANSLATIONS = {
     catalogTitle: 'Catálogo',
     catalogCount: (shown: number, total: number) => `${shown} de ${total} productos`,
     catalogSearchPlaceholder: 'Buscar producto, marca o ingrediente',
-    catalogFilterBtn: 'Filtrar y ordenar',
+    catalogFilterBtn: 'Filtrar',
     catalogCloseFilters: 'Cerrar filtros',
     catalogAll: 'Todos',
     catalogKits: 'Kits y Dúos',
@@ -364,7 +364,7 @@ export const TRANSLATIONS = {
     catalogMemoryNote: 'Tus filtros se conservan al navegar',
     catalogNoResultsTitle: 'No hay coincidencias',
     catalogNoResultsDesc: 'Prueba limpiando los filtros o cambiando el término de búsqueda.',
-    catalogShowAll: (n: number) => `Ver los ${n} productos`,
+    catalogShowAll: (_n: number) => 'Ver todo el catálogo',
     catalogRecentTitle: 'Vistos recientemente',
     catalogSortLabel: 'Ordenar por',
     catalogSortFeatured: 'Destacados',
@@ -406,7 +406,7 @@ export const TRANSLATIONS = {
     sheetAddCta: (price: string) => `Añadir · ${price}`,
 
     checkoutBack: 'Volver al catálogo',
-    checkoutSslBadge: 'Pago Seguro SSL',
+    checkoutSslBadge: '',
     checkoutEmptyTitle: 'Tu bolsa está vacía',
     checkoutEmptyDesc: 'Añade productos desde el catálogo para completar tu compra de forma 100 % segura.',
     checkoutExplore: 'Explorar catálogo',
@@ -428,7 +428,7 @@ export const TRANSLATIONS = {
     checkoutAppleNote: 'Autorización rápida con Apple Pay mediante conexión bancaria cifrada en euros (€).',
     checkoutProcessing: 'Procesando pago seguro...',
     checkoutSubmit: (total: string) => `Confirmar y pagar ${total}`,
-    checkoutFooterSsl: 'Transacción cifrada SSL · Cobro en EUR',
+    checkoutFooterSsl: '',
     checkoutSummary: (n: number) => `Resumen (${n})`,
     checkoutQtyPrefix: 'Cant.:',
     checkoutSubtotal: 'Subtotal',
@@ -490,7 +490,7 @@ export const TRANSLATIONS = {
     footerContact: 'Atención & Pago',
     footerLocation: 'Palma de Mallorca, Baleares · España',
     footerWhatsApp: 'Escribir por WhatsApp',
-    footerSsl: 'Pago cifrado SSL',
+    footerSsl: 'Pago seguro',
     footerLegalAria: 'Enlaces legales',
     footerLegalShipping: 'Envíos y devoluciones',
     footerLegalNotice: 'Aviso legal',
@@ -518,7 +518,7 @@ export const TRANSLATIONS = {
   en: {
     announcement: 'Free shipping in Spain from €45 · Express delivery 24–72 h',
     navHome: 'Home',
-    navCatalog: 'Catalog (64)',
+    navCatalog: 'Catalog',
     navBrands: 'Brands',
     navReviews: 'Reviews',
     navFaq: 'FAQ',
@@ -554,15 +554,15 @@ export const TRANSLATIONS = {
     brandOther: 'Hair Co. Selection',
 
     aboutEyebrow: 'About us',
-    aboutTitle: 'Authentic Colombian botanicals, shipped from Palma de Mallorca across Spain',
-    aboutBodyPrefix: 'At ',
+    aboutTitle: 'Authentic Colombian hair care, curated with real guidance',
+    aboutBodyPrefix: '',
     aboutBodySuffix:
-      ' we curate only original brands from Colombia —Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico and Kaba— formulated with onion, rosemary, honey, chili pepper and royal jelly to strengthen the roots and restore natural shine.',
+      ' was born in Palma de Mallorca to bring Colombia’s most trusted botanical formulas across Spain with guaranteed authenticity. Every product is directly imported, batch-verified, and backed by honest advice so you find exactly what your hair needs.',
 
     pillars: [
       { title: '100% Authentic', text: 'Direct import from Colombia with verified batch and factory seal.' },
       { title: '24–72 h Delivery', text: 'Free from €45 across mainland Spain and Balearic Islands.' },
-      { title: 'Secure SSL Checkout', text: 'Card or Apple Pay with full buyer protection.' },
+      { title: 'Secure payment', text: 'Card or Apple Pay with full buyer protection.' },
       { title: "María's Advice", text: 'Personal guidance to choose your ideal hair routine via WhatsApp.' },
     ],
 
@@ -667,7 +667,7 @@ export const TRANSLATIONS = {
 
     featuredEyebrow: 'Hair Co. Selection',
     featuredTitle: 'Most wanted',
-    featuredViewAll: (n: number) => `View all ${n} products`,
+    featuredViewAll: (_n: number) => 'View full catalog',
 
     reviewsEyebrow: 'Real experiences',
     reviewsTitle: 'What they say about Hair Co.',
@@ -770,7 +770,7 @@ export const TRANSLATIONS = {
     catalogTitle: 'Catalog',
     catalogCount: (shown: number, total: number) => `${shown} of ${total} products`,
     catalogSearchPlaceholder: 'Search product, brand or ingredient',
-    catalogFilterBtn: 'Filter & sort',
+    catalogFilterBtn: 'Filter',
     catalogCloseFilters: 'Close filters',
     catalogAll: 'All',
     catalogKits: 'Kits & Duos',
@@ -778,7 +778,7 @@ export const TRANSLATIONS = {
     catalogMemoryNote: 'Your filters stay saved as you browse',
     catalogNoResultsTitle: 'No matches found',
     catalogNoResultsDesc: 'Try clearing your filters or changing your search term.',
-    catalogShowAll: (n: number) => `View all ${n} products`,
+    catalogShowAll: (_n: number) => 'View full catalog',
     catalogRecentTitle: 'Recently viewed',
     catalogSortLabel: 'Sort by',
     catalogSortFeatured: 'Featured',
@@ -820,7 +820,7 @@ export const TRANSLATIONS = {
     sheetAddCta: (price: string) => `Add · ${price}`,
 
     checkoutBack: 'Back to catalog',
-    checkoutSslBadge: 'SSL Secure Checkout',
+    checkoutSslBadge: '',
     checkoutEmptyTitle: 'Your bag is empty',
     checkoutEmptyDesc: 'Add products from the catalog to complete your purchase 100% securely.',
     checkoutExplore: 'Explore catalog',
@@ -842,7 +842,7 @@ export const TRANSLATIONS = {
     checkoutAppleNote: 'Fast authorization with Apple Pay via encrypted EUR (€) bank connection.',
     checkoutProcessing: 'Processing secure payment...',
     checkoutSubmit: (total: string) => `Confirm and pay ${total}`,
-    checkoutFooterSsl: 'SSL encrypted transaction · Charged in EUR',
+    checkoutFooterSsl: '',
     checkoutSummary: (n: number) => `Summary (${n})`,
     checkoutQtyPrefix: 'Qty:',
     checkoutSubtotal: 'Subtotal',
@@ -904,7 +904,7 @@ export const TRANSLATIONS = {
     footerContact: 'Support & Payment',
     footerLocation: 'Palma de Mallorca, Balearic Islands · Spain',
     footerWhatsApp: 'Chat on WhatsApp',
-    footerSsl: 'SSL encrypted payment',
+    footerSsl: 'Secure payment',
     footerLegalAria: 'Legal links',
     footerLegalShipping: 'Shipping & returns',
     footerLegalNotice: 'Legal notice',
@@ -932,7 +932,7 @@ export const TRANSLATIONS = {
   de: {
     announcement: 'Gratis Versand ab 45 € in Spanien & auf den Balearen · Lieferung in 24–72 Std.',
     navHome: 'Startseite',
-    navCatalog: 'Katalog (64)',
+    navCatalog: 'Katalog',
     navBrands: 'Marken',
     navReviews: 'Bewertungen',
     navFaq: 'FAQ',
@@ -968,15 +968,15 @@ export const TRANSLATIONS = {
     brandOther: 'Hair Co. Auswahl',
 
     aboutEyebrow: 'Über uns',
-    aboutTitle: 'Echte kolumbianische Botanik – direkt aus Palma de Mallorca für ganz Spanien',
-    aboutBodyPrefix: 'Bei ',
+    aboutTitle: 'Authentische kolumbianische Haarpflege mit echter Beratung',
+    aboutBodyPrefix: '',
     aboutBodySuffix:
-      ' führen wir ausschließlich originale Marken aus Kolumbien – Anyeluz, Milagros, Click Hair, Origen Botánico, Ritual Botánico und Kaba – mit Zwiebel, Rosmarin, Honig, Chili und Gelée Royale für starke Wurzeln und gesunden Glanz.',
+      ' entstand in Palma de Mallorca, um die gefragtesten botanischen Formeln Kolumbiens mit garantierter Echtheit nach Spanien zu bringen. Jedes Produkt wird direkt importiert, chargengeprüft und mit persönlicher Beratung begleitet.',
 
     pillars: [
       { title: '100 % Original', text: 'Direktimport aus Kolumbien mit geprüfter Charge und Originalsiegel.' },
       { title: 'Versand 24–72 Std.', text: 'Ab 45 € gratis auf den Balearen und dem spanischen Festland.' },
-      { title: 'Sicher per SSL', text: 'Kartenzahlung oder Apple Pay mit vollem Käuferschutz.' },
+      { title: 'Sichere Zahlung', text: 'Kartenzahlung oder Apple Pay mit vollem Käuferschutz.' },
       { title: 'Beratung von María', text: 'Wir finden deine ideale Pflegeroutine per WhatsApp.' },
     ],
 
@@ -1081,7 +1081,7 @@ export const TRANSLATIONS = {
 
     featuredEyebrow: 'Hair Co. Auswahl',
     featuredTitle: 'Unsere Bestseller',
-    featuredViewAll: (n: number) => `Alle ${n} Produkte`,
+    featuredViewAll: (_n: number) => 'Ganzen Katalog ansehen',
 
     reviewsEyebrow: 'Echte Erfahrungen',
     reviewsTitle: 'Das sagen unsere Kundinnen',
@@ -1184,7 +1184,7 @@ export const TRANSLATIONS = {
     catalogTitle: 'Katalog',
     catalogCount: (shown: number, total: number) => `${shown} von ${total} Produkten`,
     catalogSearchPlaceholder: 'Produkt, Marke oder Wirkstoff suchen',
-    catalogFilterBtn: 'Filtern & sortieren',
+    catalogFilterBtn: 'Filtern',
     catalogCloseFilters: 'Filter schließen',
     catalogAll: 'Alle',
     catalogKits: 'Sets & Duos',
@@ -1192,7 +1192,7 @@ export const TRANSLATIONS = {
     catalogMemoryNote: 'Deine Filter bleiben beim Stöbern gespeichert',
     catalogNoResultsTitle: 'Keine Treffer',
     catalogNoResultsDesc: 'Versuche die Filter zurückzusetzen oder einen anderen Suchbegriff.',
-    catalogShowAll: (n: number) => `Alle ${n} Produkte`,
+    catalogShowAll: (_n: number) => 'Alle Produkte anzeigen',
     catalogRecentTitle: 'Zuletzt angesehen',
     catalogSortLabel: 'Sortieren nach',
     catalogSortFeatured: 'Empfohlen',
@@ -1234,7 +1234,7 @@ export const TRANSLATIONS = {
     sheetAddCta: (price: string) => `Hinzufügen · ${price}`,
 
     checkoutBack: 'Zurück zum Katalog',
-    checkoutSslBadge: 'SSL-sicherer Checkout',
+    checkoutSslBadge: '',
     checkoutEmptyTitle: 'Dein Warenkorb ist leer',
     checkoutEmptyDesc: 'Füge Produkte aus dem Katalog hinzu, um sicher einzukaufen.',
     checkoutExplore: 'Katalog entdecken',
@@ -1256,7 +1256,7 @@ export const TRANSLATIONS = {
     checkoutAppleNote: 'Schnelle Freigabe mit Apple Pay über verschlüsselte EUR (€) Bankverbindung.',
     checkoutProcessing: 'Sichere Zahlung wird verarbeitet...',
     checkoutSubmit: (total: string) => `Jetzt zahlen · ${total}`,
-    checkoutFooterSsl: 'SSL-verschlüsselte Zahlung · Abrechnung in EUR',
+    checkoutFooterSsl: '',
     checkoutSummary: (n: number) => `Übersicht (${n})`,
     checkoutQtyPrefix: 'Menge:',
     checkoutSubtotal: 'Zwischensumme',
@@ -1318,7 +1318,7 @@ export const TRANSLATIONS = {
     footerContact: 'Service & Zahlung',
     footerLocation: 'Palma de Mallorca, Balearen · Spanien',
     footerWhatsApp: 'Per WhatsApp schreiben',
-    footerSsl: 'SSL-verschlüsselte Zahlung',
+    footerSsl: 'Sichere Zahlung',
     footerLegalAria: 'Rechtliche Hinweise',
     footerLegalShipping: 'Versand & Rückgabe',
     footerLegalNotice: 'Impressum',

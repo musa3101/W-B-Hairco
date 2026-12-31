@@ -177,23 +177,16 @@ export function HeroFadeSlider({ base }: HeroFadeSliderProps) {
               </span>
             </h1>
 
-            <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#4A4248] max-w-md mx-auto lg:mx-0">
+            <p className="mt-14 sm:mt-5 lg:mt-4 text-[15px] sm:text-base leading-relaxed text-[#272125] max-w-md mx-auto lg:mx-0">
               {t.heroDesc}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-5">
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start">
               <ShimmerButton
                 href={withBase(base, '/catalogo/')}
                 text={t.heroCta}
                 icon={<ArrowRight className="h-4 w-4" />}
               />
-
-              <a
-                href="#quienes-somos"
-                className="inline-flex items-center min-h-11 px-2 text-sm sm:text-[15px] font-semibold text-[#5E1168] hover:text-[#E91E63] underline underline-offset-4 transition-colors"
-              >
-                {t.heroSecondary}
-              </a>
             </div>
           </div>
         </div>

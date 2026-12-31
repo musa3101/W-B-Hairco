@@ -147,7 +147,7 @@ export function LocaleBar() {
             </div>
 
             <div className="flex-1 px-6 py-6">
-              <p className="text-[13px] sm:text-sm leading-relaxed text-[#685E65] mb-6">
+              <p className="text-[13px] sm:text-sm leading-relaxed text-[#4A4046] mb-6">
                 {t.localeModalSub}
               </p>
 
@@ -161,7 +161,7 @@ export function LocaleBar() {
                     <p className={`text-sm ${lang === 'es' ? 'font-bold text-[#5E1168]' : 'font-medium text-[#141113]'}`}>
                       {t.localeSpain}
                     </p>
-                    <p className="text-xs text-[#685E65] mt-0.5">{t.localeSpainSub}</p>
+                    <p className="text-xs text-[#4A4046] mt-0.5">{t.localeSpainSub}</p>
                   </div>
                   {lang === 'es' && <Check className="h-4 w-4 text-[#5E1168] shrink-0" />}
                 </button>
@@ -175,7 +175,7 @@ export function LocaleBar() {
                     <p className={`text-sm ${lang === 'en' ? 'font-bold text-[#5E1168]' : 'font-medium text-[#141113]'}`}>
                       {t.localeIntl}
                     </p>
-                    <p className="text-xs text-[#685E65] mt-0.5">{t.localeIntlSub}</p>
+                    <p className="text-xs text-[#4A4046] mt-0.5">{t.localeIntlSub}</p>
                   </div>
                   {lang === 'en' && <Check className="h-4 w-4 text-[#5E1168] shrink-0" />}
                 </button>
@@ -189,7 +189,7 @@ export function LocaleBar() {
                     <p className={`text-sm ${lang === 'de' ? 'font-bold text-[#5E1168]' : 'font-medium text-[#141113]'}`}>
                       {t.localeGermany}
                     </p>
-                    <p className="text-xs text-[#685E65] mt-0.5">{t.localeGermanySub}</p>
+                    <p className="text-xs text-[#4A4046] mt-0.5">{t.localeGermanySub}</p>
                   </div>
                   {lang === 'de' && <Check className="h-4 w-4 text-[#5E1168] shrink-0" />}
                 </button>

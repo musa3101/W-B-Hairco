@@ -28,14 +28,6 @@ export function MariaPageView({ base }: MariaPageViewProps) {
 
   return (
     <div className="bg-[#FFF9F5]">
-      {/* Retorno limpio */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <ArrowFillButton
-          href={withBase(base, '/')}
-          btnText={t.mariaPageBack}
-        />
-      </div>
-
       {/* Cabecera editorial Pull&Bear: retrato B&N con logo en color + tipografía limpia */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
@@ -69,7 +61,7 @@ export function MariaPageView({ base }: MariaPageViewProps) {
           <h2 className="t-h2 text-[#141113]">
             {t.mariaPageHeading}
           </h2>
-          <div className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#4A4248]">
+          <div className="space-y-4 text-sm sm:text-base leading-[1.75] text-[#272125]">
             {t.mariaPageBio.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
@@ -89,7 +81,7 @@ export function MariaPageView({ base }: MariaPageViewProps) {
           <h2 className="t-h2 text-[#141113]">
             {t.mariaPageCtaTitle}
           </h2>
-          <p className="text-sm sm:text-base text-[#4A4248] max-w-md mx-auto">
+          <p className="text-sm sm:text-base text-[#272125] max-w-md mx-auto">
             {t.mariaPageCtaSub}
           </p>
 
@@ -132,6 +124,13 @@ export function MariaPageView({ base }: MariaPageViewProps) {
           </div>
         </div>
       </section>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
+        <ArrowFillButton
+          href={withBase(base, '/')}
+          btnText={t.mariaPageBack}
+        />
+      </div>
     </div>
   );
 }

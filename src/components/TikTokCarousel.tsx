@@ -198,7 +198,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           <h3 className="font-semibold text-[#141113] text-xs sm:text-sm leading-snug line-clamp-2">
             {title}
           </h3>
-          <p className="mt-1 text-[11px] font-medium text-[#685E65] flex items-center justify-between gap-2">
+          <p className="mt-1 text-[11px] font-medium text-[#4A4046] flex items-center justify-between gap-2">
             <span className="tabular-price">
               {clip.views} {t.tiktokViewsSuffix}
             </span>
@@ -226,7 +226,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           <h2 id="tiktok-heading" className="t-h2 text-[#141113]">
             {t.tiktokTitle}
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#685E65]">
+          <p className="mt-1.5 text-xs sm:text-sm text-[#4A4046]">
             {t.tiktokSubtitle}
           </p>
         </div>
@@ -236,17 +236,20 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
             href="https://www.tiktok.com/@hair.co38"
             target={isMobileDevice ? undefined : '_blank'}
             rel={isMobileDevice ? undefined : 'noopener noreferrer'}
-            className="text-xs font-semibold text-[#5E1168] hover:text-[#C2185B] underline underline-offset-4 inline-flex items-center gap-1 py-1.5"
+            aria-label="@hair.co38 on TikTok"
+            className="btn-press h-8 px-3 rounded-full bg-[#5E1168] text-white hover:bg-[#E91E63] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
-            <span>{t.tiktokFollowCta}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current shrink-0" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+            </svg>
+            <span>@hair.co38</span>
           </a>
 
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? t.brandsResume : t.brandsPause}
-            className="btn-press text-xs font-semibold text-[#685E65] hover:text-[#5E1168] inline-flex items-center gap-1.5 py-2 px-2.5 cursor-pointer transition-colors"
+            className="btn-press text-xs font-semibold text-[#4A4046] hover:text-[#5E1168] inline-flex items-center gap-1.5 py-2 px-2.5 cursor-pointer transition-colors"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             <span className="hidden sm:inline">{paused ? t.brandsResume : t.brandsPause}</span>

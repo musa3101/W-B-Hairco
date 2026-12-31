@@ -3,7 +3,6 @@ import { ArrowRight, Lock, Minus, Plus, Trash2, X } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { lockBodyScroll, unlockBodyScroll } from '../lib/scrollLock';
 import { formatEUR, withBase, type CartItem, type Product } from '../types/store';
-import { ArrowFillButton } from './ui/arrow-fill-button';
 import { ShimmerButton } from './ui/shimmer-button';
 
 const FREE_SHIPPING_GOAL = 45;
@@ -61,14 +60,9 @@ export function CartDrawer({
       aria-labelledby="cart-drawer-title"
       className="fixed inset-0 z-[70] w-full h-[100dvh] bg-[#FFFDFB] flex flex-col"
     >
-      {/* Cabecera full-screen con botón de volver */}
+      {/* Cabecera full-screen limpia */}
       <header className="border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
         <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <ArrowFillButton
-            onClick={onClose}
-            btnText={t.sheetBack}
-          />
-
           <div className="flex items-baseline gap-2">
             <h2
               id="cart-drawer-title"
@@ -77,7 +71,7 @@ export function CartDrawer({
               {t.cartTitle}
             </h2>
             {totalCount > 0 && (
-              <span className="tabular-price text-xs sm:text-sm text-[#685E65]">
+              <span className="tabular-price text-xs sm:text-sm text-[#4A4046]">
                 ({totalCount})
               </span>
             )}
@@ -97,7 +91,7 @@ export function CartDrawer({
       {/* Barra de envío gratis */}
       <div className="bg-[#F8E2EA] border-b border-[#EADAE2] shrink-0">
         <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3">
-          <p className="text-xs font-medium text-[#4A4248] mb-2 text-center">
+          <p className="text-xs font-medium text-[#272125] mb-2 text-center">
             {remaining > 0 ? (
               <>
                 {t.cartFreeMissing}{' '}
@@ -126,7 +120,7 @@ export function CartDrawer({
                 <p className="font-sans text-lg sm:text-xl font-bold text-[#141113]">
                   {t.cartEmptyTitle}
                 </p>
-                <p className="mt-2 text-xs sm:text-sm text-[#685E65] max-w-sm mx-auto leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-[#4A4046] max-w-sm mx-auto leading-relaxed">
                   {t.cartEmptySub}
                 </p>
                 <div className="mt-6">
@@ -192,7 +186,7 @@ export function CartDrawer({
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#685E65]">
+                        <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.1em] text-[#4A4046]">
                           {product.brand}
                         </p>
                         <h3 className="text-sm sm:text-base font-medium text-[#141113] line-clamp-2 leading-snug mt-0.5">
@@ -203,7 +197,7 @@ export function CartDrawer({
                         type="button"
                         onClick={() => onRemove(product.id)}
                         aria-label={t.cartRemoveItem(product.name)}
-                        className="text-[#685E65] hover:text-[#DC1834] p-1.5 rounded-full hover:bg-[#FDF2F7] cursor-pointer shrink-0"
+                        className="text-[#4A4046] hover:text-[#DC1834] p-1.5 rounded-full hover:bg-[#FDF2F7] cursor-pointer shrink-0"
                       >
                         <Trash2 className="h-4 w-4 stroke-[1.6]" />
                       </button>
@@ -249,7 +243,7 @@ export function CartDrawer({
         <footer className="border-t border-[#EADAE2] bg-[#FFFDFB] safe-pb shrink-0">
           <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-3.5">
             <div className="flex items-baseline justify-between">
-              <span className="text-xs sm:text-sm text-[#4A4248]">{t.cartSubtotal}</span>
+              <span className="text-xs sm:text-sm text-[#272125]">{t.cartSubtotal}</span>
               <span className="tabular-price text-xl sm:text-2xl font-bold text-[#141113]">
                 {formatEUR(subtotal)}
               </span>
@@ -263,7 +257,7 @@ export function CartDrawer({
               className="w-full px-5"
             />
 
-            <div className="flex items-center justify-between text-xs text-[#685E65]">
+            <div className="flex items-center justify-between text-xs text-[#4A4046]">
               <span>{t.cartFreeNote}</span>
               <button
                 type="button"

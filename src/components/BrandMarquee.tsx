@@ -74,7 +74,7 @@ export function BrandMarquee({ base }: BrandMarqueeProps) {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? t.brandsResume : t.brandsPause}
-          className="btn-press text-xs font-semibold text-[#685E65] hover:text-[#5E1168] inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 sm:min-w-0 sm:px-3 cursor-pointer shrink-0 transition-colors"
+          className="btn-press text-xs font-semibold text-[#4A4046] hover:text-[#5E1168] inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 sm:min-w-0 sm:px-3 cursor-pointer shrink-0 transition-colors"
         >
           {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
           <span className="hidden sm:inline">{paused ? t.brandsResume : t.brandsPause}</span>

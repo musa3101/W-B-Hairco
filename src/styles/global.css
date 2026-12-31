@@ -11,8 +11,8 @@
   --hc-ciruela-deep: #430A4B;
   --hc-black: #000000;
   --hc-ink: #141113;
-  --hc-ink-2: #4A4248;
-  --hc-muted: #685E65;
+  --hc-ink-2: #272125;
+  --hc-muted: #4A4046;
   --hc-vanilla: #FFF9F5;
   --hc-vanilla-cream: #FFFDFB;
   --hc-pomelo: #FCEAEF;
@@ -85,8 +85,6 @@ html {
   color: var(--hc-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 html.is-scroll-locked {

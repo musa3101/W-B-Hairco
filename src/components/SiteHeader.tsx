@@ -93,12 +93,7 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="announcement-bar text-white text-xs sm:text-[13px] leading-snug font-medium tracking-wide py-2 px-3 sm:px-4 text-center flex items-center justify-center gap-2">
-        <Truck className="h-3.5 w-3.5 shrink-0 hidden sm:inline" aria-hidden="true" />
-        <span>{t.announcement}</span>
-      </div>
-
-      <header className="sticky top-0 z-40 bg-[#FDF2F7]/94 backdrop-blur-md border-b border-[#EADAE2]">
+      <header className="sticky top-0 z-40 bg-[#F7C6DD]/95 backdrop-blur-md border-b border-[#E8B1CC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[78px] lg:h-[82px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           {/* Izquierda: Botón menú inmersivo (móvil, tablet y ordenador) */}
           <div className="justify-self-start flex items-center min-w-0">
@@ -167,6 +162,13 @@ export function SiteHeader({
           </div>
         </div>
       </header>
+
+      {activePage === 'catalog' && (
+        <div className="announcement-bar text-white text-xs sm:text-[13px] leading-snug font-medium tracking-wide py-2 px-3 sm:px-4 text-center flex items-center justify-center gap-2">
+          <Truck className="h-3.5 w-3.5 shrink-0 hidden sm:inline" aria-hidden="true" />
+          <span>{t.announcement}</span>
+        </div>
+      )}
 
       {/* Menú inmersivo full-screen (móvil, tablet y ordenador) */}
       <ImmersiveFullscreenNav

@@ -65,7 +65,7 @@ export function ProductCard({
 
       {/* Info minimalista: marca -> nombre -> precio izquierda / + derecha */}
       <div className="flex flex-1 flex-col pt-2.5 pb-1">
-        <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-[#685E65] truncate">
+        <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-[#4A4046] truncate">
           {displayBrand}
         </span>
 
@@ -85,7 +85,7 @@ export function ProductCard({
               {formatEUR(product.price)}
             </span>
             {product.onSale && product.regularPrice && product.regularPrice > product.price && (
-              <span className="tabular-price text-xs text-[#685E65] line-through">
+              <span className="tabular-price text-xs text-[#4A4046] line-through">
                 {formatEUR(product.regularPrice)}
               </span>
             )}
