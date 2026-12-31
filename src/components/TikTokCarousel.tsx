@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { withBase } from '../types/store';
 
@@ -166,7 +166,7 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
     resumeTimerRef.current = window.setTimeout(() => {
       if (scrollerRef.current) posRef.current = scrollerRef.current.scrollLeft;
       interactingRef.current = false;
-    }, 1000);
+    }, 1200);
   };
 
   const renderCard = (clip: (typeof TIKTOK_CLIPS)[number], keyPrefix: string, decorative = false) => {
@@ -178,34 +178,29 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
         target={isMobileDevice ? undefined : '_blank'}
         rel={isMobileDevice ? undefined : 'noopener noreferrer'}
         tabIndex={decorative ? -1 : undefined}
-        aria-label={decorative ? undefined : `${title} — ${t.tiktokWatchCta}`}
-        className="btn-press group relative shrink-0 w-56 sm:w-64 h-[340px] sm:h-[368px] rounded-2xl overflow-hidden bg-[#141113] shadow-[0_10px_28px_rgba(20,17,19,0.10)]"
+        aria-label={decorative ? undefined : title}
+        className="btn-press group shrink-0 w-48 sm:w-56 flex flex-col text-left"
       >
-        <video
-          src={withBase(base, clip.preview)}
-          poster={withBase(base, clip.poster)}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
-        />
+        <div className="relative w-full h-[300px] sm:h-[340px] rounded-2xl overflow-hidden bg-[#141113] shadow-[0_10px_28px_rgba(20,17,19,0.10)]">
+          <video
+            src={withBase(base, clip.preview)}
+            poster={withBase(base, clip.poster)}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
 
-        {/* Tarjeta inferior estilo 21st.dev (vídeo siempre a todo color) */}
-        <div className="absolute bottom-2.5 inset-x-2.5 rounded-xl bg-[#FFFDFB]/90 backdrop-blur-md p-2.5 sm:p-3 text-left shadow-sm">
-          <h3 className="font-semibold text-[#141113] text-xs sm:text-sm leading-snug line-clamp-2">
+        <div className="mt-2.5 px-0.5">
+          <h3 className="text-xs sm:text-[13px] font-semibold text-[#141113] leading-snug line-clamp-2 group-hover:text-[#5E1168] transition-colors">
             {title}
           </h3>
-          <p className="mt-1 text-[11px] font-medium text-[#4A4046] flex items-center justify-between gap-2">
-            <span className="tabular-price">
-              {clip.views} {t.tiktokViewsSuffix}
-            </span>
-            <span className="text-[#C2185B] font-semibold inline-flex items-center gap-0.5">
-              <span>{t.tiktokWatchCta}</span>
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </span>
+          <p className="mt-0.5 text-[11px] font-normal text-[#4A4046] tabular-price">
+            {clip.views} {t.tiktokViewsSuffix}
           </p>
         </div>
       </a>
@@ -279,7 +274,12 @@ export function TikTokCarousel({ base }: TikTokCarouselProps) {
           onMouseEnter={pauseInteraction}
           onMouseLeave={resumeInteractionLater}
           onScroll={handleManualScrollLoop}
-          className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 touch-pan-x will-change-scroll"
+          style={{
+            touchAction: 'pan-x pan-y',
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehaviorX: 'contain',
+          }}
+          className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar px-4 sm:px-6 lg:px-8 py-2 will-change-scroll"
         >
           {TIKTOK_CLIPS.map((c) => renderCard(c, 'a', false))}
           <div className="flex gap-5 sm:gap-6 shrink-0" aria-hidden="true">
