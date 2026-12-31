@@ -23,7 +23,7 @@ export function MariaSection({ base }: MariaSectionProps) {
         <h2 id="maria-heading" className="t-h1 text-[#141113]">
           {t.mariaTitle}
         </h2>
-        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#4A4248] max-w-xl mx-auto">
+        <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#272125] max-w-xl mx-auto">
           {t.mariaLead}
         </p>
         <div className="mt-6">

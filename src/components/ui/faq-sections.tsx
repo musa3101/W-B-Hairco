@@ -58,7 +58,7 @@ export function FaqSections({
             <h2 id={`${id}-heading`} className="t-h2 text-[#141113]">
               {title}
             </h2>
-            <p className="mt-2.5 text-[15px] sm:text-base text-[#685E65] leading-relaxed pb-5 border-b border-[#EADAE2]">
+            <p className="mt-2.5 text-[15px] sm:text-base text-[#4A4046] leading-relaxed pb-5 border-b border-[#EADAE2]">
               {subtitle}
             </p>
 
@@ -91,7 +91,7 @@ export function FaqSections({
                           : "opacity-0 max-h-0 -translate-y-2"
                       }`}
                     >
-                      <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-[#4A4248] pr-2 sm:pr-6">
+                      <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-[#272125] pr-2 sm:pr-6">
                         {faq.a}
                       </p>
                       {faq.linkHref && faq.linkLabel && (

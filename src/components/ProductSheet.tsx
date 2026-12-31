@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Minus, Plus, ShoppingBag, Truck, X } from 'lucide-react';
-import { ArrowFillButton } from './ui/arrow-fill-button';
 import { ShimmerButton } from './ui/shimmer-button';
 import { TRANSLATIONS, useLang } from '../lib/i18n';
 import { parseProductDescription } from '../lib/parseProductDescription';
@@ -114,12 +113,7 @@ export function ProductSheet({
       >
         {/* Top bar limpia */}
         <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
-          <ArrowFillButton
-            onClick={onClose}
-            btnText={t.sheetBack}
-          />
-
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#685E65]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#4A4046]">
             {displayBrand}
           </span>
 
@@ -144,7 +138,7 @@ export function ProductSheet({
                 className="max-h-full max-w-full object-contain transition-opacity duration-200"
               />
               {gallery.length > 1 && (
-                <span className="tabular-price absolute bottom-3 right-4 text-[11px] font-semibold text-[#685E65]">
+                <span className="tabular-price absolute bottom-3 right-4 text-[11px] font-semibold text-[#4A4046]">
                   {activeImage + 1} / {gallery.length}
                 </span>
               )}
@@ -183,8 +177,8 @@ export function ProductSheet({
                 {product.name}
               </h1>
 
-              <p className="text-xs text-[#685E65]">
-                <span className="font-semibold text-[#4A4248]">{t.sheetScalpLabel}</span> {scalpText}
+              <p className="text-xs text-[#4A4046]">
+                <span className="font-semibold text-[#272125]">{t.sheetScalpLabel}</span> {scalpText}
               </p>
 
               <div className="pt-1 flex items-baseline gap-3">
@@ -192,14 +186,14 @@ export function ProductSheet({
                   {formatEUR(product.price)}
                 </span>
                 {product.onSale && product.regularPrice && product.regularPrice > product.price && (
-                  <span className="tabular-price text-sm text-[#685E65] line-through">
+                  <span className="tabular-price text-sm text-[#4A4046] line-through">
                     {formatEUR(product.regularPrice)}
                   </span>
                 )}
-                <span className="text-xs text-[#685E65]">{t.sheetVat}</span>
+                <span className="text-xs text-[#4A4046]">{t.sheetVat}</span>
               </div>
 
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A4248]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#272125]">
                 <Truck className="h-3.5 w-3.5 text-[#185AE1] shrink-0" aria-hidden="true" />
                 <span>
                   {product.price * qty >= 45
@@ -228,7 +222,7 @@ export function ProductSheet({
                       className={`btn-press py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                         isActive
                           ? 'border-[#5E1168] text-[#5E1168]'
-                          : 'border-transparent text-[#685E65] hover:text-[#141113]'
+                          : 'border-transparent text-[#4A4046] hover:text-[#141113]'
                       }`}
                     >
                       {tab.label}
@@ -246,7 +240,7 @@ export function ProductSheet({
                       <p>{t.sheetShipping1Desc}</p>
                     )}
                     {parsed.notes.length > 0 && (
-                      <div className="pt-2 border-t border-[#EADAE2] space-y-1 text-xs text-[#685E65]">
+                      <div className="pt-2 border-t border-[#EADAE2] space-y-1 text-xs text-[#4A4046]">
                         {parsed.notes.map((n, i) => (
                           <p key={i}>{n}</p>
                         ))}
@@ -309,7 +303,7 @@ export function ProductSheet({
                     {t.sheetRelatedTitle}
                   </h2>
                 </div>
-                <span className="text-[11px] text-[#685E65]">{t.sheetSwipe}</span>
+                <span className="text-[11px] text-[#4A4046]">{t.sheetSwipe}</span>
               </div>
 
               <div className="snap-track gap-3 -mx-5 px-5 sm:-mx-7 sm:px-7 pb-1">
@@ -331,7 +325,7 @@ export function ProductSheet({
                           className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#685E65] truncate">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#4A4046] truncate">
                         {rel.brand === 'Otras marcas' ? t.brandOther : rel.brand}
                       </p>
                       <h3 className="text-xs font-semibold text-[#141113] line-clamp-2 leading-snug mt-0.5 group-hover:text-[#5E1168]">

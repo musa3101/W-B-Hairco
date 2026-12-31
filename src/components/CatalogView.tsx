@@ -220,32 +220,20 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="mb-4">
-          <ArrowFillButton
-            href={withBase(base, '/')}
-            btnText={t.mariaPageBack}
-          />
-        </div>
-
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-8 sm:pb-12">
         {/* Cabecera limpia de catálogo */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1">
-              {t.catalogEyebrow}
-            </p>
-            <h1 className="t-h1 text-[#141113]">{t.catalogTitle}</h1>
-          </div>
-          <p className="tabular-price text-xs sm:text-sm font-medium text-[#685E65]">
-            {t.catalogCount(filteredProducts.length, products.length)}
+        <div className="mb-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2185B] mb-1">
+            {t.catalogEyebrow}
           </p>
+          <h1 className="t-h1 text-[#141113]">{t.catalogTitle}</h1>
         </div>
 
         {/* Barra de búsqueda y tabs subrayados minimalistas */}
-        <div className="mb-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-[#EADAE2] pb-3">
-            <div className="relative flex-1">
-              <Search className="h-4 w-4 text-[#685E65] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="mb-5 space-y-2.5">
+          <div className="flex items-center gap-2 border-b border-[#EADAE2] pb-2.5">
+            <div className="relative flex-1 min-w-0">
+              <Search className="h-4 w-4 text-[#4A4046] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="catalog-search"
                 ref={searchRef}
@@ -254,16 +242,16 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                 onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
                 placeholder={t.catalogSearchPlaceholder}
                 aria-label={t.navSearchAria}
-                className="w-full h-10 bg-transparent pl-6 pr-2 text-sm text-[#141113] placeholder:text-[#685E65] focus:outline-none"
+                className="w-full h-9 bg-transparent pl-6 pr-2 text-sm text-[#141113] placeholder:text-[#4A4046] focus:outline-none"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setFilterOpen(true)}
-              className="btn-press h-10 px-1 text-xs sm:text-sm font-semibold text-[#141113] hover:text-[#5E1168] inline-flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-auto"
+              className="btn-press h-8 px-2.5 rounded-full border border-[#DECBD7] bg-[#FDF2F7] text-xs font-semibold text-[#5E1168] hover:border-[#5E1168] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
-              <SlidersHorizontal className="h-4 w-4 stroke-[1.7]" />
+              <SlidersHorizontal className="h-3.5 w-3.5 stroke-[1.8]" />
               <span>
                 {t.catalogFilterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
               </span>
@@ -278,7 +266,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               className={`btn-press shrink-0 py-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 activeFilterCount === 0 && !filters.query
                   ? 'border-[#5E1168] text-[#5E1168] font-bold'
-                  : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
+                  : 'border-transparent text-[#4A4046] hover:text-[#141113] font-medium'
               }`}
             >
               {t.catalogAll}
@@ -289,7 +277,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               className={`btn-press shrink-0 py-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 filters.onlyKits
                   ? 'border-[#C2185B] text-[#C2185B] font-bold'
-                  : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
+                  : 'border-transparent text-[#4A4046] hover:text-[#141113] font-medium'
               }`}
             >
               {t.catalogKits}
@@ -304,7 +292,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                 className={`btn-press shrink-0 py-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                   filters.need === n.id
                     ? 'border-[#5E1168] text-[#5E1168] font-bold'
-                    : 'border-transparent text-[#685E65] hover:text-[#141113] font-medium'
+                    : 'border-transparent text-[#4A4046] hover:text-[#141113] font-medium'
                 }`}
               >
                 {t.needsMap[n.id]?.shortLabel || n.shortLabel}
@@ -313,8 +301,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
           </div>
 
           {(activeFilterCount > 0 || filters.query.trim() !== '') && (
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[#685E65]">{t.catalogMemoryNote}</span>
+            <div className="flex justify-end text-xs">
               <button
                 type="button"
                 onClick={resetAll}
@@ -330,7 +317,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
         {filteredProducts.length === 0 ? (
           <div className="py-16 px-4 text-center">
             <h2 className="t-h2 text-[#141113]">{t.catalogNoResultsTitle}</h2>
-            <p className="mt-2 text-sm text-[#685E65]">
+            <p className="mt-2 text-sm text-[#4A4046]">
               {t.catalogNoResultsDesc}
             </p>
             <ShimmerButton
@@ -377,6 +364,13 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
             </div>
           </section>
         )}
+
+        <div className="mt-12 pt-8 border-t border-[#EADAE2] flex justify-center">
+          <ArrowFillButton
+            href={withBase(base, '/')}
+            btnText={t.mariaPageBack}
+          />
+        </div>
       </main>
 
       <div className="colombia-divider" aria-hidden="true" />
@@ -446,7 +440,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                     className={`btn-press text-xs py-1 border-b cursor-pointer transition-colors ${
                       filters.brand === 'ALL'
                         ? 'border-[#5E1168] text-[#5E1168] font-bold'
-                        : 'border-transparent text-[#4A4248] hover:text-[#141113]'
+                        : 'border-transparent text-[#272125] hover:text-[#141113]'
                     }`}
                   >
                     {t.catalogAllFemale}
@@ -464,7 +458,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                       className={`btn-press text-xs py-1 border-b cursor-pointer transition-colors ${
                         filters.brand === b.name
                           ? 'border-[#5E1168] text-[#5E1168] font-bold'
-                          : 'border-transparent text-[#4A4248] hover:text-[#141113]'
+                          : 'border-transparent text-[#272125] hover:text-[#141113]'
                       }`}
                     >
                       {b.name === 'Otras marcas' ? t.brandOther : b.name} ({b.count})
@@ -485,7 +479,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                     className={`btn-press text-xs py-1 border-b cursor-pointer transition-colors ${
                       filters.need === 'ALL'
                         ? 'border-[#C2185B] text-[#C2185B] font-bold'
-                        : 'border-transparent text-[#4A4248] hover:text-[#141113]'
+                        : 'border-transparent text-[#272125] hover:text-[#141113]'
                     }`}
                   >
                     {t.catalogAllFemale}
@@ -503,7 +497,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
                       className={`btn-press text-xs py-1 border-b cursor-pointer transition-colors ${
                         filters.need === n.id
                           ? 'border-[#C2185B] text-[#C2185B] font-bold'
-                          : 'border-transparent text-[#4A4248] hover:text-[#141113]'
+                          : 'border-transparent text-[#272125] hover:text-[#141113]'
                       }`}
                     >
                       {t.needsMap[n.id]?.shortLabel || n.shortLabel} ({n.count})
@@ -537,7 +531,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
               <button
                 type="button"
                 onClick={resetAll}
-                className="text-xs font-semibold text-[#685E65] hover:text-[#141113] underline underline-offset-4 cursor-pointer"
+                className="text-xs font-semibold text-[#4A4046] hover:text-[#141113] underline underline-offset-4 cursor-pointer"
               >
                 {t.catalogClear}
               </button>

@@ -5,8 +5,10 @@ import {
   Download,
   Loader2,
   Lock,
-  ShieldCheck,
+  Minus,
+  Plus,
   ShoppingBag,
+  Trash2,
 } from 'lucide-react';
 import { ArrowFillButton } from './ui/arrow-fill-button';
 import { ShimmerButton } from './ui/shimmer-button';
@@ -191,25 +193,17 @@ export default function SquareCheckoutView({
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
       {/* Header minimalista de Pasarela Segura */}
-      <header className="bg-[#FDF2F7]/95 backdrop-blur-md border-b border-[#EADAE2]">
+      <header className="bg-[#F7C6DD]/95 backdrop-blur-md border-b border-[#E8B1CC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <ArrowFillButton
-            href={withBase(base, '/catalogo/')}
-            btnText={t.checkoutBack}
-          />
-
-          <a href={withBase(base, '/')} aria-label={t.navHomeAria}>
+          <a href={withBase(base, '/')} aria-label={t.navHomeAria} className="inline-flex items-center">
             <img
-              src={withBase(base, '/images/logo-hairco-light.webp')}
+              src={withBase(base, '/images/header-logo-claro.webp')}
               alt="Hair Co."
-              className="h-11 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
           </a>
 
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141113]">
-            <Lock className="h-3.5 w-3.5 text-[#185AE1]" />
-            <span className="hidden sm:inline">{t.checkoutSslBadge}</span>
-          </div>
+          <Lock className="h-4 w-4 text-[#5E1168]" aria-hidden="true" />
         </div>
       </header>
       <div className="colombia-divider" aria-hidden="true" />
@@ -228,10 +222,10 @@ export default function SquareCheckoutView({
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#141113] mt-1.5 leading-snug">
                 {t.thanksTitle(firstName)}
               </h1>
-              <p className="mt-2 text-xs sm:text-sm text-[#4A4248]">
-                <strong className="text-[#5E1168]">#{receipt.orderId}</strong> · {receipt.createdAt}
+              <p className="mt-2 text-xs sm:text-sm text-[#272125]">
+                {receipt.createdAt}
               </p>
-              <p className="mt-1 text-xs text-[#685E65]">
+              <p className="mt-1 text-xs text-[#4A4046]">
                 {t.thanksEmailSent} <strong>{receipt.email}</strong>
               </p>
 
@@ -244,10 +238,10 @@ export default function SquareCheckoutView({
                   <div className="text-[11px] leading-tight text-center font-bold text-[#5E1168]">
                     {t.thanksStep1}
                   </div>
-                  <div className="text-[11px] leading-tight text-center font-semibold text-[#4A4248]">
+                  <div className="text-[11px] leading-tight text-center font-semibold text-[#272125]">
                     {t.thanksStep2}
                   </div>
-                  <div className="text-[11px] leading-tight text-center text-[#685E65]">
+                  <div className="text-[11px] leading-tight text-center text-[#4A4046]">
                     {t.thanksStep3Prefix}<span className="whitespace-nowrap">{t.thanksStep3Time}</span>
                   </div>
                 </div>
@@ -277,7 +271,7 @@ export default function SquareCheckoutView({
                           <p className="text-xs sm:text-sm font-semibold text-[#141113] line-clamp-2">
                             {item.name}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-[#685E65]">
+                          <p className="mt-0.5 text-[11px] text-[#4A4046]">
                             {displayBrand} · {t.checkoutQtyPrefix} {item.quantity}
                           </p>
                         </div>
@@ -293,7 +287,7 @@ export default function SquareCheckoutView({
               {/* Resumen 2 columnas responsive */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs sm:text-sm">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4A4046]">
                     {t.thanksAddressLabel}
                   </p>
                   <p className="mt-0.5 font-medium text-[#141113] leading-snug">
@@ -301,23 +295,23 @@ export default function SquareCheckoutView({
                   </p>
                 </div>
                 <div className="sm:text-right">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4A4046]">
                     {t.thanksPaymentLabel}
                   </p>
                   <p className="mt-0.5 font-semibold text-[#141113]">{receipt.cardLast4}</p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#685E65]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4A4046]">
                     {t.thanksOrderNumLabel}
                   </p>
                   <p className="mt-0.5 font-semibold text-[#5E1168]">#{receipt.orderId}</p>
                 </div>
                 <div className="sm:text-right space-y-1">
-                  <div className="flex sm:justify-end justify-between gap-4 text-[#4A4248]">
+                  <div className="flex sm:justify-end justify-between gap-4 text-[#272125]">
                     <span>{t.checkoutSubtotal}</span>
                     <span className="tabular-price">{formatEUR(receipt.subtotal)}</span>
                   </div>
-                  <div className="flex sm:justify-end justify-between gap-4 text-[#4A4248]">
+                  <div className="flex sm:justify-end justify-between gap-4 text-[#272125]">
                     <span>{t.checkoutShipping}</span>
                     <span className="tabular-price font-semibold text-[#5E1168]">
                       {receipt.shipping === 0 ? t.checkoutFree : formatEUR(receipt.shipping)}
@@ -369,14 +363,11 @@ export default function SquareCheckoutView({
                 )}
               </div>
 
-              {/* Nota personal de María + referencia técnica discreta */}
-              <div className="pt-4 border-t border-[#EADAE2] space-y-2 text-xs text-[#4A4248]">
+              {/* Nota personal de María */}
+              <div className="pt-4 border-t border-[#EADAE2] text-xs text-[#272125]">
                 <p className="leading-relaxed">
                   «{t.thanksMariaNote}» —{' '}
                   <strong className="text-[#5E1168]">María</strong>
-                </p>
-                <p className="font-mono text-[10px] text-[#685E65]">
-                  Ref. {receipt.squareTransactionId}
                 </p>
               </div>
             </div>
@@ -390,7 +381,7 @@ export default function SquareCheckoutView({
                   alt="Hair Co."
                   className="h-11 w-auto object-contain"
                 />
-                <div className="text-xs text-[#685E65]">
+                <div className="text-xs text-[#4A4046]">
                   <p className="font-bold text-[#141113]">Hair Co. · Palma de Mallorca</p>
                   <p>info@hairco.net · +34 656 554 489</p>
                 </div>
@@ -409,7 +400,7 @@ export default function SquareCheckoutView({
           <section className="max-w-lg mx-auto rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-8 sm:p-12 text-center">
             <ShoppingBag className="h-10 w-10 text-[#DECBD7] mx-auto mb-4 stroke-[1.5]" />
             <h1 className="t-h2 text-[#141113]">{t.checkoutEmptyTitle}</h1>
-            <p className="mt-2 text-sm text-[#685E65]">
+            <p className="mt-2 text-sm text-[#4A4046]">
               {t.checkoutEmptyDesc}
             </p>
             <ShimmerButton
@@ -520,7 +511,7 @@ export default function SquareCheckoutView({
                     className={`btn-press h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
                       draft.paymentMethod === 'card'
                         ? 'border-[#5E1168] bg-[#FDF2F7] text-[#5E1168]'
-                        : 'border-[#EADAE2] text-[#4A4248]'
+                        : 'border-[#EADAE2] text-[#272125]'
                     }`}
                   >
                     <CreditCard className="h-4 w-4" />
@@ -532,7 +523,7 @@ export default function SquareCheckoutView({
                     className={`btn-press h-12 rounded-xl border-2 px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
                       draft.paymentMethod === 'applepay'
                         ? 'border-[#141113] bg-[#141113] text-white'
-                        : 'border-[#EADAE2] text-[#4A4248]'
+                        : 'border-[#EADAE2] text-[#272125]'
                     }`}
                   >
                     <span>Apple Pay</span>
@@ -572,7 +563,7 @@ export default function SquareCheckoutView({
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-[#FFF9F5] border border-[#EADAE2] p-4 text-xs text-[#4A4248]">
+                  <div className="rounded-2xl bg-[#FFF9F5] border border-[#EADAE2] p-4 text-xs text-[#272125]">
                     {t.checkoutAppleNote}
                   </div>
                 )}
@@ -596,12 +587,7 @@ export default function SquareCheckoutView({
                 className="w-full min-h-12 font-bold tabular-price"
               />
 
-              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#685E65]">
-                <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#185AE1]" />
-                  {t.checkoutFooterSsl}
-                </span>
-                <span>·</span>
+              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-[#4A4046]">
                 <a href={withBase(base, '/envios-y-devoluciones/')} className="underline hover:text-[#5E1168] py-1">
                   {t.footerLegalShipping}
                 </a>
@@ -620,7 +606,7 @@ export default function SquareCheckoutView({
 
               <div className="divide-y divide-[#EADAE2] max-h-[360px] overflow-y-auto pr-1">
                 {cart.map(({ product, quantity }) => (
-                  <div key={product.id} className="py-3 flex items-center gap-3">
+                  <div key={product.id} className="py-3 flex items-start gap-3">
                     <div className="h-14 w-14 shrink-0 rounded-xl bg-[#F8E2EA]/60 border border-[#EADAE2] p-1 flex items-center justify-center">
                       <img
                         src={withBase(base, product.mainImage)}
@@ -629,36 +615,60 @@ export default function SquareCheckoutView({
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-[#141113] line-clamp-2">
-                        {product.name}
-                      </p>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-[#70666D]">
-                        <span>{t.checkoutQtyPrefix} {quantity}</span>
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-xs font-semibold text-[#141113] line-clamp-2">
+                          {product.name}
+                        </p>
                         <button
                           type="button"
-                          onClick={() =>
-                            setCart(setItemQtyInCart(products, product.id, quantity + 1))
-                          }
-                          aria-label={t.cardAddOne(product.name)}
-                          className="btn-press min-h-8 min-w-8 px-2 inline-flex items-center justify-center underline hover:text-[#5E1168] cursor-pointer"
+                          onClick={() => setCart(setItemQtyInCart(products, product.id, 0))}
+                          aria-label={t.cartRemoveItem(product.name)}
+                          className="text-[#4A4046] hover:text-[#DC1834] p-1 -mt-0.5 rounded-full hover:bg-[#FDF2F7] cursor-pointer shrink-0"
                         >
-                          +1
+                          <Trash2 className="h-3.5 w-3.5 stroke-[1.6]" />
                         </button>
                       </div>
+                      <div className="mt-2 flex items-center justify-between gap-2">
+                        <div className="inline-flex items-center gap-1 rounded-full border border-[#EADAE2] px-1 py-0.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCart(setItemQtyInCart(products, product.id, quantity - 1))
+                            }
+                            aria-label={t.cardRemoveOne(product.name)}
+                            className="btn-press h-7 w-7 inline-flex items-center justify-center rounded-full text-[#141113] hover:text-[#5E1168] cursor-pointer"
+                          >
+                            <Minus className="h-3 w-3" />
+                          </button>
+                          <span className="tabular-price min-w-[20px] text-center text-xs font-semibold text-[#141113]">
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCart(setItemQtyInCart(products, product.id, quantity + 1))
+                            }
+                            aria-label={t.cardAddOne(product.name)}
+                            className="btn-press h-7 w-7 inline-flex items-center justify-center rounded-full text-[#141113] hover:text-[#5E1168] cursor-pointer"
+                          >
+                            <Plus className="h-3 w-3" />
+                          </button>
+                        </div>
+                        <span className="tabular-price text-sm font-bold text-[#141113] shrink-0">
+                          {formatEUR(product.price * quantity)}
+                        </span>
+                      </div>
                     </div>
-                    <span className="tabular-price text-sm font-bold text-[#141113]">
-                      {formatEUR(product.price * quantity)}
-                    </span>
                   </div>
                 ))}
               </div>
 
               <div className="pt-4 border-t border-[#EADAE2] space-y-2 text-sm">
-                <div className="flex justify-between text-[#4A4248]">
+                <div className="flex justify-between text-[#272125]">
                   <span>{t.checkoutSubtotal}</span>
                   <span className="tabular-price font-medium">{formatEUR(subtotal)}</span>
                 </div>
-                <div className="flex justify-between text-[#4A4248]">
+                <div className="flex justify-between text-[#272125]">
                   <span>{t.checkoutShipping}</span>
                   <span className="tabular-price font-semibold text-[#5E1168]">
                     {shipping === 0 ? t.checkoutFree : formatEUR(shipping)}
@@ -672,6 +682,13 @@ export default function SquareCheckoutView({
                 </div>
               </div>
             </aside>
+
+            <div className="lg:col-span-12 mt-2 pt-6 border-t border-[#EADAE2] flex justify-center">
+              <ArrowFillButton
+                href={withBase(base, '/catalogo/')}
+                btnText={t.checkoutBack}
+              />
+            </div>
           </div>
         )}
       </main>

@@ -143,7 +143,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
             <h2 className="t-h2 text-[#141113]">
               {t.aboutTitle}
             </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#4A4248]">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#272125]">
               {t.aboutBodyPrefix}
               <strong>Hair Co.</strong>
               {t.aboutBodySuffix}
@@ -307,7 +307,7 @@ export default function HomeView({ products: initialProducts, taxonomy, base }: 
                       <h3 className="text-sm sm:text-base font-semibold text-[#141113] group-hover:text-[#5E1168] transition-colors">
                         {needLabel}
                       </h3>
-                      <p className="text-xs text-[#685E65] line-clamp-2 mt-1">
+                      <p className="text-xs text-[#4A4046] line-clamp-2 mt-1">
                         {needDesc}
                       </p>
                     </div>

@@ -186,7 +186,7 @@ export function BookingView({ base }: BookingViewProps) {
               className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-6 text-center pointer-events-none"
             >
               <div className="h-8 w-8 rounded-full border-2 border-[#EADAE2] border-t-[#5E1168] animate-spin" />
-              <p className="text-xs font-medium text-[#685E65]">{t.bookingTitle}…</p>
+              <p className="text-xs font-medium text-[#4A4046]">{t.bookingTitle}…</p>
             </div>
           )}
           <div
