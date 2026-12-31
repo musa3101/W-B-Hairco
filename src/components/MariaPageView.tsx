@@ -103,12 +103,12 @@ export function MariaPageView({ base }: MariaPageViewProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.mariaWhatsappAria}
-              className="btn-press h-12 w-12 shrink-0 rounded-md border border-[#DECBD7] bg-[#FFFDFB] hover:border-[#25D366] inline-flex items-center justify-center transition-colors"
+              className="btn-press min-h-12 px-6 rounded-full border border-[#25D366]/40 bg-[#FFFDFB] hover:border-[#25D366] hover:bg-[#F2FBF5] text-sm font-semibold text-[#141113] inline-flex items-center justify-center gap-2.5 shadow-[0_2px_10px_rgba(37,211,102,0.10)] transition-colors"
             >
               {/* Logo oficial de WhatsApp */}
               <svg
                 viewBox="0 0 32 32"
-                className="h-6 w-6"
+                className="h-5 w-5 shrink-0"
                 aria-hidden="true"
               >
                 <path
@@ -120,12 +120,13 @@ export function MariaPageView({ base }: MariaPageViewProps) {
                   d="M23.71 21.39c-.324.91-1.883 1.737-2.615 1.848-.67.1-1.518.142-2.45-.154-.565-.18-1.29-.42-2.22-.822-3.904-1.686-6.454-5.616-6.649-5.876-.195-.26-1.588-2.113-1.588-4.031 0-1.918 1.006-2.86 1.363-3.25.357-.39.779-.487 1.039-.487.26 0 .52.002.747.014.24.012.561-.091.877.669.324.78 1.104 2.697 1.201 2.892.097.195.162.422.032.682-.13.26-.195.422-.39.65-.195.227-.41.507-.585.681-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.169 2.701 1.49 1.329 2.747 1.741 3.137 1.936.39.195.617.162.844-.098.227-.26.974-1.136 1.234-1.526.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.663 1.267.39.195.649.292.746.455.098.162.098.942-.226 1.852Z"
                 />
               </svg>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 border-t border-[#EADAE2]/70 flex justify-center">
         <ArrowFillButton
           href={withBase(base, '/')}
           btnText={t.mariaPageBack}
