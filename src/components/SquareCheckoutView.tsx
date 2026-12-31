@@ -191,9 +191,9 @@ export default function SquareCheckoutView({
   const firstName = receipt?.customerName?.trim().split(/\s+/)[0] || '';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#FCE6F0] via-[#FDF2F7] to-[#FFF9F5]">
       {/* Header minimalista de Pasarela Segura */}
-      <header className="bg-[#F7C6DD] border-b border-[#E8B1CC] pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-40 bg-[#F7C6DD] border-b border-[#E8B1CC] pt-[env(safe-area-inset-top)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <a href={withBase(base, '/')} aria-label={t.navHomeAria} className="inline-flex items-center">
             <img
@@ -397,7 +397,7 @@ export default function SquareCheckoutView({
             </div>
           </section>
         ) : cart.length === 0 ? (
-          <section className="max-w-lg mx-auto rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-8 sm:p-12 text-center">
+          <section className="max-w-lg mx-auto rounded-2xl bg-white border border-[#EBCDE0] shadow-[0_14px_38px_rgba(94,17,104,0.08)] p-8 sm:p-12 text-center">
             <ShoppingBag className="h-10 w-10 text-[#DECBD7] mx-auto mb-4 stroke-[1.5]" />
             <h1 className="t-h2 text-[#141113]">{t.checkoutEmptyTitle}</h1>
             <p className="mt-2 text-sm text-[#4A4046]">
@@ -414,7 +414,7 @@ export default function SquareCheckoutView({
             {/* Formulario envío + Pago */}
             <form
               onSubmit={handleSubmit}
-              className="lg:col-span-7 rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-5 sm:p-8 space-y-6"
+              className="lg:col-span-7 rounded-2xl bg-white border border-[#EBCDE0] shadow-[0_14px_38px_rgba(94,17,104,0.08)] p-5 sm:p-8 space-y-6"
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2185B]">
@@ -436,7 +436,7 @@ export default function SquareCheckoutView({
                     placeholder={t.checkoutNamePh}
                     value={draft.fullName}
                     onChange={(e) => updateDraft({ fullName: e.target.value })}
-                    className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                   />
                   <input
                     type="email"
@@ -445,7 +445,7 @@ export default function SquareCheckoutView({
                     placeholder={t.checkoutEmailPh}
                     value={draft.email}
                     onChange={(e) => updateDraft({ email: e.target.value })}
-                    className="h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                   />
                 </div>
                 <input
@@ -455,7 +455,7 @@ export default function SquareCheckoutView({
                   placeholder={t.checkoutAddressPh}
                   value={draft.address}
                   onChange={(e) => updateDraft({ address: e.target.value })}
-                  className="w-full h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                  className="w-full h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                 />
                 <div className="grid grid-cols-3 gap-3">
                   <input
@@ -465,7 +465,7 @@ export default function SquareCheckoutView({
                     placeholder={t.checkoutZipPh}
                     value={draft.postalCode}
                     onChange={(e) => updateDraft({ postalCode: e.target.value })}
-                    className="col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-1 h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                   />
                   <input
                     type="text"
@@ -474,7 +474,7 @@ export default function SquareCheckoutView({
                     placeholder={t.checkoutCityPh}
                     value={draft.city}
                     onChange={(e) => updateDraft({ city: e.target.value })}
-                    className="col-span-2 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-2 sm:col-span-1 h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                   />
                   <input
                     type="text"
@@ -482,7 +482,7 @@ export default function SquareCheckoutView({
                     placeholder={t.checkoutProvincePh}
                     value={draft.province}
                     onChange={(e) => updateDraft({ province: e.target.value })}
-                    className="col-span-3 sm:col-span-1 h-11 rounded-xl border border-[#DECBD7] px-3.5 text-sm focus:outline-none focus:border-[#5E1168]"
+                    className="col-span-3 sm:col-span-1 h-11 rounded-xl bg-[#FDF7FA] border border-[#E4C8D8] px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] focus:outline-none focus:bg-white focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                   />
                 </div>
               </div>
@@ -531,7 +531,7 @@ export default function SquareCheckoutView({
                 </div>
 
                 {draft.paymentMethod === 'card' ? (
-                  <div className="space-y-3 rounded-2xl bg-[#FFF9F5] border border-[#EADAE2] p-4">
+                  <div className="space-y-3 rounded-2xl bg-[#FDF2F7] border border-[#E8C5D8] p-4">
                     <input
                       type="text"
                       inputMode="numeric"
@@ -539,7 +539,7 @@ export default function SquareCheckoutView({
                       placeholder={t.checkoutCardPh}
                       value={cardNumber}
                       onChange={(e) => setCardNumber(formatCardInput(e.target.value))}
-                      className="w-full h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
+                      className="w-full h-11 rounded-xl border border-[#E4C8D8] bg-white px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] tabular-price focus:outline-none focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                     />
                     <div className="grid grid-cols-2 gap-3">
                       <input
@@ -549,7 +549,7 @@ export default function SquareCheckoutView({
                         placeholder={t.checkoutExpPh}
                         value={cardExpiry}
                         onChange={(e) => setCardExpiry(formatExpiryInput(e.target.value))}
-                        className="h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
+                        className="h-11 rounded-xl border border-[#E4C8D8] bg-white px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] tabular-price focus:outline-none focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                       />
                       <input
                         type="text"
@@ -558,12 +558,12 @@ export default function SquareCheckoutView({
                         placeholder={t.checkoutCvcPh}
                         value={cardCvc}
                         onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                        className="h-11 rounded-xl border border-[#EADAE2] bg-[#FFFDFB] px-3.5 text-sm tabular-price focus:outline-none focus:border-[#5E1168]"
+                        className="h-11 rounded-xl border border-[#E4C8D8] bg-white px-3.5 text-sm text-[#141113] placeholder:text-[#685A62] tabular-price focus:outline-none focus:border-[#5E1168] focus:ring-2 focus:ring-[#5E1168]/10 transition-colors"
                       />
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-[#FFF9F5] border border-[#EADAE2] p-4 text-xs text-[#272125]">
+                  <div className="rounded-2xl bg-[#FDF2F7] border border-[#E8C5D8] p-4 text-xs text-[#272125]">
                     {t.checkoutAppleNote}
                   </div>
                 )}
@@ -599,7 +599,7 @@ export default function SquareCheckoutView({
             </form>
 
             {/* Resumen del pedido */}
-            <aside className="lg:col-span-5 rounded-2xl bg-[#FFFDFB] border border-[#EADAE2] p-5 sm:p-7 space-y-5">
+            <aside className="lg:col-span-5 rounded-2xl bg-white border border-[#EBCDE0] shadow-[0_14px_38px_rgba(94,17,104,0.08)] p-5 sm:p-7 space-y-5">
               <h2 className="font-display text-2xl font-bold text-[#141113]">
                 {t.checkoutSummary(cart.reduce((s, i) => s + i.quantity, 0))}
               </h2>

@@ -60,18 +60,31 @@ export function CartDrawer({
       aria-labelledby="cart-drawer-title"
       className="fixed inset-0 z-[70] w-full h-[100dvh] bg-[#FFFDFB] flex flex-col"
     >
-      {/* Cabecera full-screen limpia */}
-      <header className="border-b border-[#EADAE2] bg-[#FFFDFB] shrink-0">
-        <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-baseline gap-2">
+      {/* Cabecera full-screen rosa con logo Hair Co. */}
+      <header className="bg-[#F7C6DD] border-b border-[#E8B1CC] pt-[env(safe-area-inset-top)] shrink-0">
+        <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <a
+            href={withBase(base, '/')}
+            onClick={onClose}
+            aria-label={t.navHomeAria}
+            className="justify-self-start inline-flex items-center shrink-0"
+          >
+            <img
+              src={withBase(base, '/images/header-logo-claro.webp')}
+              alt="Hair Co."
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
+          </a>
+
+          <div className="justify-self-center flex items-baseline gap-1.5">
             <h2
               id="cart-drawer-title"
-              className="font-sans text-sm sm:text-base font-bold tracking-wide text-[#141113]"
+              className="font-sans text-sm sm:text-base font-bold tracking-wide text-[#5E1168]"
             >
               {t.cartTitle}
             </h2>
             {totalCount > 0 && (
-              <span className="tabular-price text-xs sm:text-sm text-[#4A4046]">
+              <span className="tabular-price text-xs sm:text-sm font-semibold text-[#C2185B]">
                 ({totalCount})
               </span>
             )}
@@ -81,9 +94,9 @@ export function CartDrawer({
             type="button"
             onClick={onClose}
             aria-label={t.cartClose}
-            className="btn-press h-10 w-10 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-[#FDF2F7] hover:text-[#5E1168] cursor-pointer"
+            className="justify-self-end btn-press h-10 w-10 inline-flex items-center justify-center rounded-full text-[#141113] hover:bg-white/40 hover:text-[#5E1168] cursor-pointer"
           >
-            <X className="h-5 w-5 stroke-[1.6]" />
+            <X className="h-5 w-5 stroke-[1.8]" />
           </button>
         </div>
       </header>
