@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type PointerEvent,
 } from "react";
 import { ArrowLeft } from "lucide-react";
@@ -264,10 +265,37 @@ export function ArrowFillButton({
   );
 
   if (href) {
+    const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>) => {
+      if (onClick) {
+        onClick();
+        return;
+      }
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      try {
+        const destUrl = new URL(href, window.location.href);
+        if (destUrl.origin !== window.location.origin) return;
+        const normPath = (p: string) => p.replace(/\/+$/, "") || "/";
+        const destPath = normPath(destUrl.pathname);
+        window.sessionStorage.setItem("hairco_restore_target", `hairco_scroll_v1:${destPath}`);
+
+        if (window.history.length > 1 && document.referrer) {
+          const refUrl = new URL(document.referrer);
+          if (refUrl.origin === window.location.origin && normPath(refUrl.pathname) === destPath) {
+            event.preventDefault();
+            window.history.back();
+          }
+        }
+      } catch {
+        // Fallback to normal navigation
+      }
+    };
+
     return (
       <a
         href={href}
-        onClick={onClick}
+        onClick={handleAnchorClick}
         data-pressed={isPressed ? "true" : "false"}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}

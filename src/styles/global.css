@@ -98,6 +98,39 @@ body {
   overflow-x: clip;
 }
 
+/* Evitar auto-zoom en iOS Safari al pulsar la lupa, buscador o inputs del formulario */
+@media (max-width: 1024px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Evitar double-tap zoom en elementos interactivos */
+a,
+button,
+input,
+select,
+textarea,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Fotos, logos e iconos estáticos: bloquear previsualización long-press y arrastre fantasma en iOS */
+img,
+svg {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img {
+  pointer-events: none;
+}
+
 /* Tipografía Editorial: Zodiak más ligera y femenina en móvil, firme en desktop */
 @layer base {
   h1, .t-h1 {

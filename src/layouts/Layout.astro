@@ -35,5 +35,125 @@ const {
   </head>
   <body class="bg-[#FFF9F5] text-[#141113] selection:bg-[#5E1168] selection:text-white">
     <slot />
+    <script is:inline>
+      (() => {
+        const PREFIX = 'hairco_scroll_v1:';
+        const TARGET_KEY = 'hairco_restore_target';
+
+        const normPath = (p) => {
+          const clean = (p || '/').replace(/\/+$/, '');
+          return clean || '/';
+        };
+
+        const currentKey = PREFIX + normPath(window.location.pathname);
+
+        const saveScroll = () => {
+          try {
+            sessionStorage.setItem(currentKey, String(Math.round(window.scrollY || window.pageYOffset || 0)));
+          } catch {}
+        };
+
+        const clearStuckScrollLock = () => {
+          document.documentElement.classList.remove('is-scroll-locked');
+          const bs = document.body.style;
+          if (bs.position === 'fixed' || bs.overflow === 'hidden') {
+            bs.position = '';
+            bs.top = '';
+            bs.left = '';
+            bs.right = '';
+            bs.width = '';
+            bs.overflow = '';
+          }
+        };
+
+        const revealVisible = () => {
+          const vh = window.innerHeight || 900;
+          document.querySelectorAll('.reveal').forEach((el) => {
+            if (!el.classList.contains('is-visible')) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top < vh * 1.1) {
+                el.classList.add('is-visible');
+              }
+            }
+          });
+        };
+
+        const shouldRestore = (force) => {
+          if (force) return true;
+          try {
+            const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+            const navType = navEntries && navEntries[0] ? navEntries[0].type : '';
+            if (navType === 'back_forward') return true;
+            if (sessionStorage.getItem(TARGET_KEY) === currentKey) return true;
+          } catch {}
+          return false;
+        };
+
+        const restoreScroll = (force) => {
+          clearStuckScrollLock();
+          if (!shouldRestore(force)) {
+            revealVisible();
+            return;
+          }
+          let savedY = 0;
+          try {
+            if (sessionStorage.getItem(TARGET_KEY) === currentKey) {
+              sessionStorage.removeItem(TARGET_KEY);
+            }
+            const raw = sessionStorage.getItem(currentKey);
+            savedY = raw ? parseInt(raw, 10) : 0;
+          } catch {}
+
+          if (savedY > 0 && !window.location.hash) {
+            const apply = () => {
+              window.scrollTo({ top: savedY, behavior: 'instant' });
+              revealVisible();
+            };
+            requestAnimationFrame(apply);
+            window.setTimeout(apply, 120);
+          } else {
+            revealVisible();
+          }
+        };
+
+        let scrollTimer;
+        window.addEventListener(
+          'scroll',
+          () => {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(saveScroll, 120);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('pagehide', saveScroll);
+
+        document.addEventListener(
+          'click',
+          (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            try {
+              const url = new URL(a.href, window.location.href);
+              if (url.origin === window.location.origin) {
+                saveScroll();
+              }
+            } catch {}
+          },
+          true
+        );
+
+        window.addEventListener('pageshow', (e) => {
+          clearStuckScrollLock();
+          restoreScroll(Boolean(e && e.persisted));
+        });
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => restoreScroll(false));
+        } else {
+          restoreScroll(false);
+        }
+      })();
+    </script>
   </body>
 </html>

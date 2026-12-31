@@ -54,6 +54,7 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [toastProduct, setToastProduct] = useState<Product | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const restoredScrollRef = useRef(false);
 
   useScrollReveal([hydrated, recentProducts.length]);
 
@@ -80,10 +81,13 @@ export default function CatalogView({ products: initialProducts, taxonomy, base 
     setRecentProducts(loadRecentProducts(products));
     setHydrated(true);
 
-    if (params.get('focus') === 'search') {
-      setTimeout(() => searchRef.current?.focus(), 120);
-    } else if (next.scrollY > 0 && !params.toString()) {
-      setTimeout(() => window.scrollTo({ top: next.scrollY, behavior: 'instant' as ScrollBehavior }), 60);
+    if (!restoredScrollRef.current) {
+      restoredScrollRef.current = true;
+      if (params.get('focus') === 'search') {
+        setTimeout(() => searchRef.current?.focus(), 120);
+      } else if (next.scrollY > 0 && !params.toString()) {
+        setTimeout(() => window.scrollTo({ top: next.scrollY, behavior: 'instant' as ScrollBehavior }), 60);
+      }
     }
 
     const syncCart = () => setCart(loadCart(products));
