@@ -193,7 +193,7 @@ export default function SquareCheckoutView({
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF9F5]">
       {/* Header minimalista de Pasarela Segura */}
-      <header className="bg-[#F7C6DD]/95 backdrop-blur-md border-b border-[#E8B1CC]">
+      <header className="bg-[#F7C6DD] border-b border-[#E8B1CC] pt-[env(safe-area-inset-top)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <a href={withBase(base, '/')} aria-label={t.navHomeAria} className="inline-flex items-center">
             <img

@@ -81,7 +81,7 @@
 }
 
 html {
-  background-color: var(--hc-vanilla);
+  background-color: #F7C6DD;
   color: var(--hc-ink);
   font-family: var(--font-sans);
   overflow-x: clip;

@@ -93,7 +93,7 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#F7C6DD]/95 backdrop-blur-md border-b border-[#E8B1CC]">
+      <header className="sticky top-0 z-40 bg-[#F7C6DD] border-b border-[#E8B1CC] pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[78px] lg:h-[82px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           {/* Izquierda: Botón menú inmersivo (móvil, tablet y ordenador) */}
           <div className="justify-self-start flex items-center min-w-0">
