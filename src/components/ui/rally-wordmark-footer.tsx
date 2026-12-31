@@ -457,6 +457,7 @@ const CSS = `
 .rwf-a{display:inline-flex;align-items:center;padding:2px 0;color:rgba(255,255,255,0.94);text-decoration:none;width:max-content;max-width:100%;overflow-wrap:anywhere;border-radius:2px;transition:color .15s ease}
 .rwf-a:hover{color:#F09BC2;text-decoration:underline;text-underline-offset:3px}
 .rwf-m{color:rgba(255,255,255,0.72);font-size:13px;line-height:1.5}
+.rwf-copy{grid-column:1/-1;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1)}
 .rwf-a:focus-visible{outline:2px solid #F09BC2;outline-offset:2px}
 .rwf-stage{flex:1 0 clamp(200px,24cqw,320px);pointer-events:none}
 .rwf-bar{position:relative;z-index:1;width:100%;max-width:80rem;margin:0 auto;display:flex;justify-content:flex-end;align-items:baseline;gap:14px;padding:0 clamp(24px,2.4cqw,32px) clamp(18px,1.8cqw,24px);font-size:12px;color:rgba(255,255,255,0.68);pointer-events:none;font-variant-numeric:tabular-nums;box-sizing:border-box}
@@ -464,32 +465,34 @@ const CSS = `
 .rwf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .rwf-sr:focus-visible{position:absolute;z-index:2;left:clamp(20px,2.4cqw,32px);bottom:clamp(10px,1cqw,16px);width:auto;height:auto;margin:0;clip:auto;overflow:visible;padding:6px 12px;border-radius:999px;background:#ffffff;color:#000000;font:inherit;font-size:13px;outline:2px solid #F09BC2;outline-offset:2px}
 @container (max-width:760px){
-  .rwf-top{grid-template-columns:1fr 1fr;column-gap:32px;row-gap:40px;padding:52px 24px 36px}
+  .rwf-top{grid-template-columns:1fr 1fr;column-gap:32px;row-gap:32px;padding:52px 24px 32px}
   .rwf-col{gap:4px;font-size:14.5px}
   .rwf-center{grid-column:1/-1;order:-1;gap:18px;padding-bottom:8px}
   .rwf-logo{height:112px}
   .rwf-desc{font-size:14.5px;max-width:40ch}
   .rwf-kicker{font-size:12px;margin-bottom:8px}
   .rwf-nav{align-items:flex-start;text-align:left}
-  .rwf-legal{align-items:flex-start;text-align:left}
-  .rwf-a{padding:6px 0}
+  .rwf-legal{align-items:flex-end;text-align:right}
+  .rwf-a{padding:5px 0}
   .rwf-pays{gap:10px;margin-top:6px}
   .rwf-pay-pill{height:32px;padding:0 12px}
   .rwf-stage{flex:1 0 clamp(180px,42cqw,240px)}
   .rwf-bar{justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:0 24px 28px;font-size:12.5px}
 }
 @container (max-width:520px){
-  .rwf-top{grid-template-columns:1fr;row-gap:36px;padding:44px 20px 28px}
-  .rwf-col{gap:2px;font-size:15px}
-  .rwf-center{gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12)}
-  .rwf-logo{height:108px}
-  .rwf-desc{font-size:14.5px;line-height:1.65;max-width:34ch}
-  .rwf-kicker{font-size:12px;margin-bottom:10px}
-  .rwf-a{padding:7px 0}
-  .rwf-gap{height:14px}
-  .rwf-m{font-size:13px}
-  .rwf-stage{flex:1 0 clamp(170px,48cqw,220px)}
-  .rwf-bar{padding:0 20px 32px;font-size:12.5px;gap:6px 14px}
+  .rwf-top{grid-template-columns:1fr 1fr;column-gap:20px;row-gap:24px;padding:36px 20px 24px}
+  .rwf-col{gap:2px;font-size:14px}
+  .rwf-center{grid-column:1/-1;order:-1;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.12)}
+  .rwf-logo{height:100px}
+  .rwf-desc{font-size:14px;line-height:1.6;max-width:34ch}
+  .rwf-kicker{font-size:11.5px;margin-bottom:8px}
+  .rwf-nav{align-items:flex-start;text-align:left}
+  .rwf-legal{align-items:flex-end;text-align:right}
+  .rwf-a{padding:4px 0;font-size:14px}
+  .rwf-gap{height:10px}
+  .rwf-m{font-size:12.5px}
+  .rwf-stage{flex:1 0 clamp(175px,46cqw,220px)}
+  .rwf-bar{padding:0 20px 30px;font-size:12.5px;gap:6px 14px}
 }
 `
 
@@ -803,7 +806,7 @@ export default function RallyWordmarkFooter({
           {showPaymentIcons && <PaymentBadges />}
         </div>
 
-        {/* Derecha: Avisos legales + Copyright */}
+        {/* Derecha: Avisos legales */}
         <div className="rwf-col rwf-legal">
           <p className="rwf-kicker">{legalTitle}</p>
           {legalLinks.map((l) => (
@@ -811,13 +814,18 @@ export default function RallyWordmarkFooter({
               {l.label}
             </a>
           ))}
-          {copyright.length > 0 && <span className="rwf-gap" aria-hidden="true" />}
-          {copyright.map((l) => (
-            <span key={l} className="rwf-m">
-              {l}
-            </span>
-          ))}
         </div>
+
+        {/* Abajo centrado: Copyright */}
+        {copyright.length > 0 && (
+          <div className="rwf-copy">
+            {copyright.map((l) => (
+              <span key={l} className="rwf-m">
+                {l}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="rwf-stage" aria-hidden="true" />
